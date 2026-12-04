@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="dashboard_model_policy_view_list" model="ir.ui.view">
+        <field name="name">dashboard.model.policy.list</field>
+        <field name="model">dashboard.model.policy</field>
+        <field name="arch" type="xml">
+            <list string="Model Policy" editable="bottom">
+                <field name="model_name"/>
+                <field name="note" placeholder="Why dashboards may read it"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="dashboard_model_policy_action" model="ir.actions.act_window">
+        <field name="name">Model Policy</field>
+        <field name="res_model">dashboard.model.policy</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No exceptions</p>
+            <p>
+                Dashboards cannot read technical, security-sensitive or mail
+                plumbing models (ir.*, API keys, devices, login logs, bus,
+                mail internals and similar). Add a model here to open it to
+                dashboards anyway. Widgets still read it as each reader, under
+                the model's own access rules.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_dashboard_model_policy" name="Model Policy"
+              parent="menu_dashboard_config"
+              action="dashboard_model_policy_action" sequence="40"
+              groups="group_dashboard_admin"/>
+
+</odoo>

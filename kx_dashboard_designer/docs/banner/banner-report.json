@@ -1,0 +1,48 @@
+{
+ "gap_before_ms": 3900,
+ "gap_after_ms": 800,
+ "trimmed_frames": [
+  85,
+  86,
+  100
+ ],
+ "total_ms": 34400,
+ "frames": 462,
+ "seconds": 25.1,
+ "edited_frames": 283,
+ "spliced_frames": 179,
+ "mb": 6.9,
+ "colours": 256,
+ "lossy": 26,
+ "worst_frame": 95,
+ "worst_max_error": 30,
+ "worst_mean_error": 3.05532,
+ "max_error_histogram": {
+  "0": 179,
+  "17": 1,
+  "18": 1,
+  "20": 1,
+  "21": 1,
+  "24": 22,
+  "25": 137,
+  "26": 30,
+  "27": 1,
+  "28": 8,
+  "29": 78,
+  "30": 3
+ },
+ "cross_epoch_patches": 43,
+ "logo_source": "logo.png (single block - used as is)",
+ "feature_titles": [
+  "Tiles, KPIs, Lists, Charts",
+  "Read As The Reader",
+  "Shared With Exactly Who",
+  "Filters Readers Understand",
+  "Drill Down, Then Open",
+  "Thirty-One Periods",
+  "Compare And Aim",
+  "A Model Policy",
+  "Import With A Preview",
+  "The Data, Not A Picture"
+ ]
+}

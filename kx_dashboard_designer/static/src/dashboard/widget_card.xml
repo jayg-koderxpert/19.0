@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="kx_dashboard_designer.WidgetCard">
+    <div class="o_dashboard_designer_widget card h-100"
+         t-att-class="'o_dashboard_designer_' + props.widget.colour + ' o_dashboard_designer_kind_' + props.widget.kind + ' ' + wallboardClass('card')"
+         t-att-data-widget-id="props.widget.id"
+         t-att-style="style"
+         t-att-tabindex="props.editing and props.onArrangeKey ? 0 : undefined"
+         t-att-aria-label="props.editing and props.onArrangeKey ? arrangeLabel : undefined"
+         t-on-keydown="onKeydown">
+
+        <!--
+            The header is the drag handle and carries nothing else. The export
+            buttons used to sit inside it, which put a click target inside a
+            pointerdown handler - two things competing for the same gesture on
+            a 21-pixel button. They are their own overlay now: bigger targets,
+            no shared element, and the drag handle is the whole width of the
+            title where a person would reach for it.
+        -->
+        <div class="o_dashboard_designer_widget_head card-header d-flex align-items-center gap-2 py-1 px-2"
+             t-att-class="wallboardClass('head')"
+             t-on-pointerdown="props.onDragStart">
+            <i t-if="props.widget.icon" class="fa" t-att-class="props.widget.icon"/>
+            <span class="o_dashboard_designer_widget_title fw-bold text-truncate" t-esc="props.widget.name"/>
+            <i t-if="props.widget.currency_mixed"
+               class="fa fa-exclamation-triangle text-warning o_dashboard_designer_currency_mixed"
+               title="These amounts are in more than one currency and were added together as plain numbers."/>
+            <span t-if="props.live and !props.display and !props.editing"
+                  class="o_dashboard_designer_live small"
+                  title="This widget refreshes itself">
+                <span class="o_dashboard_designer_live_dot"/>Live
+            </span>
+            <i t-if="canDrillHint and !crumbs.length"
+               class="fa fa-level-down text-muted small o_dashboard_designer_drill_hint"
+               title="Click a bar or slice to see what it is made of"/>
+        </div>
+
+        <div t-if="showTools" class="o_dashboard_designer_widget_tools d-flex gap-1">
+            <button t-if="showAlert" class="btn btn-sm btn-light border o_dashboard_designer_set_alert"
+                    title="Set an alert on this figure"
+                    t-on-click.stop="() => props.onAlert()">
+                <i class="fa fa-bell-o"/>
+            </button>
+            <t t-if="!props.widget.error">
+                <button class="btn btn-sm btn-light border"
+                        title="Download as a spreadsheet"
+                        t-on-click.stop="() => props.onExport('xlsx')">
+                    <i class="fa fa-file-excel-o"/>
+                </button>
+                <button class="btn btn-sm btn-light border"
+                        title="Download as CSV"
+                        t-on-click.stop="() => props.onExport('csv')">
+                    <i class="fa fa-file-text-o"/>
+                </button>
+            </t>
+            <Dropdown t-if="showMenu" position="'bottom-end'">
+                <button class="btn btn-sm btn-light border o_dashboard_designer_widget_menu"
+                        title="Widget options" t-on-pointerdown.stop="">
+                    <i class="fa fa-ellipsis-v"/>
+                </button>
+                <t t-set-slot="content">
+                    <DropdownItem class="'o_dashboard_designer_widget_edit'" onSelected="() => props.onEdit()">
+                        <i class="fa fa-pencil me-2"/>Edit
+                    </DropdownItem>
+                    <DropdownItem t-if="props.onDuplicate" class="'o_dashboard_designer_widget_duplicate'"
+                                  onSelected="() => props.onDuplicate()">
+                        <i class="fa fa-clone me-2"/>Duplicate on this dashboard
+                    </DropdownItem>
+                    <DropdownItem t-if="props.onRemove" class="'o_dashboard_designer_widget_remove text-danger'"
+                                  onSelected="() => props.onRemove()">
+                        <i class="fa fa-trash me-2"/>Remove
+                    </DropdownItem>
+                </t>
+            </Dropdown>
+        </div>
+
+        <div class="card-body d-flex flex-column p-2 overflow-hidden">
+
+            <!-- A widget that could not be read says why, in its own frame,
+                 while the rest of the dashboard carries on. -->
+            <div t-if="props.widget.error"
+                 class="o_dashboard_designer_widget_error text-danger small d-flex align-items-center h-100">
+                <div>
+                    <i class="fa fa-exclamation-triangle me-1"/>
+                    <t t-esc="props.widget.error"/>
+                </div>
+            </div>
+
+            <t t-elif="props.widget.kind === 'tile' or props.widget.kind === 'kpi'">
+                <div class="o_dashboard_designer_number flex-grow-1 d-flex flex-column justify-content-center"
+                     t-att-class="(props.widget.click_through and !props.display ? 'o_dashboard_designer_clickable ' : '') + wallboardClass('number')"
+                     t-att-title="exact"
+                     t-on-click="() => props.onOpen()">
+                    <div class="o_dashboard_designer_value" t-att-class="wallboardClass('value')" t-esc="display"/>
+                    <div class="o_dashboard_designer_subtitle text-muted small text-truncate"
+                         t-att-class="wallboardClass('subtitle')"
+                         t-esc="props.widget.subtitle"/>
+                    <t t-set="trend" t-value="change"/>
+                    <div t-if="trend" class="o_dashboard_designer_change small mt-1" t-att-class="trend.tone">
+                        <i class="fa" t-att-class="trend.icon"/>
+                        <t t-esc="' ' + trend.text"/>
+                        <span t-if="trend.note" class="text-muted" t-esc="' ' + trend.note"/>
+                    </div>
+                    <t t-set="goal" t-value="target"/>
+                    <div t-if="goal" class="o_dashboard_designer_target small mt-1">
+                        <div t-if="goal.progress !== null" class="d-flex align-items-center gap-2">
+                            <div class="progress flex-grow-1" style="height: 6px;">
+                                <div class="progress-bar" role="progressbar"
+                                     t-att-style="'width: ' + goal.width + '%'"
+                                     t-att-aria-valuenow="goal.width"
+                                     aria-valuemin="0" aria-valuemax="100"/>
+                            </div>
+                            <span class="o_dashboard_designer_progress_label" t-esc="goal.label"/>
+                        </div>
+                        <div class="text-muted">
+                            Target <t t-esc="goal.text"/>
+                        </div>
+                    </div>
+                </div>
+            </t>
+
+            <t t-elif="props.widget.kind === 'list'">
+                <div class="table-responsive flex-grow-1 overflow-auto">
+                    <table class="table table-sm table-hover mb-0 o_dashboard_designer_list"
+                           t-att-class="wallboardClass('list')">
+                        <thead>
+                            <tr>
+                                <th t-foreach="props.widget.columns" t-as="column"
+                                    t-key="column.name"
+                                    t-att-class="column.numeric ? 'text-end' : ''"
+                                    t-esc="column.label"/>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="props.widget.rows" t-as="row" t-key="row_index"
+                                t-att-class="props.widget.click_through and !props.display ? 'o_dashboard_designer_clickable' : ''"
+                                t-on-click="() => this.openRow(row_index)">
+                                <td t-foreach="row" t-as="cell" t-key="cell_index"
+                                    class="text-truncate"
+                                    t-att-class="props.widget.columns[cell_index].numeric ? 'text-end font-monospace' : ''"
+                                    t-esc="formatCell(cell, cell_index)"/>
+                            </tr>
+                            <tr t-if="!props.widget.rows.length">
+                                <td t-att-colspan="props.widget.columns.length"
+                                    class="text-muted text-center">Nothing to show</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="d-flex align-items-center gap-2 mt-1">
+                    <button t-if="props.widget.click_through and !props.display"
+                            class="btn btn-sm btn-link p-0 o_dashboard_designer_see_all"
+                            t-on-click="() => props.onOpen()">See all</button>
+                    <t t-set="paging" t-value="pager"/>
+                    <div t-if="paging and paging.show" class="ms-auto d-flex align-items-center gap-1 small o_dashboard_designer_pager">
+                        <span class="text-muted o_dashboard_designer_pager_value" t-esc="paging.text"/>
+                        <t t-if="props.onPage and !props.display">
+                            <button class="btn btn-sm btn-light border py-0 o_dashboard_designer_pager_previous"
+                                    title="Previous page"
+                                    t-att-disabled="!paging.hasPrevious"
+                                    t-on-click="() => this.page(-1)">
+                                <i class="fa fa-chevron-left"/>
+                            </button>
+                            <button class="btn btn-sm btn-light border py-0 o_dashboard_designer_pager_next"
+                                    title="Next page"
+                                    t-att-disabled="!paging.hasNext"
+                                    t-on-click="() => this.page(1)">
+                                <i class="fa fa-chevron-right"/>
+                            </button>
+                        </t>
+                    </div>
+                </div>
+            </t>
+
+            <t t-elif="props.widget.kind === 'pivot'">
+                <div t-if="props.widget.empty"
+                     class="o_dashboard_designer_chart_empty flex-grow-1 d-flex align-items-center justify-content-center text-muted small">
+                    No data for this period
+                </div>
+                <div t-else="" class="table-responsive flex-grow-1 overflow-auto o_dashboard_designer_pivot">
+                    <table class="table table-sm mb-0">
+                        <thead>
+                            <tr>
+                                <th class="o_dashboard_designer_pivot_corner">
+                                    <t t-esc="pivot.row_heading"/>
+                                    <span t-if="pivot.column_heading" class="text-muted fw-normal"
+                                          t-esc="' / ' + pivot.column_heading"/>
+                                </th>
+                                <th t-foreach="pivot.columns" t-as="column" t-key="column_index"
+                                    class="text-end o_dashboard_designer_clickable"
+                                    t-att-class="isCellPicked(undefined, column.key) and props.selection and !props.selection.keys.length ? 'o_kx_picked' : ''"
+                                    t-on-click="(ev) => this.onPivot({ series_key: column.key }, ev)"
+                                    t-esc="column.label"/>
+                                <th class="text-end" t-esc="pivot.columns.length ? 'Total' : pivot.measure"/>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="pivot.rows" t-as="row" t-key="row_index">
+                                <th class="fw-normal text-truncate o_dashboard_designer_clickable"
+                                    t-on-click="(ev) => this.onPivot({ key: row.key }, ev)"
+                                    t-esc="row.label"/>
+                                <td t-foreach="row.cells" t-as="cell" t-key="cell_index"
+                                    class="text-end font-monospace o_dashboard_designer_clickable"
+                                    t-att-class="isCellPicked(row.key, pivot.columns[cell_index].key) and props.selection ? 'o_kx_picked' : ''"
+                                    t-on-click="(ev) => this.onPivot({ key: row.key, series_key: pivot.columns[cell_index].key }, ev)"
+                                    t-esc="formatValue(cell)"/>
+                                <td class="text-end font-monospace fw-bold o_dashboard_designer_clickable"
+                                    t-on-click="(ev) => this.onPivot({ key: row.key }, ev)"
+                                    t-esc="formatValue(row.total)"/>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th>Total</th>
+                                <td t-foreach="pivot.columns" t-as="column" t-key="column_index"
+                                    class="text-end font-monospace fw-bold" t-esc="formatValue(column.total)"/>
+                                <td class="text-end font-monospace fw-bold" t-esc="formatValue(pivot.total)"/>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                <div class="o_dashboard_designer_subtitle text-muted small text-truncate" t-esc="props.widget.subtitle"/>
+                <div t-if="props.widget.truncated" class="o_dashboard_designer_truncated text-muted small fst-italic"
+                     t-esc="truncatedNote"/>
+                <div t-if="columnsNote" class="text-muted small fst-italic" t-esc="columnsNote"/>
+            </t>
+
+            <t t-elif="props.widget.kind === 'slicer'">
+                <div class="o_dashboard_designer_slicer flex-grow-1 overflow-auto d-flex flex-wrap align-content-start gap-1"
+                     role="group" t-att-aria-label="props.widget.name">
+                    <button t-foreach="props.widget.values or []" t-as="value" t-key="value_index"
+                            type="button"
+                            class="btn btn-sm o_dashboard_designer_slicer_value"
+                            t-att-class="isPicked(value.key) ? 'o_kx_on' : ''"
+                            t-att-aria-pressed="isPicked(value.key) ? 'true' : 'false'"
+                            t-att-disabled="props.display or !props.onSelect"
+                            t-on-click="() => this.pick(value.key)">
+                        <span t-esc="value.label"/>
+                        <span class="o_dashboard_designer_slicer_count ms-1" t-esc="value.count"/>
+                    </button>
+                    <div t-if="props.widget.empty" class="text-muted small">No values for this period</div>
+                </div>
+                <div class="d-flex align-items-center gap-2 small mt-1">
+                    <span class="text-muted text-truncate" t-esc="props.widget.field"/>
+                    <span t-if="props.widget.truncated" class="text-muted fst-italic">· the 50 most common</span>
+                    <button t-if="props.selection and props.onSelect" type="button"
+                            class="btn btn-link btn-sm p-0 ms-auto o_dashboard_designer_slicer_clear"
+                            t-on-click="clearPicks">Clear</button>
+                </div>
+            </t>
+
+            <t t-else="">
+                <nav t-if="crumbs.length" class="o_dashboard_designer_drill_crumbs small d-flex flex-wrap align-items-center gap-1 mb-1"
+                     aria-label="Drill-down">
+                    <t t-foreach="crumbs" t-as="crumb" t-key="crumb.level">
+                        <i t-if="crumb.level" class="fa fa-angle-right text-muted"/>
+                        <span t-if="crumb.current" class="fw-bold o_dashboard_designer_drill_current" t-esc="crumb.label"/>
+                        <button t-else="" class="btn btn-link btn-sm p-0 o_dashboard_designer_drill_up"
+                                t-att-data-level="crumb.level"
+                                t-on-click.stop="() => this.drillUp(crumb.level)"
+                                t-esc="crumb.label"/>
+                    </t>
+                </nav>
+                <div t-if="props.widget.drill and props.widget.drill.notice"
+                     class="o_dashboard_designer_drill_notice text-warning small"
+                     t-esc="props.widget.drill.notice"/>
+                <t t-set="big" t-value="headline"/>
+                <div t-if="big" class="o_dashboard_designer_headline d-flex align-items-end gap-2"
+                     t-att-title="big.exact">
+                    <span class="o_dashboard_designer_headline_value" t-esc="big.text"/>
+                    <span class="o_dashboard_designer_headline_caption text-muted small"
+                          t-esc="props.widget.subtitle"/>
+                </div>
+                <div t-if="props.widget.empty"
+                     class="o_dashboard_designer_chart_empty flex-grow-1 d-flex align-items-center justify-content-center text-muted small">
+                    No data for this period
+                </div>
+                <div t-else="" class="o_dashboard_designer_chart flex-grow-1 position-relative">
+                    <ChartWidget figures="props.widget" onSlice.bind="onSegment"
+                                 selected="props.selection or null"/>
+                </div>
+                <div t-if="!big" class="o_dashboard_designer_subtitle text-muted small text-truncate"
+                     t-att-class="wallboardClass('subtitle')"
+                     t-esc="props.widget.subtitle"/>
+                <div t-if="props.widget.truncated" class="o_dashboard_designer_truncated text-muted small fst-italic"
+                     t-esc="truncatedNote"/>
+            </t>
+            <div t-if="notFiltered and !props.widget.error"
+                 class="o_dashboard_designer_not_filtered text-muted small fst-italic text-truncate"
+                 t-att-title="notFiltered">
+                <i class="fa fa-filter me-1"/><t t-esc="notFiltered"/>
+            </div>
+        </div>
+
+        <div t-if="props.editing" class="o_dashboard_designer_resize"
+             t-on-pointerdown="props.onResizeStart" title="Drag to resize"/>
+    </div>
+</t>
+
+<t t-name="kx_dashboard_designer.ChartWidget">
+    <canvas t-ref="canvas"/>
+</t>
+
+</templates>

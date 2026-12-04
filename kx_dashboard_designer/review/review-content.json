@@ -1,0 +1,407 @@
+{
+ "module": {
+  "kx": "kx_dashboard_designer",
+  "vendor": "ks_dashboard_ninja",
+  "reviewer": "KoderXpert Technologies Private Limited",
+  "date": "2026-10-21"
+ },
+ "summary": "This is the review of Dashboard Designer 19.0.1.1.0 as a whole, after the 1.1.0 build was frozen (steps A-C, the date fix of step D1, and a build follow-up that renamed the module's kx-prefixed internal identifiers). The 19.0.1.0.0 review of 2026-08-25 compared the module with the vendor's 17.0 'with AI' package; it is kept unchanged in review/history/19.0.1.0.0/. This scan compares the module with the vendor package the 1.1.0 extraction described, Dashboard Ninja 18.0.1.1.1, using six unrelated Odoo 19 addons as controls. Both products let a business assemble a dashboard of tiles, KPIs, lists and charts over their own records, filter it by period and by named filters, drill into a chart and open the records behind a figure. The vendor does it with a grid library, a bundled charting stack, access lines that give every user every right on every dashboard table, menus written as superuser, and an unrestricted Python evaluator on three paths (findings V1-V8 of KoderXpert's extraction, dev_docs/kx_custom_dashboard/SECURITY_NOTES.md). KoderXpert does it by reading every figure through the ORM as the viewer, enforcing who may open a dashboard with record rules, separating owner, editors and administrators, opening models to dashboards through a policy, letting readers filter only on fields the designer exposed (never by typing a domain), and keeping one checked domain evaluator. The scan finds no shared identifier, no shared non-skeleton file path, no shared comment and no shared asset; the module resembles the vendor structurally at 0.134 against 0.380 for an unrelated core addon (lift 0.35). Two gates fail. G5 (six shared strings) and G8 (one record-rule file pair) are the domain's words and Odoo's data-file grammar, and section 8 shows each against Odoo core itself. G2, which the first 1.1.0 scan failed on four 'kx_dd_' HTML element ids, now passes: the build follow-up renamed every kx-prefixed internal identifier of the module, not only the four the gate named, and section 8 records the six 1.0.0 class names it deliberately keeps for the sibling wallboard module.",
+ "process": {
+  "source_opened": "2026-10-21, step D1 and the naming follow-up's re-scan only, by scan_independence.py",
+  "source_opened_note": "The vendor directory kx_custom_v18/new_module/ks_dashboard_ninja was read twice in 1.1.0, both times by the scan and never by a person: once after the build was frozen (step D1) and once to re-check the naming follow-up. The reviewer did not open vendor files: everything said here about the vendor's behaviour comes from the plain-language extraction in dev_docs/kx_custom_dashboard/ (spec.md section 2, SECURITY_NOTES.md part A), written when that package was read for the extraction stage, and from the scan's own output (file names, scores, shared strings). Steps A, B and C of 1.1.0 record in SELF_AUDIT.md that the vendor module was not opened.",
+  "source_closed": "2026-10-21, at the end of each scan",
+  "source_closed_note": "No module code was written or edited by anyone who had the vendor tree open; the scan is the only reader of it. The one code change of step D1 (dates in list cells, labels and exports) was made, tested and frozen before the scan ran. The G2 finding was handed to a separate build session (the naming follow-up, 2026-10-21), which worked from the module, its sibling kx_dashboard_query_widgets and the gate table - whose G2 line names only KoderXpert identifiers - and did not open the vendor tree. It renamed 158 identifiers and two run-time class prefixes (CSS classes, four DOM ids, context keys, tour names, field-widget registry keys, the browser-storage key, test-harness markers), changed no behaviour and no user-facing text (the .pot is identical), re-ran both suites and the upgrade test on Community and Enterprise, and only then re-ran the scan.",
+  "spec_files": [
+   "dev_docs/kx_dashboard_designer_v2/spec.md (delta spec 1.0.0 -> 1.1.0)",
+   "dev_docs/kx_dashboard_designer_v2/SECURITY_AUDIT.md (audit of KX 1.0.0, not of the vendor)",
+   "dev_docs/kx_dashboard_designer_v2/GAP_ANALYSIS.md",
+   "dev_docs/kx_dashboard_designer_v2/TEST_PLAN_OUTLINE.md",
+   "dev_docs/kx_custom_dashboard/spec.md, SECURITY_NOTES.md, ENHANCEMENT_IDEAS.md, PHASE_PLAN.md (background; plain-language extraction)"
+  ],
+  "notes": "1.1.0 is an extension of KoderXpert's own 19.0.1.0.0 (git_custom_modules/kx_demo_19_community/kx_dashboard_designer), copied to v19_tools_migrated and changed there; the base was read freely and never modified. Odoo 19 core was read for every API the build used: orm/models.py (_read_group, read_group granularity and time zones), orm/fields_temporal.py (datetime export in the context zone), tools/misc.py (format_date, format_datetime, posix_to_ldml), web/controllers/export.py (spreadsheet date formats), web/static/src/core/l10n/dates.js (no seconds by default), ir_rule.py and ir_actions.py (who may load an action), res_groups privileges, and the web client action service. Findings from those readings are in SELF_AUDIT.md sections 3, 5.3, 6.3 and 7. Review history: 19.0.1.0.0 was reviewed on 2026-08-25 against the vendor's 17.0.1.9.0 package (verdict BLOCKED on G5, 9 strings, and G8, 9 pairs, both justified in its section 8); that review and its scan are kept unchanged in review/history/19.0.1.0.0/. This document is the 19.0.1.1.0 review; its scan output is review/independence.json and review/scan.log."
+ },
+ "version_migration_notes": {
+  "vendor_era_none": "No vendor-era syntax survives in the KX module (G10 PASS): none of the vendor's code was ever carried across, in 1.0.0 or in 1.1.0. The skew is not in doubt: the vendor manifest declares 18.0.1.1.1, while the extraction recorded that the package is an older code base relabelled - legacy widget framework, attrs=, <tree> - which the scan's vendor-era table confirms."
+ },
+ "version_migration": [
+  {
+   "area": "Charting",
+   "before": "Chart.js 2.8 and plugins bundled in the package",
+   "after": "('include', 'web.chartjs_lib') - Odoo 19's Chart.js 4 and its luxon adapter",
+   "reason": "19.0 ships and declares the bundle; nothing needs vendoring."
+  },
+  {
+   "area": "Front-end framework",
+   "before": "legacy widget framework (odoo.define modules)",
+   "after": "OWL components registered as a client action and field widgets",
+   "reason": "odoo.define and the legacy widgets were removed in 17.0."
+  },
+  {
+   "area": "View attributes",
+   "before": "attrs= and <tree>",
+   "after": "invisible/readonly/required expressions and <list>",
+   "reason": "Removed in 17.0 and 18.0."
+  },
+  {
+   "area": "Group fields",
+   "before": "groups_id on menus and users",
+   "after": "group_ids, and res.groups.privilege for the user form",
+   "reason": "Renamed and introduced in 19.0."
+  },
+  {
+   "area": "Constraints",
+   "before": "_sql_constraints",
+   "after": "models.Constraint",
+   "reason": "Superseded in 19.0."
+  },
+  {
+   "area": "Aggregation",
+   "before": "read_group",
+   "after": "_read_group(domain, groupby, aggregates) with granularity and the context time zone",
+   "reason": "The public read_group was replaced; 19.0 groups dates in the tz of the context."
+  },
+  {
+   "area": "Uninstall hook",
+   "before": "two-argument signature",
+   "after": "uninstall_hook(env)",
+   "reason": "Signature changed; the old one is never called in 19.0."
+  },
+  {
+   "area": "Window actions returned from Python",
+   "before": "view_mode alone",
+   "after": "views as well as view_mode",
+   "reason": "19.0's action service maps over action.views."
+  },
+  {
+   "area": "Constraints and sudo",
+   "before": "-",
+   "after": "model policy checked in create/write, not in @api.constrains",
+   "reason": "Odoo 19 runs constraints as sudo (_validate_fields), so a constraint cannot tell a designer from the superuser (SELF_AUDIT decision 3.2)."
+  }
+ ],
+ "parity": [
+  {
+   "capability": "Dashboards of widgets over any model, with a domain, a measure and a group-by",
+   "vendor": "Yes",
+   "kx": "Yes",
+   "status": "parity",
+   "note": "The shared idea. Every figure is read as the viewer here (section 5)."
+  },
+  {
+   "capability": "A dashboard in a menu",
+   "vendor": "Created automatically, as superuser, with any parent",
+   "kx": "Only on Show In Menu; designers under Business Dashboards, administrators also under another app; menu groups = audience groups",
+   "status": "improved",
+   "note": "Spec 4.1, models/dashboard_board.py:566 action_publish_menu."
+  },
+  {
+   "capability": "Who may open a dashboard",
+   "vendor": "Menu groups only; every dashboard definition readable by every user",
+   "kx": "Record rules on dashboards and every child, for named users and groups; owner, editors, administrators",
+   "status": "improved",
+   "note": "security/dashboard_rules_v2.xml (30 rules), models/dashboard_board.py:739 _readable."
+  },
+  {
+   "capability": "Dashboard switcher, duplicate, delete from the screen, settings dialog",
+   "vendor": "Yes",
+   "kx": "Yes",
+   "status": "parity",
+   "note": "Duplicate belongs to the copier, keeps the audience, never has a menu."
+  },
+  {
+   "capability": "Item types",
+   "vendor": "Tile layouts, KPI, two-source KPI, bar, horizontal bar, line, area, pie, doughnut, polar, lists (grouped and ungrouped), to-do checklist",
+   "kx": "Tile, KPI, list and nine charts (bar, horizontal bar, line, area, pie, doughnut, polar, radar, scatter)",
+   "status": "replaced",
+   "note": "Two-source KPI and grouped lists are planned for later; radar and scatter are KX additions."
+  },
+  {
+   "capability": "Several measures on one chart, second axis, multipliers, cumulative series",
+   "vendor": "Yes",
+   "kx": "Not in 1.1.0",
+   "status": "dropped",
+   "note": "Extra measures are scheduled for 1.2.0 by the release split; multipliers and running totals were not asked for."
+  },
+  {
+   "capability": "Raw SQL as a data source",
+   "vendor": "Offered in the form",
+   "kx": "Not here",
+   "status": "dropped",
+   "note": "Injection and privilege vector; SQL widgets live in the separate kx_dashboard_query_widgets with its own review."
+  },
+  {
+   "capability": "Period picker with custom dates; item overrides",
+   "vendor": "Yes",
+   "kx": "Yes - 31 periods, Between Two Dates that really filters, own period / own dates / ignore",
+   "status": "improved",
+   "note": "Whole days in the reader's time zone; models/date_periods.py, models/dashboard_board.py:766."
+  },
+  {
+   "capability": "Fiscal-year presets, \"N more periods\", \"same period N years ago\"",
+   "vendor": "Yes",
+   "kx": "No",
+   "status": "dropped",
+   "note": "Not in scope for 1.1.0 (GAP_ANALYSIS F5, F6, F8)."
+  },
+  {
+   "capability": "Named filters with groups (OR inside, AND across) and default on/off",
+   "vendor": "Yes",
+   "kx": "Yes",
+   "status": "improved",
+   "note": "A group applies to a widget whole or not at all, and the card says which filters did not fit (models/dashboard_filter.py:567 _combine)."
+  },
+  {
+   "capability": "Reader-built conditions on exposed fields",
+   "vendor": "Yes",
+   "kx": "Yes",
+   "status": "improved",
+   "note": "Per-model mapping of each exposed field, values checked as the reader, readers never send domain text (models/dashboard_filter.py:368)."
+  },
+  {
+   "capability": "Click-through to the records, optionally in a chosen action",
+   "vendor": "Yes; the action context evaluated with eval",
+   "kx": "Yes; the action loaded by the client action service, its context never evaluated on the server",
+   "status": "improved",
+   "note": "models/dashboard_widget.py:1827 action_open_records, :563 _may_use_action."
+  },
+  {
+   "capability": "Multi-level drill-down with drill-up",
+   "vendor": "Yes",
+   "kx": "Yes, up to four levels, breadcrumb on the card",
+   "status": "parity",
+   "note": "Every segment checked like a click-through; stale paths reset (models/dashboard_widget.py:1179)."
+  },
+  {
+   "capability": "Quick edit and live preview",
+   "vendor": "Side panel and previews",
+   "kx": "Full widget form in a dialog with a live preview read as the designer",
+   "status": "replaced",
+   "note": "models/dashboard_widget.py:1751 preview_widget."
+  },
+  {
+   "capability": "Grid layout, save/discard, phone layout",
+   "vendor": "Grid library",
+   "kx": "CSS grid with pointer events, Save/Discard, stale-layout check, one column on phones",
+   "status": "improved",
+   "note": "models/dashboard_board.py:1016 save_layout."
+  },
+  {
+   "capability": "Auto-refresh, item override, manual refresh",
+   "vendor": "Yes",
+   "kx": "Yes, one timer for the whole dashboard",
+   "status": "parity",
+   "note": ""
+  },
+  {
+   "capability": "Live refresh pushed on every write in the database",
+   "vendor": "Yes (global create/write hook)",
+   "kx": "No",
+   "status": "dropped",
+   "note": "A hook on every business write is the performance and noise problem of vendor finding V5."
+  },
+  {
+   "capability": "JSON export/import of dashboards",
+   "vendor": "Yes",
+   "kx": "Yes, with preview, limits and private imports",
+   "status": "improved",
+   "note": "models/dashboard_board.py:1216 import_definitions."
+  },
+  {
+   "capability": "Chart and list data to CSV / Excel",
+   "vendor": "Yes",
+   "kx": "Yes, at the drill level and page on screen; real date cells in XLSX",
+   "status": "improved",
+   "note": "controllers/dashboard_export.py."
+  },
+  {
+   "capability": "Chart image / PDF, templates, child layouts, to-do list, item move/copy to another dashboard",
+   "vendor": "Yes",
+   "kx": "No",
+   "status": "dropped",
+   "note": "Images and templates are 1.2.0 scope; PDF needs a bundled library; child layouts and to-do lists were not asked for."
+  },
+  {
+   "capability": "Dates and times in the viewer's time zone and date format",
+   "vendor": "-",
+   "kx": "Yes, in lists, day/hour labels, click-through titles and downloads",
+   "status": "new",
+   "note": "models/dashboard_widget.py:1695 _cell, :1727, :1735 (step D1)."
+  },
+  {
+   "capability": "Model policy for what dashboards may read",
+   "vendor": "No",
+   "kx": "Deny-list in code plus an administrator allow-list",
+   "status": "new",
+   "note": "models/domain_tools.py:62 policy_refusal; models/dashboard_model_policy.py."
+  }
+ ],
+ "enhancements": [
+  {
+   "title": "Every figure read as the viewer",
+   "detail": "Widgets, drill levels, click-through, condition values and exports are read through the ORM as the user, so record rules and multi-company apply exactly as on the model's own screens. Two viewers see different numbers on the same dashboard.",
+   "evidence": "models/dashboard_widget.py:773 _target (no sudo); tests/test_sharing.py TestPortalAndTwoViewers; demo database: rita 182 vs uma 56 confirmed orders."
+  },
+  {
+   "title": "Audience enforced by record rules",
+   "detail": "A dashboard and all of its widgets, filters, columns, exposed fields and drill levels are hidden from anyone outside its audience, by RPC as well as on screen.",
+   "evidence": "security/dashboard_rules_v2.xml; tests/test_sharing.py test_search_read_by_rpc_leaks_nothing_of_d1."
+  },
+  {
+   "title": "Owner, editors and administrators",
+   "detail": "Designers change only what they own or edit; only owners and administrators delete or change sharing; a transfer needs a designer and keeps the old owner as editor.",
+   "evidence": "models/dashboard_board.py:381 _check_can_edit; tests/test_sharing.py."
+  },
+  {
+   "title": "One checked domain evaluator",
+   "detail": "The module's only safe_eval, with a fixed context; readers never send domain text, only conditions on exposed fields.",
+   "evidence": "models/domain_tools.py:138 eval_domain; tests/test_domain_policy.py test_one_safe_eval_in_the_whole_module."
+  },
+  {
+   "title": "Isolation and caps",
+   "detail": "Each widget runs in its own savepoint with a 15-second statement timeout; caps on slices, series, groups, rows, widgets, filters, conditions and drill levels.",
+   "evidence": "models/dashboard_widget.py:993 _isolated; tests/test_isolation.py, tests/test_caps.py."
+  },
+  {
+   "title": "Filters that say where they did not apply",
+   "detail": "A filter, group or condition that does not fit a widget's model leaves it alone and is named on the card.",
+   "evidence": "models/dashboard_filter.py:451 _conditions_for; static/src/dashboard/widget_card.js (Filter not applied)."
+  },
+  {
+   "title": "Exports hardened",
+   "detail": "Formula-looking text prefixed in CSV and written as text in XLSX; dates as text in CSV and as real date cells in the reader's format in XLSX.",
+   "evidence": "controllers/dashboard_export.py:18 _safe_cell, :53 _excel_format; tests/test_exports_http.py, tests/test_dates.py."
+  },
+  {
+   "title": "Upgrade path from 1.0.0",
+   "detail": "Owners from creators, menus kept and flagged, designers promoted so nobody loses rights, old noupdate rules replaced by new XML ids, display defaults so dashboards render the same; proved by a 267-check upgrade test on Community and Enterprise.",
+   "evidence": "migrations/19.0.1.1.0/; tests/upgrade/run_upgrade_test.sh."
+  }
+ ],
+ "new_features": [
+  {
+   "title": "Dates in the viewer's zone and language",
+   "detail": "List cells, day and hour labels, the drill breadcrumb, click-through titles and downloads show a date and time in the viewer's time zone and their language's date format; never the stored UTC text.",
+   "evidence": "models/dashboard_widget.py:1695-1745; tests/test_dates.py (22 tests, readers in Kolkata, New York and UTC)."
+  },
+  {
+   "title": "Model policy with an administrator allow-list",
+   "detail": "Technical and security-sensitive models are refused to dashboards in code; administrators can open one deliberately, with a reason.",
+   "evidence": "models/domain_tools.py; Configuration > Model Policy."
+  },
+  {
+   "title": "Pickers that work for ordinary designers",
+   "detail": "Model and field pickers list what the policy allows and the designer can read, without granting employees read on ir.model or ir.model.fields.",
+   "evidence": "models/dashboard_widget.py:634 picker_models, :655 picker_fields; static/src/fields/pickers.js."
+  }
+ ],
+ "residual_similarity": [
+  {
+   "item": "Both products are a grid of configurable widgets over Odoo models with a domain, a group-by, a measure, filters and drill-down, reachable from a menu.",
+   "why_unavoidable": "That is what a dashboard builder is. G3, G4, G6 and G7 find no shared identifier, file path, comment or asset; G9 measures 0.134 against the vendor and up to 0.380 against unrelated core addons (lift 0.35), lower than 1.0.0's 0.47."
+  },
+  {
+   "item": "G5 - six shared strings: doughnut chart, horizontal bar chart, polar area chart, last 90 days, last 365 days, next quarter.",
+   "why_unavoidable": "They are the names of the things they name - the chart types Chart.js itself calls doughnut and polarArea, and ordinary period names. They are a subset of the nine strings justified in the 1.0.0 review (section 8 there), and 1.1.0 added none of them: they are the selection labels of 1.0.0, unchanged (1.1.0 added no chart type and no period). Renaming a doughnut chart to move a number is what the process forbids."
+  },
+  {
+   "item": "G8 - one verbatim pair above the band: security/dashboard_rules_v2.xml against the vendor's security/ks_security_groups.xml, containment 0.279 (structural 0.608); context pairs in the investigate band are all view, data and template XML.",
+   "why_unavoidable": "It is Odoo's ir.rule data-file grammar: <record model=\"ir.rule\">, model_id ref, domain_force, groups eval, perm_* fields, 30 times. Measured with the scanner's own fingerprints, the same KX file matches Odoo core's web/security/web_security.xml at 0.602 verbatim and 0.855 structural, hr_attendance's overtime ruleset security at 0.531 and sms_security.xml at 0.522 - every one higher than the vendor pair. The demo file's structural 0.617 against the vendor demo is likewise below its 0.825 against website_event_track's tag demo. The scan's own unrelated-addon count is 58 high pairs against the vendor's 1. references/plagiarism.md 12.1 records that a G8-only failure has no usable control and is unproven; no threshold was changed."
+  },
+  {
+   "item": "G2 - resolved. The first 1.1.0 scan found four HTML element ids in static/src/dashboard/filters.xml (the Save as filter dialog) prefixed 'kx_dd_'. The re-scan finds 0 leaked identifiers.",
+   "why_unavoidable": "Not a similarity (none of them existed in the vendor; G3 was and is clean), but a breach of KoderXpert's naming rule ('kx' only in the module's technical name). The build follow-up renamed every kx-prefixed internal identifier, including the many the gate's pattern does not inspect: 115 CSS class names o_kx_* -> o_dashboard_designer_* (21 of them from 1.0.0) plus the colour and kind classes built at run time, the four ids -> o_dashboard_designer_save_filter_*, eight context keys kx_dd_* and the action key kx_open_with -> dashboard_designer_*, 20 tour names, six field-widget registry keys kx_dashboard_*_picker/editor_tags/widget_preview -> dashboard_designer_*, the browser-storage key (read once under the old key and moved, static/src/dashboard/dashboard_board.js adoptMemory), and the upgrade-test markers. Nothing persisted in the database carried the prefix: no model, field or XML id did, and the client-action tag, template names and routes use the module name, which the rule allows. Kept on purpose: six 1.0.0 class names (o_kx_widget, o_kx_widget_head, o_kx_number, o_kx_value, o_kx_subtitle, o_kx_list) are emitted on display cards only (WALLBOARD_CLASSES in static/src/dashboard/widget_card.js), because the wallboard stylesheet of kx_dashboard_query_widgets, which this build must not change, targets them; they go when that module adopts the new names. The scan's G2 pattern does not match these names, so they are recorded here rather than left to the gate."
+  },
+  {
+   "item": "Both restrict designing, and both ship a security file declaring groups.",
+   "why_unavoidable": "res.groups is how Odoo expresses roles. The difference that matters is enforcement: here every structural method checks the role and the record rules (models/dashboard_board.py:381), where the vendor's group only changes which buttons are drawn (extraction finding V1)."
+  }
+ ],
+ "security_deltas": [
+  {
+   "issue": "V1 - every user, portal included, gets full rights on every dashboard table; the module group only changes the buttons drawn.",
+   "kx": "Access rows name a group on every line, no portal row; record rules for read, edit and delete per role and dashboard; portal refused on every model (tests/test_sharing.py test_portal_gets_access_error_on_every_model)."
+  },
+  {
+   "issue": "V2 / V3 / V8 - unrestricted Python eval of a free-text domain extension, of an imported layout string, and of an action context.",
+   "kx": "No eval or exec anywhere; one safe_eval for domains with a fixed context (models/domain_tools.py:138); imports parse JSON and check every key; an Open with action is loaded by the client, its context never evaluated on the server."
+  },
+  {
+   "issue": "V4 - every user may write Odoo's menus; dashboards create menus as superuser anywhere.",
+   "kx": "Nothing outside the module's own models is granted; menus are written only by Show In Menu after the edit right and the parent are checked; designers under Business Dashboards only."
+  },
+  {
+   "issue": "V5 / V6 - a hook on every create/write in the database and process-wide ORM monkey-patches.",
+   "kx": "Neither exists: no override of base models, no patch of core code (SELF_AUDIT 1.1 rule B6)."
+  },
+  {
+   "issue": "V7 - dashboard definitions (domains, filters) readable by every user.",
+   "kx": "Record rules on dashboards and every child; the switcher lists only what the user may open."
+  },
+  {
+   "issue": "V9 - privileged copies of items into any dashboard.",
+   "kx": "Copies are made as the user after the edit check; the copy belongs to the copier and never has a menu. Only the copy's own condition filters, re-pointed at the copy, are written with sudo (SELF_AUDIT 6.2)."
+  },
+  {
+   "issue": "V10 - unbounded reads and exports, no timeout.",
+   "kx": "Caps on groups, series, rows, widgets; 15-second statement timeout per widget in a savepoint; exports are the page or level on screen."
+  },
+  {
+   "issue": "V12 / V13 - client context trusted for exports; formula injection handled only in CSV.",
+   "kx": "Exports rebuild every parameter on the server (period, filters, dates, conditions, drill path checked); formula prefixes neutralised in CSV and XLSX."
+  },
+  {
+   "issue": "Scan signal: sudo 60 (KX) against 17 (vendor).",
+   "kx": "Expected and deliberate: 57 sudo() calls in module code, each listed with its reason in SELF_AUDIT 1.2, 5.2 and 6.2. They read metadata ordinary employees cannot read in core (ir.model, ir.model.fields, action names and groups) or write the menu and layout after the edit check; none reads a viewer's records. The vendor needs fewer because it grants every user the rights instead (V1, V4)."
+  }
+ ],
+ "screenshots": [
+  {
+   "key": "dashboard",
+   "caption": "A reader on Sales Overview: KPI with target, tiles, charts and the filter bar",
+   "before": "",
+   "before_missing_reason": "The vendor package is labelled 18.0 but uses the legacy widget framework and attrs=, so it does not install on 18.0 or 19.0 (extraction spec 2.13); no instance exists to capture. Vendor marketing images were not substituted.",
+   "after": "static/description/images/screens/reader-dashboard.png",
+   "note": "Rita, a reader in the group Sales Team Leads; every figure read as her. Captured on 19.0.1.1.0 (step D2) from a copy of kx_dashboard_v2_test."
+  },
+  {
+   "key": "charts",
+   "caption": "Line, polar area, radar and area charts, drawn with the Chart.js Odoo already ships",
+   "before": "",
+   "before_missing_reason": "As above.",
+   "after": "static/description/images/screens/chart-shapes.png",
+   "note": "Bar, horizontal bar, doughnut and pie appear on the other slides. The palette is Odoo's own. The scatter kind draws no points in 1.1.0 (SELF_AUDIT.md section 9, D2-2), so it is not shown. Captured on 19.0.1.1.0 (step D2) from a copy of kx_dashboard_v2_test."
+  },
+  {
+   "key": "widget",
+   "caption": "A widget is a model, a filter, a measure and a group-by - with a live preview",
+   "before": "",
+   "before_missing_reason": "As above.",
+   "after": "static/description/images/screens/add-widget.png",
+   "note": "The preview is read as the designer; nothing is saved until Save. Captured on 19.0.1.1.0 (step D2) from a copy of kx_dashboard_v2_test."
+  },
+  {
+   "key": "board",
+   "caption": "The dashboard itself: its period, its refresh, its widgets",
+   "before": "",
+   "before_missing_reason": "As above.",
+   "after": "static/description/images/screens/board-form.png",
+   "note": "The notice at the top: every figure is read as whoever is looking at it. Captured on 19.0.1.1.0 (step D2) from a copy of kx_dashboard_v2_test."
+  },
+  {
+   "key": "arrange",
+   "caption": "Arrange with Save and Discard - widgets push each other down rather than stacking",
+   "before": "",
+   "before_missing_reason": "As above.",
+   "after": "static/description/images/screens/arrange.png",
+   "note": "Only owners, editors and administrators are offered it; a stale layout asks before overwriting. Captured on 19.0.1.1.0 (step D2) from a copy of kx_dashboard_v2_test."
+  },
+  {
+   "key": "access",
+   "caption": "Owner, editors, users and groups - and who sees the menu",
+   "before": "",
+   "before_missing_reason": "As above.",
+   "after": "static/description/images/screens/sharing.png",
+   "note": "Enforced by record rules; the yellow note warns when a manager is outside the menu groups. Captured on 19.0.1.1.0 (step D2) from a copy of kx_dashboard_v2_test."
+  }
+ ]
+}

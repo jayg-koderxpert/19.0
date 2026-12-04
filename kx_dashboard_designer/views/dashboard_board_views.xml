@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="dashboard_board_view_form" model="ir.ui.view">
+        <field name="name">dashboard.board.form</field>
+        <field name="model">dashboard.board</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard">
+                <header>
+                    <button name="action_open" type="object" string="Open"
+                            class="btn-primary"/>
+                    <button name="action_publish_menu" type="object"
+                            string="Show In Menu"
+                            invisible="menu_published or not can_edit or not id or menu_visibility_warning"/>
+                    <!-- The menu is shown to exactly the people who may open
+                         the dashboard. The one exception is a dashboard open
+                         to everyone in a company while some users have no
+                         access to that company: they would see a menu entry
+                         they cannot open, so ask first. -->
+                    <button name="action_publish_menu" type="object"
+                            string="Show In Menu"
+                            confirm="Some internal users have no access to this dashboard's company: they will see its menu but cannot open it. Show it in the menu anyway?"
+                            invisible="menu_published or not can_edit or not id or not menu_visibility_warning"/>
+                    <button name="action_unpublish_menu" type="object"
+                            string="Remove From Menu"
+                            invisible="not menu_published or not can_edit"/>
+                </header>
+                <sheet>
+                    <field name="can_edit" invisible="1"/>
+                    <field name="can_manage_sharing" invisible="1"/>
+                    <field name="is_dashboard_admin" invisible="1"/>
+                    <widget name="web_ribbon" title="In Menu" bg_color="text-bg-info"
+                            invisible="not menu_published"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Sales"/></h1>
+                    </div>
+                    <field name="note" placeholder="What this dashboard is for."/>
+
+                    <!--
+                        Said here because it is the one thing a designer should
+                        know and the product this replaces never says: a widget
+                        reads as whoever is looking at it, so nobody sees a
+                        figure they could not have worked out from the model's
+                        own screens.
+                    -->
+                    <div class="alert alert-info" role="alert">
+                        Every widget is read <strong>as the person looking at
+                        it</strong> - record rules, access rights and company
+                        filtering all apply. Somebody who cannot open Sales
+                        Orders sees a message on the widget, not a number.
+                        The <em>Sharing</em> page decides who may open the
+                        dashboard at all.
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="period"/>
+                            <field name="date_from" invisible="period != 'custom'"/>
+                            <field name="date_to" invisible="period != 'custom'"/>
+                            <field name="refresh_interval"/>
+                            <field name="click_filters"/>
+                        </group>
+                        <group>
+                            <field name="active" widget="boolean_toggle"/>
+                            <field name="widget_count" string="Widgets"/>
+                            <field name="audience_summary"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Widgets" name="widgets">
+                            <field name="widget_ids" context="{'default_board_id': id, 'dashboard_designer_hide_board': True}">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="kind"/>
+                                    <field name="model_id"/>
+                                    <field name="measure"/>
+                                    <field name="group_field_id" optional="show"/>
+                                    <field name="active" widget="boolean_toggle"
+                                           optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Filters" name="filters">
+                            <field name="filter_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="filter_group" optional="show"
+                                           placeholder="e.g. Region"/>
+                                    <field name="default_active" optional="show"/>
+                                    <field name="model_name"
+                                           placeholder="sale.order - or leave empty"
+                                           readonly="conditions"/>
+                                    <field name="conditions" column_invisible="1"/>
+                                    <field name="domain" readonly="conditions"
+                                           invisible="conditions"/>
+                                    <field name="conditions_summary" optional="show"
+                                           invisible="not conditions"/>
+                                    <field name="user_id" readonly="1"
+                                           optional="show" string="Private To"/>
+                                </list>
+                            </field>
+                            <div class="text-muted">
+                                A filter offered on the dashboard's own bar.
+                                Filters switched on together that share a
+                                <em>Group</em> are combined with OR (Belgium or
+                                France); different groups, and filters without
+                                one, with AND. <em>On By Default</em> filters
+                                start switched on; each reader can switch them
+                                off. A filter of domain text applies to widgets
+                                over <em>Applies To</em>, or - left empty - to
+                                every widget whose model has the fields it
+                                names. Filters built from conditions on the
+                                <em>Filterable Fields</em> are saved from the
+                                dashboard itself (Add condition, then Save as
+                                filter) and apply wherever those fields are
+                                mapped. Readers can save filters of their own,
+                                which appear here against their name and which
+                                nobody else sees.
+                            </div>
+                        </page>
+
+                        <page string="Filterable Fields" name="filter_fields">
+                            <field name="filter_field_ids">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="field_type"/>
+                                    <field name="mapped_models"/>
+                                </list>
+                                <form string="Filterable Field">
+                                    <sheet>
+                                        <group>
+                                            <field name="name" placeholder="e.g. Salesperson"/>
+                                        </group>
+                                        <field name="mapping_ids">
+                                            <list editable="bottom">
+                                                <field name="sequence" widget="handle"/>
+                                                <field name="model_id"
+                                                       widget="dashboard_designer_model_picker"
+                                                       options="{'no_create': True}"/>
+                                                <field name="model_name" column_invisible="1"/>
+                                                <field name="field_id"
+                                                       widget="dashboard_designer_field_picker"
+                                                       options="{'role': 'filter'}"
+                                                       required="1"/>
+                                            </list>
+                                        </field>
+                                        <div class="text-muted">
+                                            The field this means on each model
+                                            the dashboard reads: Salesperson is
+                                            <em>user_id</em> on sales orders and
+                                            on leads. Every row must be the same
+                                            kind of thing - a person, a date, a
+                                            number. Widgets over a model that is
+                                            not listed say the condition was not
+                                            applied to them.
+                                        </div>
+                                    </sheet>
+                                </form>
+                            </field>
+                            <div class="text-muted">
+                                The fields readers may filter this dashboard on
+                                with <em>Add condition</em> - at most 20. Readers
+                                never type a domain: they pick one of these, an
+                                operator and a value, and only see records they
+                                are allowed to see as choices.
+                            </div>
+                        </page>
+
+                        <page string="Sharing" name="sharing">
+                            <group>
+                                <group string="Who may change it">
+                                    <field name="user_id" options="{'no_create': True}"
+                                           readonly="not can_manage_sharing"/>
+                                    <field name="editor_ids" widget="dashboard_designer_editor_tags"
+                                           options="{'no_create': True}"
+                                           readonly="not can_manage_sharing"/>
+                                    <field name="lapsed_editor_ids" invisible="1"/>
+                                    <div colspan="2" class="text-muted small o_dashboard_designer_lapsed_note"
+                                         invisible="not lapsed_editor_ids">
+                                        Editors shown struck through no longer
+                                        hold the Designer role. They stay listed
+                                        but cannot change this dashboard until
+                                        the role is given back.
+                                    </div>
+                                </group>
+                                <group string="Who may open it">
+                                    <field name="audience_user_ids" widget="many2many_tags"
+                                           options="{'no_create': True}"/>
+                                    <field name="group_ids" widget="many2many_tags"
+                                           options="{'no_create': True}"/>
+                                    <field name="company_id" groups="base.group_multi_company"
+                                           options="{'no_create': True}"/>
+                                </group>
+                            </group>
+                            <div class="text-muted">
+                                Leave both <em>Shared With</em> lists empty and
+                                every internal user of the company may open it.
+                                Anybody else cannot open this dashboard or read
+                                its definition - its widgets, filters and
+                                domains are hidden from them too. The
+                                <em>figures</em> on it still follow Odoo's own
+                                access rules on each model, for every reader.
+                            </div>
+                            <div class="alert alert-warning o_dashboard_designer_menu_warning" role="alert"
+                                 invisible="not menu_visibility_warning">
+                                <field name="menu_visibility_warning" readonly="1"/>
+                            </div>
+                            <group string="Menu" name="menu">
+                                <group>
+                                    <field name="menu_published"/>
+                                    <field name="menu_name"
+                                           placeholder="Defaults to the dashboard's name"/>
+                                    <field name="allowed_parent_menu_ids" invisible="1"/>
+                                    <field name="parent_menu_id"
+                                           options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="menu_sequence"/>
+                                    <field name="icon"/>
+                                </group>
+                                <group>
+                                    <field name="menu_outside_policy"
+                                           invisible="not menu_outside_policy"/>
+                                    <field name="menu_id" readonly="1"
+                                           invisible="not menu_id"/>
+                                    <field name="action_id" readonly="1"
+                                           invisible="not action_id"/>
+                                    <field name="menu_group_id" readonly="1"
+                                           groups="base.group_no_one"
+                                           options="{'no_open': True}"
+                                           invisible="not menu_group_id"/>
+                                </group>
+                            </group>
+                            <div class="text-muted">
+                                A dashboard appears in a menu only when you press
+                                <em>Show In Menu</em> - never because it was
+                                created, copied or imported. The menu is shown to
+                                exactly the people who may open the dashboard: the
+                                groups and people it is shared with, its owner and
+                                editors, and dashboard administrators - only those
+                                with access to its company. When both
+                                <em>Shared With</em> lists are empty, it is shown
+                                to every internal user.
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="dashboard_board_view_list" model="ir.ui.view">
+        <field name="name">dashboard.board.list</field>
+        <field name="model">dashboard.board</field>
+        <field name="arch" type="xml">
+            <list string="Dashboards">
+                <header>
+                    <button name="action_export_definitions" type="object"
+                            string="Export Definitions"
+                            groups="kx_dashboard_designer.group_dashboard_designer"/>
+                </header>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="user_id" optional="show"/>
+                <field name="audience_summary" optional="show"/>
+                <field name="widget_count" string="Widgets"/>
+                <field name="menu_published" optional="show"/>
+                <field name="period" optional="hide"/>
+                <field name="refresh_interval" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company"
+                       optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="dashboard_board_view_search" model="ir.ui.view">
+        <field name="name">dashboard.board.search</field>
+        <field name="model">dashboard.board</field>
+        <field name="arch" type="xml">
+            <search string="Dashboards">
+                <field name="name"/>
+                <field name="user_id"/>
+                <filter string="My Dashboards" name="mine"
+                        domain="[('user_id', '=', uid)]"/>
+                <filter string="I Edit" name="i_edit"
+                        domain="[('editor_ids', 'in', [uid])]"/>
+                <filter string="Shared With Me" name="shared_with_me"
+                        domain="[('user_id', '!=', uid), ('editor_ids', 'not in', [uid])]"/>
+                <separator/>
+                <filter string="In A Menu" name="in_menu"
+                        domain="[('menu_published', '=', True)]"/>
+                <filter string="Menu Outside Policy" name="outside_policy"
+                        domain="[('menu_outside_policy', '=', True)]"/>
+                <filter string="No Active Owner" name="no_active_owner"
+                        domain="[('owner_active', '=', False)]"/>
+                <separator/>
+                <filter string="Archived" name="inactive"
+                        domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Owner" name="by_owner" domain="[]"
+                            context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="dashboard_board_action" model="ir.actions.act_window">
+        <field name="name">Dashboards</field>
+        <field name="res_model">dashboard.board</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Design a dashboard</p>
+            <p>
+                Add widgets over your own models, drag them where you want them,
+                share it with the people who need it, and show it in a menu
+                when it is ready.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_dashboard_boards" name="Dashboards"
+              parent="menu_dashboard_config"
+              action="dashboard_board_action" sequence="10"
+              groups="group_dashboard_designer"/>
+
+</odoo>

@@ -1,0 +1,20 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_dashboard_board_designer,dashboard.board manage,model_dashboard_board,group_dashboard_designer,1,1,1,1
+access_dashboard_widget_designer,dashboard.widget manage,model_dashboard_widget,group_dashboard_designer,1,1,1,1
+access_dashboard_widget_column_designer,dashboard.widget.column manage,model_dashboard_widget_column,group_dashboard_designer,1,1,1,1
+access_dashboard_filter_designer,dashboard.filter manage,model_dashboard_filter,group_dashboard_designer,1,1,1,1
+access_dashboard_board_user,dashboard.board read,model_dashboard_board,base.group_user,1,0,0,0
+access_dashboard_widget_user,dashboard.widget read,model_dashboard_widget,base.group_user,1,0,0,0
+access_dashboard_widget_column_user,dashboard.widget.column read,model_dashboard_widget_column,base.group_user,1,0,0,0
+access_dashboard_filter_user,dashboard.filter own,model_dashboard_filter,base.group_user,1,1,1,1
+access_dashboard_model_policy_user,dashboard.model.policy read,model_dashboard_model_policy,base.group_user,1,0,0,0
+access_dashboard_model_policy_admin,dashboard.model.policy manage,model_dashboard_model_policy,group_dashboard_admin,1,1,1,1
+access_dashboard_import_wizard_designer,dashboard.import.wizard use,model_dashboard_import_wizard,group_dashboard_designer,1,1,1,1
+access_dashboard_filter_field_designer,dashboard.filter.field manage,model_dashboard_filter_field,group_dashboard_designer,1,1,1,1
+access_dashboard_filter_field_user,dashboard.filter.field read,model_dashboard_filter_field,base.group_user,1,0,0,0
+access_dashboard_filter_field_mapping_designer,dashboard.filter.field.mapping manage,model_dashboard_filter_field_mapping,group_dashboard_designer,1,1,1,1
+access_dashboard_filter_field_mapping_user,dashboard.filter.field.mapping read,model_dashboard_filter_field_mapping,base.group_user,1,0,0,0
+access_dashboard_widget_drill_designer,dashboard.widget.drill manage,model_dashboard_widget_drill,group_dashboard_designer,1,1,1,1
+access_dashboard_widget_drill_user,dashboard.widget.drill read,model_dashboard_widget_drill,base.group_user,1,0,0,0
+access_dashboard_alert_user,dashboard.alert own,model_dashboard_alert,base.group_user,1,1,1,1
+access_dashboard_schedule_user,dashboard.schedule own,model_dashboard_schedule,base.group_user,1,1,1,1

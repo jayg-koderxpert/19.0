@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="kx_dashboard_designer.WidgetPreview">
+        <div class="o_dashboard_designer_widget_preview o_dashboard_designer mb-3">
+            <div class="d-flex align-items-center mb-1">
+                <span class="fw-bold">Preview</span>
+                <i t-if="state.loading" class="fa fa-circle-o-notch fa-spin ms-2 text-muted"/>
+                <span class="ms-auto text-muted small">Read as you; nothing is saved</span>
+            </div>
+            <div class="o_dashboard_designer_preview_frame">
+                <div t-if="state.failed" class="alert alert-danger small o_dashboard_designer_preview_failed"
+                     t-esc="state.failed"/>
+                <WidgetCard t-elif="state.figures"
+                            widget="state.figures"
+                            editing="false"
+                            display="true"
+                            onOpen.bind="noop"
+                            onExport.bind="noop"
+                            onDragStart.bind="noop"
+                            onResizeStart.bind="noop"/>
+            </div>
+        </div>
+    </t>
+
+</templates>

@@ -1,0 +1,2244 @@
+// The dashboard's own layout: the grid is CSS grid, and the cards are
+// Bootstrap cards wherever they are drawn - the widget form's preview, the
+// wallboard. On the dashboard screen itself they are glass, themed by the
+// block at the end of this file ("The dashboard screen's look").
+
+.o_dashboard_designer {
+    .o_dashboard_designer_filter_group_label {
+        white-space: nowrap;
+    }
+
+    .o_dashboard_designer_condition_chip {
+        font-weight: normal;
+        font-size: .8125rem;
+    }
+
+    .o_dashboard_designer_condition_record {
+        min-width: 12rem;
+    }
+
+    .o_dashboard_designer_grid {
+        display: grid;
+        // 40px rows, matched by cellHeight in dashboard_board.js. Changing one
+        // without the other makes a dragged widget land a row away from the
+        // pointer, which reads as the drag being broken.
+        grid-auto-rows: 40px;
+        gap: 12px;
+    }
+
+    .o_dashboard_designer_widget {
+        overflow: hidden;
+
+        .o_dashboard_designer_widget_head {
+            background-color: transparent;
+            border-bottom: 1px solid var(--o-gray-200, #e5e7eb);
+        }
+
+        // Dimmed, not hidden: opacity: 0 until :hover looks tidy on a desktop
+        // and puts the export buttons out of reach on a tablet, where there is
+        // no hover and so no way to make them appear at all.
+        //
+        // Its own overlay rather than a flex child of the header. Inside it,
+        // the truncating title ate the row and the buttons collapsed to zero
+        // width, and they shared a pointerdown handler with the drag gesture.
+        .o_dashboard_designer_widget_tools {
+            position: absolute;
+            top: 3px;
+            right: 4px;
+            z-index: 2;
+            opacity: .5;
+            transition: opacity .12s ease-in-out;
+        }
+        &:hover .o_dashboard_designer_widget_tools,
+        .o_dashboard_designer_widget_tools:focus-within { opacity: 1; }
+
+        .o_dashboard_designer_widget_head > span { min-width: 0; }
+
+        .o_dashboard_designer_value {
+            font-size: 2rem;
+            font-weight: 600;
+            line-height: 1.15;
+        }
+
+        .o_dashboard_designer_clickable { cursor: pointer; }
+
+        .o_dashboard_designer_chart { min-height: 0; }
+        .o_dashboard_designer_list { font-size: .8125rem; }
+
+        // The four colours are on the left edge rather than the whole card:
+        // a wall of saturated tiles is harder to read than a wall of white
+        // ones, and the colour is there to group widgets, not to shout.
+        &.o_dashboard_designer_slate   { border-left: 4px solid #64748b; }
+        &.o_dashboard_designer_indigo  { border-left: 4px solid #4338ca; }
+        &.o_dashboard_designer_teal    { border-left: 4px solid #0e7490; }
+        &.o_dashboard_designer_amber   { border-left: 4px solid #b45309; }
+        &.o_dashboard_designer_rose    { border-left: 4px solid #be123c; }
+        &.o_dashboard_designer_emerald { border-left: 4px solid #047857; }
+    }
+
+    .o_dashboard_designer_editing {
+        .o_dashboard_designer_widget_head { cursor: grab; }
+        .o_dashboard_designer_widget {
+            outline: 1px dashed var(--o-gray-400, #9ca3af);
+            user-select: none;
+        }
+    }
+
+    .o_dashboard_designer_resize {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 16px;
+        height: 16px;
+        cursor: nwse-resize;
+        // A corner, drawn rather than an image: two lines at 45 degrees is
+        // what every resize handle has looked like for thirty years.
+        background:
+            linear-gradient(135deg, transparent 50%,
+                            var(--o-gray-400, #9ca3af) 50% 60%,
+                            transparent 60% 70%,
+                            var(--o-gray-400, #9ca3af) 70% 80%,
+                            transparent 80%);
+    }
+
+    .o_dashboard_designer_widget { position: relative; }
+}
+
+// Phones (below Bootstrap md, the ui service's isSmall): one column in reading
+// order, no arranging, and a fixed height per kind - a grid row of 40px means
+// nothing on a screen a thumb wide.
+.o_dashboard_designer .o_dashboard_designer_grid.o_dashboard_designer_phone {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    > .o_dashboard_designer_widget { flex: 0 0 auto; }
+    > .o_dashboard_designer_kind_tile { height: 130px; }
+    > .o_dashboard_designer_kind_kpi { height: 170px; }
+    > .o_dashboard_designer_kind_list { height: 340px; }
+    > .o_dashboard_designer_widget:not(.o_dashboard_designer_kind_tile):not(.o_dashboard_designer_kind_kpi):not(.o_dashboard_designer_kind_list) {
+        height: 300px;
+    }
+}
+
+.o_dashboard_designer {
+    .o_dashboard_designer_custom_range .o_datetime_input { width: 9.5rem; }
+    .o_dashboard_designer_widget .o_dashboard_designer_number,
+    .o_dashboard_designer_widget .o_dashboard_designer_list tbody tr.o_dashboard_designer_clickable { cursor: pointer; }
+    .o_dashboard_designer_widget .o_dashboard_designer_number:not(.o_dashboard_designer_clickable) { cursor: default; }
+}
+
+.o_dashboard_designer_switcher_menu {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+// The live preview in the widget form: the same card, in a frame of its own.
+.o_dashboard_designer_widget_preview {
+    .o_dashboard_designer_preview_frame {
+        height: 300px;
+        position: relative;
+    }
+    .o_dashboard_designer_widget { height: 100%; }
+}
+
+// Beside the settings (992 px and up), the preview stays in view while the
+// settings column scrolls - in the dashboard's dialog and on the full page.
+@include media-breakpoint-up(lg) {
+    .o_dashboard_designer_preview_column > * {
+        position: sticky;
+        top: map-get($spacers, 3);
+        z-index: 1;
+    }
+}
+
+// Editors who no longer hold the Designer role: kept in the list, shown
+// struck through (spec 4.1.5, edge 2). The tag carries a colour index no
+// palette uses, so only these tags match.
+.o_field_dashboard_designer_editor_tags .o_tag[data-color="99"] {
+    opacity: .55;
+    text-decoration: line-through;
+}
+
+.o_dashboard_designer_import_preview .o_field_text,
+.o_dashboard_designer_import_preview .o_field_widget {
+    white-space: pre-wrap;
+    font-family: var(--font-monospace, monospace);
+    font-size: .8125rem;
+}
+
+.o_dashboard_designer_icon_choices {
+    display: grid;
+    grid-template-columns: repeat(8, 2.25rem);
+    gap: 2px;
+    padding: 4px;
+}
+
+
+// =============================================================================
+// The dashboard screen's look: frosted glass on a coloured backdrop.
+//
+// No colour is written here. Every one is a CSS variable that ThemeManager
+// (theme_manager.js) generates from the reader's one chosen colour and writes
+// on <html> while a dashboard is on screen - so the dropdowns, popovers and
+// dialogs drawn outside the dashboard read the same ones, and html.o_kx_themed
+// scopes the rules for them. Where the menu sits is the data-nav attribute,
+// set by LayoutManager (layout_manager.js).
+// =============================================================================
+
+$kx-sidenav-open: 272px;
+$kx-sidenav-folded: 92px;
+$kx-switch: .3s;
+
+@mixin kx-glass($radius: 22px) {
+    border-radius: $radius;
+    border: 1px solid var(--line);
+    background: linear-gradient(160deg, var(--glass) 0%, var(--glass-2) 100%);
+    box-shadow: 0 10px 30px var(--shadow), inset 0 1px 0 var(--hover);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+// The theme colours registered as colours, so a change of theme - a colour
+// picked, or another dashboard opened - fades every one of them over about
+// 250ms, the backdrop gradient included (which CSS cannot transition
+// otherwise), instead of snapping from one dashboard's look to the next.
+// Charts do not read these mid-fade: they take ThemeManager's final values.
+$kx-theme-colours: bg1, bg2, bg-mid, glow, glow-soft, glass, glass-2, surface, line,
+    line-strong, hover, active, text, muted, accent, accent-fill, accent-ink, ring, link,
+    shadow, scrim, positive, negative, warning, edge-slate, edge-indigo, edge-teal,
+    edge-amber, edge-rose, edge-emerald, chart-1, chart-2, chart-3, chart-4, chart-5, chart-6;
+
+@each $name in $kx-theme-colours {
+    @property --#{$name} { syntax: '<color>'; inherits: true; initial-value: transparent; }
+}
+
+html.o_kx_themed {
+    $fades: ();
+    @each $name in $kx-theme-colours {
+        $fades: append($fades, --#{$name} .25s ease, comma);
+    }
+    transition: $fades;
+}
+
+// A theme change fades colours only: background, border and text colour,
+// about 200ms. :where() keeps this at zero specificity, so an element with
+// a transition of its own (a width, an opacity) keeps it.
+:where(.o_kx_dashboard, html.o_kx_themed :is(.o-dropdown--menu, .popover, .modal)) :where(*) {
+    transition-property: background-color, border-color, color;
+    transition-duration: .2s;
+    transition-timing-function: ease;
+}
+
+.o_kx_dashboard {
+    color: var(--text);
+    color-scheme: var(--scheme);
+    // No grey flash where a tap lands on a phone.
+    -webkit-tap-highlight-color: transparent;
+    * { -webkit-tap-highlight-color: transparent; }
+    background:
+        radial-gradient(45% 55% at 2% 55%, var(--glow), transparent 70%),
+        radial-gradient(40% 35% at 15% 100%, var(--glow-soft), transparent 75%),
+        radial-gradient(60% 45% at 85% 105%, var(--glow-soft), transparent 75%),
+        linear-gradient(180deg, var(--bg1) 0%, var(--bg-mid) 55%, var(--bg2) 100%);
+
+    // Bootstrap's muted grey is unreadable on a coloured backdrop.
+    .text-muted { color: var(--muted) !important; }
+
+    .o_kx_glass {
+        position: relative;
+        color: var(--text);
+        @include kx-glass;
+    }
+
+    // One focus ring for everything here: the accent, nudged until it stands
+    // out from the backdrop at 3:1 (--ring). Nothing else draws focus - no
+    // Bootstrap glow, no browser default.
+    :is(button, a, select, input, textarea, [tabindex]):focus { box-shadow: none; }
+    :is(button, a, select, input, textarea, [tabindex]):focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+    }
+    :is(button, a, select, input, textarea, [tabindex]):focus:not(:focus-visible) { outline: none; }
+
+    .o_kx_icon {
+        flex: 0 0 auto;
+        width: 22px;
+        height: 22px;
+    }
+}
+
+.o_kx_dashboard_layout {
+    gap: 24px;
+    padding: 20px 0 20px 20px;
+}
+
+.o_kx_dashboard_main {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    overflow-y: auto;
+    padding: 4px 20px 24px 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--active) transparent;
+}
+
+// ------------------------------------------------------------------ header
+
+.o_kx_dashboard_head {
+    flex: 0 0 auto;
+    padding: 26px 30px 24px;
+
+    .o_kx_dashboard_title {
+        margin: 0;
+        font-size: 1.9rem;
+        font-weight: 800;
+        line-height: 1.2;
+        color: var(--text);
+    }
+    .o_kx_dashboard_company {
+        margin-top: 4px;
+        font-size: 1.05rem;
+        color: var(--muted);
+    }
+    .o_kx_dashboard_filters { margin-top: 20px; }
+}
+
+// Round glass buttons: header actions and a widget's downloads.
+.o_kx_round {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    color: var(--text);
+    background: var(--hover);
+    transition: background-color .12s ease;
+
+    &:hover, &:focus-visible { background: var(--active); }
+    &.o_kx_on {
+        color: var(--accent-ink);
+        background: var(--accent-fill);
+        border-color: var(--accent-fill);
+    }
+
+    &.o_kx_round_sm { width: 30px; height: 30px; font-size: .8rem; }
+}
+
+// The period and the filters, as pills.
+.o_kx_pill {
+    height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--text);
+    background: var(--hover);
+    font-size: 1.05rem;
+    white-space: nowrap;
+    transition: background-color .12s ease;
+
+    &:hover, &:focus-visible { background: var(--active); }
+    &.o_kx_on {
+        color: var(--accent-ink);
+        background: var(--accent-fill);
+        border-color: var(--accent-fill);
+    }
+}
+
+.o_kx_select_wrap {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+
+    // The chevron, drawn in the text colour: a select's own background
+    // image is a fixed colour and cannot follow the theme.
+    &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: 20px;
+        width: 9px;
+        height: 9px;
+        border-right: 2px solid var(--text);
+        border-bottom: 2px solid var(--text);
+        transform: translateY(-70%) rotate(45deg);
+        pointer-events: none;
+    }
+}
+
+.o_kx_pill_select {
+    appearance: none;
+    -webkit-appearance: none;
+    // Odoo stretches every select to the width of its container.
+    width: auto;
+    min-width: 180px;
+    padding-right: 48px;
+    cursor: pointer;
+
+    // The open list is drawn by the browser on its own surface; give it the
+    // theme's colours rather than the browser's.
+    option { color: var(--text); background-color: var(--bg2); }
+}
+
+.o_kx_dashboard_note {
+    color: var(--muted);
+    font-size: .875rem;
+}
+
+
+// --------------------------------------------- the dashboard screen's cards
+// Scoped to the dashboard: the same card is drawn in the widget form's preview
+// and on the wallboard, which keep the plain Bootstrap card above.
+
+.o_kx_dashboard {
+    // Glass alerts and empty states, in the theme's text colour.
+    .alert.o_kx_glass {
+        margin: 0;
+        padding: 18px 22px;
+        color: var(--text);
+        border-left: 3px solid var(--ring);
+    }
+    .o_dashboard_designer_error.alert { border-left-color: var(--negative); }
+    .o_kx_alert_warning.alert { border-left-color: var(--warning); }
+    .o_view_nocontent.o_kx_glass { color: var(--text); }
+
+    .o_dashboard_designer_widget.card {
+        --card-bg: transparent;
+        --card-color: var(--text);
+        --card-border-color: var(--line);
+        @include kx-glass;
+        color: var(--text);
+
+        // The header stays the drag handle; it only loses its rule and grey.
+        // The right padding keeps the title clear of the download and menu
+        // buttons that sit over the card's top corner.
+        .o_dashboard_designer_widget_head.card-header {
+            padding: 16px 116px 2px 20px !important;
+            border-bottom: 0;
+            background: transparent;
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+        .card-body { padding: 6px 20px 16px !important; }
+
+        .o_dashboard_designer_value {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        // Downloads, the widget menu and the pager: small round glass buttons.
+        :is(.o_dashboard_designer_widget_tools, .o_dashboard_designer_pager) .btn-light {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 30px;
+            height: 30px;
+            padding: 0 6px;
+            border-radius: 999px;
+            border-color: var(--line) !important;
+            color: var(--text);
+            background: var(--hover);
+            &:hover, &:focus-visible { background: var(--active); }
+        }
+        .o_dashboard_designer_widget_tools { top: 12px; right: 12px; }
+
+        .o_dashboard_designer_list {
+            --table-bg: transparent;
+            --table-color: var(--text);
+            --table-hover-bg: var(--hover);
+            --table-hover-color: var(--text);
+            --table-border-color: var(--line);
+            th { color: var(--muted); font-weight: 600; }
+        }
+        .progress { background-color: var(--hover); }
+        .progress-bar { background-color: var(--accent-fill); }
+        .btn-link { color: var(--text); }
+    }
+
+    // The colour edge: the designer's choice per widget, as a hue offset
+    // from the theme colour (--edge-*), so the six stay distinct from each
+    // other and in keeping with whatever colour the reader picked.
+    @each $edge in slate, indigo, teal, amber, rose, emerald {
+        .o_dashboard_designer_widget.card.o_dashboard_designer_#{$edge} {
+            border-left: 3px solid var(--edge-#{$edge});
+        }
+    }
+
+    .o_dashboard_designer_editing .o_dashboard_designer_widget {
+        outline: 1px dashed var(--muted);
+        outline-offset: 2px;
+    }
+    .o_dashboard_designer_resize {
+        right: 4px;
+        bottom: 4px;
+        background:
+            linear-gradient(135deg, transparent 50%,
+                            var(--muted) 50% 60%,
+                            transparent 60% 70%,
+                            var(--muted) 70% 80%,
+                            transparent 80%);
+    }
+
+    // ---- The header card: switcher, period, filters.
+    .o_kx_dashboard_switcher {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        max-width: 100%;
+        color: var(--text) !important;
+        .o_kx_switcher_caret { font-size: 1.4rem; color: var(--muted); }
+    }
+    .o_kx_dashboard_title {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 1.9rem;
+        font-weight: 800;
+        line-height: 1.2;
+    }
+    .o_kx_dashboard_actions {
+        .o_kx_pill { height: 38px; padding: 0 16px; font-size: .95rem; }
+        :is(.o_kx_pill, .o_kx_round):disabled { opacity: .5; cursor: not-allowed; }
+    }
+
+    .o_dashboard_designer_filter_strip { margin-top: 14px; }
+    .o_dashboard_designer_filter_bar {
+        .btn {
+            height: 38px;
+            padding: 0 16px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            color: var(--text);
+            background: var(--hover);
+            &:hover, &:focus-visible { background: var(--active); }
+        }
+        .btn-primary.o_dashboard_designer_filter_active {
+            color: var(--accent-ink);
+            background: var(--accent-fill);
+            border-color: var(--accent-fill);
+        }
+        .border { border-color: var(--line) !important; }
+        .o_dashboard_designer_condition_chip {
+            color: var(--text);
+            background: var(--hover) !important;
+            border: 1px solid var(--line);
+        }
+    }
+
+    // Inputs on glass: the custom range and the condition editor.
+    .o_kx_dashboard_head :is(.form-control, .form-select, .o_datetime_input) {
+        color: var(--text);
+        background-color: var(--hover);
+        border-color: var(--line);
+        &::placeholder { color: var(--muted); }
+        option { color: var(--text); background-color: var(--bg2); }
+    }
+}
+
+// Phones: 1.1.0's reading-order column, at a height that fits the glass
+// card's padding. The card's own h-100 is !important, which otherwise beats
+// the per-kind heights and stretches a tile until its value is off screen.
+.o_kx_dashboard .o_dashboard_designer_grid.o_dashboard_designer_phone {
+    > .o_dashboard_designer_widget { height: auto !important; }
+    > .o_dashboard_designer_kind_tile { min-height: 150px; }
+    > .o_dashboard_designer_kind_kpi { min-height: 190px; }
+    > .o_dashboard_designer_kind_list { height: 360px !important; }
+    > .o_dashboard_designer_widget:not(.o_dashboard_designer_kind_tile):not(.o_dashboard_designer_kind_kpi):not(.o_dashboard_designer_kind_list) {
+        height: 320px !important;
+    }
+}
+
+// Between a phone and a desktop, one column: twelve columns of a tablet in
+// portrait are too narrow to read. Each widget keeps the height it was given
+// (--kx-rows, from the card). Below 768px the phone layout above applies.
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .o_kx_dashboard .o_dashboard_designer_grid:not(.o_dashboard_designer_phone) {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-auto-rows: auto;
+
+        > .o_dashboard_designer_widget {
+            grid-column: 1 / -1 !important;
+            grid-row: auto !important;
+            min-height: calc(var(--kx-rows, 4) * 40px + (var(--kx-rows, 4) - 1) * 12px);
+        }
+    }
+}
+
+// --------------------------------------------------------------- side menu
+//
+// One menu, four layouts. The rules here are the vertical menu on the left;
+// the data-nav blocks further down mirror it to the right, lay it out as a
+// bar across the top, or as a tab bar along the bottom on a phone.
+
+.o_kx_sidenav {
+    flex: 0 0 auto;
+    display: flex;
+    height: 100%;
+    min-width: 0;
+
+    .o_kx_sidenav_glass {
+        display: flex;
+        flex-direction: column;
+        width: $kx-sidenav-open;
+        height: 100%;
+        padding: 22px 18px 18px;
+        border-radius: 32px;
+        border: 1px solid var(--line);
+        color: var(--text);
+        background: linear-gradient(180deg, var(--glass) 0%, var(--glass-2) 100%);
+        box-shadow: 0 14px 36px var(--shadow), inset 0 1px 0 var(--active);
+        backdrop-filter: blur(18px) saturate(150%);
+        -webkit-backdrop-filter: blur(18px) saturate(150%);
+        transition: width .2s ease, padding .2s ease;
+        // On a short screen the whole panel scrolls rather than squeezing the
+        // menu list down to nothing.
+        overflow-x: hidden;
+        overflow-y: auto;
+        scrollbar-width: none;
+    }
+
+    .o_kx_icon { width: 26px; height: 26px; }
+
+    .o_kx_sidenav_top {
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+    .o_kx_sidenav_apps_menu { display: flex; flex: 0 0 auto; }
+
+    .o_kx_sidenav_toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        color: var(--text);
+        background: var(--hover);
+        .o_kx_icon { width: 22px; height: 22px; }
+        &:hover, &:focus-visible, &.show { background: var(--active); }
+        &.o_kx_sidenav_apps { font-size: 1.25rem; }
+        // The dropdown marks its toggle; no Bootstrap caret on a round button.
+        &::after { display: none; }
+    }
+
+    // Wraps rather than truncating: "Business Da..." names nothing.
+    .o_kx_sidenav_brand {
+        flex: 1 1 auto;
+        min-width: 0;
+        font-size: 1.1rem;
+        font-weight: 800;
+        line-height: 1.2;
+        color: var(--text);
+        overflow-wrap: break-word;
+    }
+
+    .o_kx_sidenav_rule {
+        flex: 0 0 auto;
+        width: 100%;
+        margin: 18px 0;
+        border: 0;
+        border-top: 1px solid var(--line);
+        opacity: 1;
+    }
+
+    .o_kx_sidenav_account {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        color: inherit;
+        background: none;
+        text-align: start;
+        &::after { display: none; }
+
+        .o_kx_sidenav_avatar_wrap {
+            position: relative;
+            flex: 0 0 auto;
+        }
+        .o_kx_sidenav_avatar {
+            display: block;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 0 0 3px var(--active);
+        }
+        .o_kx_sidenav_presence {
+            position: absolute;
+            right: -1px;
+            bottom: 3px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--positive);
+            box-shadow: 0 0 0 3px var(--bg-mid);
+        }
+        .o_kx_sidenav_account_text {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        .o_kx_sidenav_account_name { font-weight: 700; font-size: 1.05rem; }
+        .o_kx_sidenav_account_hint { font-size: .8rem; color: var(--muted); }
+    }
+
+    .o_kx_sidenav_heading {
+        margin: 0 0 12px 4px;
+        font-size: .95rem;
+        font-weight: 600;
+        letter-spacing: .12em;
+        color: var(--muted);
+    }
+
+    // The list never scrolls on its own: on a short screen the whole panel
+    // scrolls, so no entry is ever clipped behind a list that does not look
+    // scrollable. It grows to push the systray and Log Out to the bottom
+    // when there is room.
+    .o_kx_sidenav_items {
+        flex: 1 0 auto;
+        margin: 0;
+    }
+
+    .o_kx_sidenav_item {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        width: 100%;
+        min-height: 58px;
+        margin: 4px 0;
+        padding: 0 14px;
+        border: 1px solid transparent;
+        border-radius: 16px;
+        color: var(--text);
+        background: none;
+        font-size: .95rem;
+        font-weight: 500;
+        text-align: start;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color .12s ease;
+
+        &::after { display: none; }
+        &:hover, &:focus-visible, &.show {
+            color: var(--text);
+            background: var(--hover);
+        }
+        .o_kx_sidenav_more { opacity: .6; }
+        &.o_kx_active {
+            font-weight: 600;
+            background: var(--active);
+            border-color: var(--line);
+            box-shadow: inset 0 1px 0 var(--hover);
+
+            // The active indicator: a bar on the menu's outer edge (left
+            // here, mirrored to the right, under the item in the top bar).
+            &::before {
+                content: "";
+                position: absolute;
+                top: 22%;
+                bottom: 22%;
+                left: -1px;
+                width: 3px;
+                border-radius: 3px;
+                background: var(--ring);
+            }
+        }
+        .o_kx_sidenav_label { min-width: 0; }
+    }
+
+    // Systray entries, as installed apps draw them for the top bar: buttons
+    // and dropdown toggles with an icon and sometimes a counter. Given the
+    // menu's colours and a round frame; their menus open as they would from
+    // the top bar.
+    .o_kx_sidenav_tray {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        margin-bottom: 6px;
+
+        > *:not(.o_kx_sidenav_item) { display: flex; }
+        :is(button, a, .o_nav_entry, .dropdown-toggle) {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 44px;
+            height: 44px;
+            padding: 0 10px;
+            border: 0;
+            border-radius: 14px;
+            color: var(--text);
+            background: none;
+            font-size: 1.15rem;
+            text-decoration: none;
+            &::after { display: none; }
+            &:hover, &:focus-visible, &.show { background: var(--hover); }
+        }
+        // The company switcher names the company: a full-width row, not an icon.
+        .o_switch_company_menu {
+            flex: 1 0 100%;
+            min-width: 0;
+            :is(button, .dropdown-toggle) {
+                width: 100%;
+                justify-content: flex-start;
+                font-size: .9rem;
+                > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+            }
+        }
+        // A counter sits on the icon's corner, like the top bar's.
+        .badge {
+            position: absolute;
+            top: 2px;
+            right: 0;
+            min-width: 20px;
+            padding: 3px 6px;
+            border-radius: 999px;
+            border: 2px solid var(--bg-mid);
+            background: var(--accent-fill) !important;
+            color: var(--accent-ink) !important;
+            font-size: .7rem;
+            line-height: 1;
+        }
+    }
+
+    .o_kx_sidenav_user { width: 100%; }
+
+    // ---- Folded: icons only, centred.
+    &.o_kx_sidenav_collapsed {
+        .o_kx_sidenav_glass {
+            width: $kx-sidenav-folded;
+            padding: 22px 12px 18px;
+            align-items: center;
+        }
+        .o_kx_sidenav_top {
+            flex-direction: column;
+            gap: 14px;
+            .o_kx_sidenav_apps_menu { order: 1; }
+            .o_kx_sidenav_brand { order: 2; }
+        }
+        .o_kx_sidenav_more { display: none; }
+        .o_kx_sidenav_rule { margin: 12px 0; }
+        .o_kx_sidenav_account .o_kx_sidenav_avatar { width: 50px; height: 50px; }
+        .o_kx_sidenav_item { min-height: 50px; width: 52px; margin: 3px auto; }
+
+        // Two to a row: three systray icons stacked would eat the menu.
+        .o_kx_sidenav_tray {
+            gap: 2px;
+            :is(button, a, .o_nav_entry, .dropdown-toggle) {
+                min-width: 32px;
+                height: 34px;
+                padding: 0 4px;
+                font-size: 1rem;
+            }
+            .o_switch_company_menu { flex: 0 0 auto; }
+            .o_switch_company_menu :is(button, .dropdown-toggle) { width: auto; justify-content: center; }
+            // The switcher's own small-screen look: a building, not the name.
+            .o_switch_company_menu .fa-building { display: inline-block !important; }
+            .o_switch_company_menu .oe_topbar_name { display: none !important; }
+        }
+        .o_kx_sidenav_heading { margin-left: 0; text-align: center; }
+        .o_kx_sidenav_label { display: none; }
+        .o_kx_sidenav_account { justify-content: center; }
+        .o_kx_sidenav_items,
+        .o_kx_sidenav_tray { width: 100%; }
+        .o_kx_sidenav_item {
+            justify-content: center;
+            padding: 0;
+        }
+    }
+}
+
+// The view transition (LayoutManager.animate) morphs these two between
+// layouts instead of cross-fading the whole page - named only *while* it runs
+// (html.o_kx_view_transition). A view-transition-name makes its element a
+// backdrop root: every frosted pane inside it then blurs nothing, and the
+// backdrop behind shows through sharp. Named all the time (1.1.1 - 1.1.11),
+// no glass on a dashboard was ever frosted.
+html.o_kx_view_transition {
+    .o_kx_sidenav { view-transition-name: o-kx-nav; }
+    .o_kx_dashboard_main { view-transition-name: o-kx-main; }
+}
+
+// ------------------------------------------------------- data-nav="right"
+// The left layout, mirrored: menu on the right, its arrow and the active
+// indicator flipped (the arrow's direction is chosen in side_menu.js).
+
+.o_kx_dashboard[data-nav="right"] {
+    .o_kx_dashboard_layout {
+        flex-direction: row-reverse;
+        padding: 20px 20px 20px 0;
+    }
+    .o_kx_dashboard_main { padding: 4px 4px 24px 20px; }
+    .o_kx_sidenav .o_kx_sidenav_top { flex-direction: row; }
+    .o_kx_sidenav.o_kx_sidenav_collapsed .o_kx_sidenav_top { flex-direction: column; }
+    .o_kx_sidenav_item.o_kx_active::before { left: auto; right: -1px; }
+}
+
+// --------------------------------------------------------- data-nav="top"
+// A horizontal bar: apps and title, then the menus in a row, then search,
+// the systray, the company, the avatar and log out on the right. The order
+// property rearranges the one markup; nothing is duplicated.
+
+.o_kx_dashboard[data-nav="top"] {
+    .o_kx_dashboard_layout {
+        flex-direction: column;
+        gap: 18px;
+        padding: 16px 20px 0;
+    }
+    .o_kx_dashboard_main {
+        flex: 1 1 auto;
+        height: auto;
+        padding: 4px 0 24px;
+    }
+
+    .o_kx_sidenav {
+        height: auto;
+        width: 100%;
+
+        .o_kx_sidenav_glass {
+            flex-direction: row;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            height: 64px;
+            padding: 8px 14px;
+            border-radius: 22px;
+            overflow: hidden;
+        }
+
+        .o_kx_sidenav_top {
+            flex: 0 0 auto;
+            flex-direction: row-reverse;
+            gap: 10px;
+        }
+        .o_kx_sidenav_fold,
+        .o_kx_sidenav_rule,
+        .o_kx_sidenav_heading { display: none; }
+        .o_kx_sidenav_brand {
+            flex: 0 1 auto;
+            max-width: 200px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        // The menus: one scrollable row, so a narrow screen scrolls the row
+        // rather than the page. The faded end says there is more.
+        .o_kx_sidenav_items {
+            order: 1;
+            display: flex;
+            flex: 1 1 auto;
+            gap: 4px;
+            min-width: 0;
+            min-height: 0;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
+            // A mask reads only alpha: any opaque colour draws the fade.
+            mask-image: linear-gradient(to right, var(--text) calc(100% - 28px), transparent);
+            > li { flex: 0 0 auto; }
+        }
+        .o_kx_sidenav_item {
+            width: auto;
+            min-height: 44px;
+            margin: 0;
+            padding: 0 14px;
+            gap: 10px;
+            .o_kx_icon { width: 22px; height: 22px; }
+            .o_kx_sidenav_more { transform: rotate(90deg); }
+            &.o_kx_active::before {
+                top: auto;
+                bottom: -1px;
+                left: 22%;
+                right: 22%;
+                width: auto;
+                height: 3px;
+            }
+        }
+
+        .o_kx_sidenav_tray {
+            order: 2;
+            flex: 0 0 auto;
+            flex-wrap: nowrap;
+            gap: 2px;
+            margin: 0;
+            .o_switch_company_menu { flex: 0 0 auto; }
+            .o_switch_company_menu :is(button, .dropdown-toggle) { width: auto; max-width: 220px; }
+        }
+        .o_kx_sidenav_user {
+            order: 4;
+            width: auto;
+            flex: 0 0 auto;
+        }
+        .o_kx_sidenav_account {
+            .o_kx_sidenav_avatar { width: 40px; height: 40px; box-shadow: 0 0 0 2px var(--active); }
+            .o_kx_sidenav_presence { width: 11px; height: 11px; bottom: 0; box-shadow: 0 0 0 2px var(--bg-mid); }
+            .o_kx_sidenav_account_text { display: none; }
+        }
+        .o_kx_sidenav_logout {
+            order: 5;
+            flex: 0 0 auto;
+            width: 44px;
+            min-height: 44px;
+            margin: 0;
+            padding: 0;
+            justify-content: center;
+            .o_kx_sidenav_label { display: none; }
+        }
+    }
+
+    @media (max-width: 991.98px) {
+        .o_kx_sidenav .o_kx_sidenav_brand { display: none; }
+        .o_kx_sidenav .o_kx_sidenav_item .o_kx_sidenav_label { display: none; }
+        .o_kx_sidenav .o_kx_sidenav_item.o_kx_active .o_kx_sidenav_label { display: inline; }
+    }
+}
+
+// ------------------------------------------------------ data-nav="bottom"
+// A phone, whatever the setting: a tab bar along the bottom with the menus
+// as icons. The title and the company are in the header card already.
+
+.o_kx_dashboard[data-nav="bottom"] {
+    .o_kx_dashboard_layout {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px 10px 0;
+    }
+    .o_kx_dashboard_main {
+        flex: 1 1 auto;
+        height: auto;
+        padding: 2px 0 12px;
+        gap: 14px;
+    }
+    .o_kx_dashboard_head { padding: 18px; }
+    .o_kx_dashboard_head .o_kx_dashboard_title { font-size: 1.5rem; }
+
+    .o_kx_sidenav {
+        order: 2;
+        height: auto;
+        width: 100%;
+        padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+
+        .o_kx_sidenav_glass {
+            flex-direction: row;
+            align-items: center;
+            gap: 2px;
+            width: 100%;
+            height: 62px;
+            padding: 6px 8px;
+            border-radius: 22px;
+            overflow: hidden;
+        }
+        .o_kx_sidenav_fold,
+        .o_kx_sidenav_brand,
+        .o_kx_sidenav_rule,
+        .o_kx_sidenav_heading,
+        .o_kx_sidenav_logout,
+        .o_kx_sidenav_label,
+        .o_kx_sidenav_more,
+        .o_switch_company_menu { display: none; }
+        .o_kx_sidenav_top { flex: 0 0 auto; flex-direction: row; }
+
+        .o_kx_sidenav_items {
+            order: 1;
+            display: flex;
+            flex: 1 1 auto;
+            gap: 2px;
+            min-width: 0;
+            min-height: 0;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
+            > li { flex: 0 0 auto; }
+        }
+        .o_kx_sidenav_item {
+            width: 46px;
+            min-height: 46px;
+            margin: 0;
+            padding: 0;
+            justify-content: center;
+            border-radius: 14px;
+            .o_kx_icon { width: 22px; height: 22px; }
+            &.o_kx_active::before {
+                top: -1px;
+                bottom: auto;
+                left: 25%;
+                right: 25%;
+                width: auto;
+                height: 3px;
+            }
+        }
+        .o_kx_sidenav_tray {
+            order: 2;
+            flex: 0 0 auto;
+            flex-wrap: nowrap;
+            gap: 0;
+            margin: 0;
+            :is(button, a, .o_nav_entry, .dropdown-toggle) {
+                min-width: 38px;
+                height: 42px;
+                padding: 0 6px;
+                font-size: 1rem;
+            }
+        }
+        .o_kx_sidenav_user {
+            order: 3;
+            width: auto;
+            flex: 0 0 auto;
+        }
+        .o_kx_sidenav_account {
+            .o_kx_sidenav_avatar { width: 36px; height: 36px; box-shadow: 0 0 0 2px var(--active); }
+            .o_kx_sidenav_presence { width: 10px; height: 10px; bottom: 0; box-shadow: 0 0 0 2px var(--bg-mid); }
+            .o_kx_sidenav_account_text { display: none; }
+        }
+    }
+}
+
+// ----------------------------------------------------- switching animation
+// LayoutManager.animate: a view transition where the browser has one, about
+// 300ms; elsewhere this fade on the new layout.
+
+::view-transition-group(o-kx-nav),
+::view-transition-group(o-kx-main) {
+    animation-duration: $kx-switch;
+    animation-timing-function: cubic-bezier(.2, .8, .2, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: $kx-switch; }
+
+@keyframes o_kx_nav_fade {
+    from { opacity: 0; transform: scale(.985); }
+    to { opacity: 1; transform: none; }
+}
+.o_kx_nav_switching :is(.o_kx_sidenav, .o_kx_dashboard_main) {
+    animation: o_kx_nav_fade $kx-switch ease-out;
+}
+
+// --------------------------------------------------------------- appearance
+
+.o_kx_appearance {
+    position: fixed;
+    inset: 0;
+    z-index: 1040;
+    display: flex;
+    justify-content: flex-end;
+
+    .o_kx_appearance_backdrop {
+        position: absolute;
+        inset: 0;
+        background: var(--scrim);
+        animation: o_kx_fade_in .2s ease-out;
+    }
+
+    .o_kx_appearance_panel {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        width: 380px;
+        max-width: calc(100vw - 24px);
+        max-height: calc(100% - 24px);
+        margin: 12px;
+        padding: 20px 22px;
+        overflow-y: auto;
+        background: linear-gradient(160deg, var(--glass) 0%, var(--glass-2) 100%), var(--bg-mid);
+        animation: o_kx_slide_in .3s cubic-bezier(.2, .8, .2, 1);
+        scrollbar-width: thin;
+    }
+
+    .o_kx_appearance_head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        h2 { margin: 0; font-size: 1.35rem; font-weight: 800; color: var(--text); }
+    }
+
+    .o_kx_appearance_preview {
+        padding: 16px 18px;
+        .o_kx_preview_label { color: var(--muted); font-weight: 600; }
+        .o_kx_preview_value { font-size: 1.9rem; font-weight: 800; line-height: 1.2; }
+        .o_kx_preview_muted { color: var(--muted); font-size: .85rem; }
+        .o_kx_preview_bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            height: 48px;
+            margin: 12px 0;
+            > span { flex: 1; border-radius: 5px 5px 2px 2px; }
+            // The chart colours, by class: no colour is written in the markup.
+            .o_kx_preview_bar_1 { height: 55%; background: var(--chart-1); }
+            .o_kx_preview_bar_2 { height: 85%; background: var(--chart-2); }
+            .o_kx_preview_bar_3 { height: 40%; background: var(--chart-3); }
+            .o_kx_preview_bar_4 { height: 70%; background: var(--chart-4); }
+            .o_kx_preview_bar_5 { height: 30%; background: var(--chart-5); }
+        }
+        .o_kx_preview_pill {
+            display: inline-flex;
+            align-items: center;
+            height: 32px;
+            padding: 0 14px;
+            font-size: .85rem;
+        }
+    }
+
+    .o_kx_appearance_group {
+        legend {
+            float: none;
+            margin-bottom: 10px;
+            font-size: .8rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+    }
+
+    .o_kx_appearance_hint {
+        margin: 8px 0 0;
+        font-size: .8rem;
+        color: var(--muted);
+    }
+
+    // Radio buttons drawn as choices. The input stays in the page - focused,
+    // checked and moved through by the arrow keys - only out of sight.
+    .o_kx_choice {
+        position: relative;
+        display: flex;
+        cursor: pointer;
+
+        .o_kx_choice_input {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+        }
+        .o_kx_choice_face {
+            display: flex;
+            flex: 1;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 42px;
+            padding: 0 12px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            color: var(--text);
+            background: var(--hover);
+            font-size: .9rem;
+            transition: background-color .12s ease;
+        }
+        &:hover .o_kx_choice_face { background: var(--active); }
+        .o_kx_choice_input:checked + .o_kx_choice_face {
+            color: var(--accent-ink);
+            background: var(--accent-fill);
+            border-color: var(--accent-fill);
+        }
+        .o_kx_choice_input:focus-visible + .o_kx_choice_face {
+            outline: 2px solid var(--ring);
+            outline-offset: 2px;
+        }
+    }
+
+    .o_kx_segmented {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    // ---- The theme colour: picker, hex field, hue slider.
+    .o_kx_colour_row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .o_kx_colour_swatch {
+        position: relative;
+        flex: 0 0 auto;
+        width: 46px;
+        height: 42px;
+        border-radius: 12px;
+        border: 1px solid var(--line-strong);
+        background: var(--accent);
+        overflow: hidden;
+        cursor: pointer;
+        &:focus-within { outline: 2px solid var(--ring); outline-offset: 2px; }
+        // The native picker, stretched over the swatch and made invisible:
+        // clicking the swatch opens it, and it follows the theme colour.
+        input[type="color"] {
+            position: absolute;
+            inset: -8px;
+            border: 0;
+            background-color: transparent;
+            width: calc(100% + 16px);
+            height: calc(100% + 16px);
+            opacity: 0;
+            cursor: pointer;
+        }
+    }
+    .o_kx_colour_hex {
+        flex: 1 1 auto;
+        min-width: 0;
+        height: 42px;
+        padding: 0 14px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        color: var(--text);
+        background: var(--hover);
+        font-family: var(--font-monospace, monospace);
+        font-size: .95rem;
+        text-transform: lowercase;
+        &:focus { border-color: var(--ring); background: var(--active); }
+        &[aria-invalid="true"] { border-color: var(--negative); }
+    }
+    .o_kx_colour_error { color: var(--negative); }
+
+    .o_kx_hue {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: .85rem;
+
+        input[type="range"] {
+            flex: 1 1 auto;
+            height: 12px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            // The full hue circle at the colour's own saturation (--hue-track).
+            background: var(--hue-track);
+            background-color: transparent;
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+
+            &::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                border: 3px solid var(--text);
+                background: var(--accent);
+                box-shadow: 0 1px 4px var(--shadow);
+            }
+            &::-moz-range-thumb {
+                width: 16px;
+                height: 16px;
+                border-radius: 50%;
+                border: 3px solid var(--text);
+                background: var(--accent);
+                box-shadow: 0 1px 4px var(--shadow);
+            }
+        }
+    }
+
+    .o_kx_switch {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        input { width: 18px; height: 18px; accent-color: var(--accent); }
+        input:disabled + span { opacity: .6; }
+    }
+
+    .o_kx_appearance_foot {
+        display: flex;
+        justify-content: flex-end;
+        .o_kx_pill { height: 40px; font-size: .95rem; }
+    }
+}
+
+@keyframes o_kx_slide_in {
+    from { transform: translateX(24px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+}
+@keyframes o_kx_fade_in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+
+// ------------------------------------------------------------ arranging
+// Every card sits at its own grid-column / grid-row (no auto-flow); these are
+// only the cues while arranging.
+
+.o_dashboard_designer_editing {
+    // A finger on the title or the corner drags the card, not the page.
+    .o_dashboard_designer_widget_head,
+    .o_dashboard_designer_resize { touch-action: none; }
+    .o_dashboard_designer_widget:focus-visible {
+        outline: 2px solid var(--ring, currentColor);
+        outline-offset: 3px;
+    }
+}
+
+// The card under the pointer: above the rest, following the pointer by a
+// transform (no layout work while it moves).
+.o_dashboard_designer_widget.o_kx_dragging {
+    z-index: 5;
+    cursor: grabbing;
+    opacity: .92;
+    box-shadow: 0 18px 40px var(--shadow, rgba(0, 0, 0, .25));
+    transition: none !important;
+    will-change: transform;
+    .o_dashboard_designer_widget_head { cursor: grabbing; }
+}
+
+// The block a drop would swap with (same size, its old cell free): it stays
+// put while the pointer is over it, and says so.
+.o_dashboard_designer_widget.o_kx_swap_target {
+    outline: 2px dashed var(--ring, currentColor) !important;
+    outline-offset: 4px;
+    &::after {
+        content: "\21C4";
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 3;
+        padding: 0 10px;
+        border-radius: 999px;
+        color: var(--accent-ink, #fff);
+        background: var(--accent-fill, currentColor);
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+}
+
+// A pending swap: the dragged block's old cell, where the other one goes.
+.o_kx_grid_placeholder.o_kx_swap_ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    &::after {
+        content: "\21C4";
+        padding: 2px 14px;
+        border-radius: 999px;
+        color: var(--accent-ink, #fff);
+        background: var(--accent-fill, currentColor);
+        font-size: 1.25rem;
+    }
+}
+
+// Where the card will land: a dashed cell, snapped to the grid.
+.o_kx_grid_placeholder {
+    z-index: 0;
+    border: 2px dashed var(--ring, currentColor);
+    border-radius: 22px;
+    background: var(--hover, transparent);
+    pointer-events: none;
+}
+
+// ------------------------------------------------- dashboard colour dots
+// Beside each dashboard in the menu and the switcher: the theme colour that
+// dashboard uses (--kx-dot, set per entry from its settings).
+
+.o_kx_dot {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--kx-dot);
+    box-shadow: 0 0 0 2px var(--line-strong);
+    vertical-align: middle;
+}
+.o_dashboard_designer_switcher_item .o_kx_dot { margin-right: 8px; }
+
+.o_kx_sidenav .o_kx_sidenav_icon_wrap {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    .o_kx_dot {
+        position: absolute;
+        right: -3px;
+        bottom: -2px;
+        width: 9px;
+        height: 9px;
+    }
+}
+
+// ----------------------------------------------- per-dashboard appearance
+
+.o_kx_appearance {
+    .o_kx_appearance_head h2 { min-width: 0; }
+    .o_kx_segmented_2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    // Beside each setting: this dashboard's own value, or the default.
+    .o_kx_origin {
+        margin-left: 8px;
+        padding: 1px 8px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        color: var(--muted);
+        font-size: .7rem;
+        font-weight: 600;
+        letter-spacing: .02em;
+        text-transform: none;
+        vertical-align: middle;
+    }
+    .o_kx_origin_own { color: var(--text); border-color: var(--ring); }
+
+    .o_kx_appearance_confirm {
+        padding: 14px 16px;
+        border-left: 3px solid var(--warning);
+        p { color: var(--text); font-size: .9rem; }
+        .o_kx_pill { height: 36px; padding: 0 14px; font-size: .85rem; }
+    }
+
+    .o_kx_appearance_foot {
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        .o_kx_pill:disabled { opacity: .5; cursor: not-allowed; }
+    }
+}
+
+// ---------------------------------------------------- interaction states
+// Every state of every control draws from the theme: nothing falls back to a
+// browser or Bootstrap default (a white or grey flash on click, a purple
+// focus glow, a blue tap highlight).
+
+.o_kx_dashboard,
+html.o_kx_themed .o_kx_appearance {
+    // The dashboard's own controls.
+    :is(.o_kx_round, .o_kx_pill, .o_kx_sidenav_item, .o_kx_sidenav_toggle, .o_kx_choice_face, .o_kx_sidenav_account) {
+        &:hover { background-color: var(--hover); }
+        &:active { background-color: var(--active); }
+        &:is([aria-pressed="true"], [aria-expanded="true"], [aria-current="page"], .show, .o_kx_on, .o_kx_active) {
+            border-color: var(--line-strong);
+        }
+    }
+    :is(.o_kx_round, .o_kx_pill).o_kx_on:is(:hover, :active) { background-color: var(--accent-fill); }
+    .o_kx_sidenav_account:is(:hover, :active, .show) { background: none; }
+    :is(.o_kx_sidenav_item, .o_kx_sidenav_toggle)[aria-expanded="true"] { background-color: var(--active); }
+
+    // Buttons, selects and inputs: no native fill or border to show through.
+    :is(button, select, input, textarea) { -webkit-tap-highlight-color: transparent; }
+    select, option { color: var(--text); }
+    option, optgroup { background-color: var(--bg2); }
+}
+
+// Bootstrap's buttons and inputs, where the dashboard uses them (the filter
+// bar, the widget card's downloads and pager, a dialog's footer).
+@mixin kx-bootstrap-on-theme {
+    .btn {
+        --btn-color: var(--text);
+        --btn-bg: var(--hover);
+        --btn-border-color: var(--line);
+        --btn-hover-color: var(--text);
+        --btn-hover-bg: var(--active);
+        --btn-hover-border-color: var(--line-strong);
+        --btn-active-color: var(--text);
+        --btn-active-bg: var(--active);
+        --btn-active-border-color: var(--line-strong);
+        --btn-active-shadow: none;
+        --btn-disabled-color: var(--muted);
+        --btn-disabled-bg: transparent;
+        --btn-disabled-border-color: var(--line);
+        --btn-focus-box-shadow: none;
+        box-shadow: none;
+    }
+    .btn-link {
+        --btn-bg: transparent;
+        --btn-border-color: transparent;
+        --btn-hover-bg: transparent;
+        --btn-active-bg: transparent;
+        --btn-color: var(--text);
+        --btn-hover-color: var(--ring);
+        --btn-active-color: var(--ring);
+    }
+    .btn-primary, .btn-primary.o_dashboard_designer_filter_active {
+        --btn-color: var(--accent-ink);
+        --btn-bg: var(--accent-fill);
+        --btn-border-color: var(--accent-fill);
+        --btn-hover-color: var(--accent-ink);
+        --btn-hover-bg: var(--accent-fill);
+        --btn-hover-border-color: var(--line-strong);
+        --btn-active-color: var(--accent-ink);
+        --btn-active-bg: var(--accent-fill);
+        --btn-active-border-color: var(--line-strong);
+    }
+    :is(.form-control, .form-select, .o_input, .o_datetime_input) {
+        color: var(--text);
+        background-color: var(--hover);
+        border-color: var(--line);
+        &:focus {
+            color: var(--text);
+            background-color: var(--active);
+            border-color: var(--ring);
+            box-shadow: none;
+        }
+        &::placeholder { color: var(--muted); }
+    }
+    .form-select { --form-select-bg-img: none; }
+    .form-check-input {
+        background-color: var(--hover);
+        border-color: var(--line-strong);
+        &:checked { background-color: var(--accent-fill); border-color: var(--accent-fill); }
+        &:focus { box-shadow: none; border-color: var(--ring); }
+    }
+    .progress { --progress-bg: var(--hover); }
+    .progress-bar { --progress-bar-bg: var(--accent-fill); }
+    // Odoo's purple and teal are unreadable on a dark theme ("New Rule",
+    // "Match all records", the "?" beside a label): the theme's link colour.
+    :is(.text-primary, .text-info, .link-primary) { color: var(--link) !important; }
+    // Tabs (a form's notebook): Bootstrap sets these on .nav-tabs itself, so
+    // they are set here, not inherited from the dialog.
+    .nav-tabs {
+        --nav-tabs-border-color: var(--line);
+        --nav-tabs-link-hover-border-color: var(--line) var(--line) var(--line);
+        --nav-tabs-link-active-color: var(--text);
+        --nav-tabs-link-active-bg: var(--active);
+        --nav-tabs-link-active-border-color: var(--line-strong) var(--line-strong) transparent;
+        --nav-link-color: var(--muted);
+        --nav-link-hover-color: var(--text);
+        .nav-link { color: var(--muted); }
+        .nav-link.active { color: var(--text); background-color: var(--active); }
+    }
+    // A form's notebook: Odoo paints the tab strip white and draws the tab
+    // edges in its own greys.
+    .o_notebook {
+        --Notebook__link-border-color--active: var(--line-strong);
+        --Notebook__link-border-color--hover: var(--line);
+        --Notebook__link-border-top-color--active: var(--line-strong);
+        .nav { background-color: transparent; }
+        .nav-link.active {
+            &, &:hover, &:focus, &:active { border-bottom-color: transparent; }
+        }
+    }
+    // A list inside a form (the Drill-Down levels): Odoo paints its header
+    // and footer in the web client's white.
+    .o_list_renderer {
+        --ListRenderer-thead-bg-color: var(--surface);
+        --ListRenderer-thead-border-end-color: var(--line);
+        --ListRenderer-tfoot-bg-color: var(--surface);
+        .o_list_table thead th { color: var(--text); }
+    }
+    // The field path in a domain or a field picker: chips with Odoo's own
+    // light grey behind the theme's white text.
+    .o_model_field_selector_chain_part {
+        color: var(--text);
+        background-color: var(--hover);
+        border-color: var(--line);
+    }
+    .text-success { color: var(--positive) !important; }
+    .text-danger { color: var(--negative) !important; }
+    .text-warning { color: var(--warning) !important; }
+    .text-muted { color: var(--muted) !important; }
+    hr, .dropdown-divider { border-color: var(--line); opacity: 1; }
+    .table, .o_list_table {
+        --table-color: var(--text);
+        --table-bg: transparent;
+        --table-border-color: var(--line);
+        --table-hover-bg: var(--hover);
+        --table-hover-color: var(--text);
+        --table-striped-bg: var(--hover);
+        --table-active-bg: var(--active);
+    }
+}
+
+.o_kx_dashboard { @include kx-bootstrap-on-theme; }
+
+// ------------------------------------------- dropdowns, popovers, dialogs
+// Drawn in Odoo's overlay, outside the dashboard: themed while a dashboard is
+// on screen (html.o_kx_themed), with the same glass, lines and text. Their
+// insides - Odoo's own menus, the date picker, a form in a dialog - read
+// Bootstrap's variables, so those are pointed at the theme too.
+
+@mixin kx-theme-bootstrap-vars {
+    --body-color: var(--text);
+    --body-bg: transparent;
+    --emphasis-color: var(--text);
+    --heading-color: var(--text);
+    --secondary-color: var(--muted);
+    --tertiary-color: var(--muted);
+    --secondary-bg: var(--hover);
+    --tertiary-bg: var(--hover);
+    --border-color: var(--line);
+    --border-color-translucent: var(--line);
+    // Bootstrap 5.3 draws links from the *-rgb triples, not --link-color.
+    --link-color: var(--link);
+    --link-hover-color: var(--text);
+    --link-color-rgb: var(--link-rgb);
+    --link-hover-color-rgb: var(--link-rgb);
+    --o-input-border-color: var(--line);
+    --o-view-background-color: transparent;
+    --highlight-bg: var(--active);
+    --highlight-color: var(--text);
+    color: var(--text);
+    color-scheme: var(--scheme);
+}
+
+html.o_kx_themed {
+    .o-dropdown--menu.dropdown-menu,
+    .dropdown-menu.show {
+        @include kx-theme-bootstrap-vars;
+        --dropdown-color: var(--text);
+        --dropdown-bg: var(--surface);
+        --dropdown-border-color: var(--line);
+        --dropdown-divider-bg: var(--line);
+        --dropdown-link-color: var(--text);
+        --dropdown-link-hover-color: var(--text);
+        --dropdown-link-hover-bg: var(--hover);
+        --dropdown-link-active-color: var(--text);
+        --dropdown-link-active-bg: var(--active);
+        --dropdown-link-disabled-color: var(--muted);
+        --dropdown-header-color: var(--muted);
+        --dropdown-box-shadow: 0 12px 32px var(--shadow);
+        border-radius: 14px;
+        box-shadow: 0 12px 32px var(--shadow);
+        backdrop-filter: blur(18px) saturate(140%);
+        -webkit-backdrop-filter: blur(18px) saturate(140%);
+
+        .dropdown-item {
+            color: var(--text);
+            &:is(:hover, .focus, :focus) { color: var(--text); background-color: var(--hover); }
+            &:is(:active, .active, .selected, [aria-checked="true"]) { color: var(--text); background-color: var(--active); }
+        }
+        @include kx-bootstrap-on-theme;
+    }
+
+    .popover {
+        @include kx-theme-bootstrap-vars;
+        --popover-bg: var(--surface);
+        --popover-border-color: var(--line);
+        --popover-header-bg: var(--hover);
+        --popover-header-color: var(--text);
+        --popover-body-color: var(--text);
+        --popover-box-shadow: 0 12px 32px var(--shadow);
+        --popover-arrow-border: var(--line);
+        backdrop-filter: blur(18px) saturate(140%);
+        -webkit-backdrop-filter: blur(18px) saturate(140%);
+        @include kx-bootstrap-on-theme;
+    }
+
+    .modal {
+        @include kx-theme-bootstrap-vars;
+        --modal-color: var(--text);
+        --modal-bg: var(--surface);
+        --modal-border-color: var(--line);
+        --modal-header-border-color: var(--line);
+        --modal-footer-border-color: var(--line);
+        --modal-box-shadow: 0 18px 48px var(--shadow);
+        --backdrop-bg: var(--scrim);
+        --backdrop-opacity: 1;
+        .modal-content {
+            border-radius: 18px;
+            box-shadow: 0 18px 48px var(--shadow);
+            backdrop-filter: blur(20px) saturate(140%);
+            -webkit-backdrop-filter: blur(20px) saturate(140%);
+        }
+        .btn-close { filter: none; opacity: .8; color: var(--text); }
+        // A form in a dialog (Add / Edit widget, Save filter).
+        .o_form_view, .o_form_sheet_bg, .o_form_sheet {
+            background: transparent;
+            border-color: var(--line);
+        }
+        .nav-tabs {
+            --nav-tabs-border-color: var(--line);
+            --nav-tabs-link-active-color: var(--text);
+            --nav-tabs-link-active-bg: var(--hover);
+            --nav-tabs-link-active-border-color: var(--line) var(--line) transparent;
+            --nav-tabs-link-hover-border-color: var(--line);
+            --nav-link-color: var(--muted);
+            --nav-link-hover-color: var(--text);
+        }
+        .nav-tabs .nav-link {
+            border-color: transparent;
+            &:is(:hover, :focus) { border-color: var(--line) var(--line) transparent; isolation: isolate; }
+            &.active { color: var(--text); background-color: var(--hover); border-color: var(--line) var(--line) transparent; }
+        }
+        // Focus is the theme's ring, never Bootstrap's glow.
+        :is(.nav-link, .btn-close, .btn):focus { box-shadow: none; }
+        :is(.nav-link, .btn-close, .btn):focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+        .o_form_label, label, .o_field_widget { color: var(--text); }
+        @include kx-bootstrap-on-theme;
+    }
+    .modal-backdrop { --backdrop-bg: var(--scrim); --backdrop-opacity: 1; }
+
+    // The live preview in the Add / Edit widget dialog: the dashboard's own
+    // glass card, so what the designer sees is what the readers will.
+    .o_dashboard_designer_widget_preview .o_dashboard_designer_widget.card {
+        --card-bg: transparent;
+        --card-color: var(--text);
+        --card-border-color: var(--line);
+        @include kx-glass;
+        color: var(--text);
+        .o_dashboard_designer_widget_head.card-header {
+            border-bottom: 0;
+            background: transparent;
+            color: var(--muted);
+        }
+        .o_dashboard_designer_value { color: var(--text); }
+    }
+    @each $edge in slate, indigo, teal, amber, rose, emerald {
+        .o_dashboard_designer_widget_preview .o_dashboard_designer_widget.card.o_dashboard_designer_#{$edge} {
+            border-left: 3px solid var(--edge-#{$edge});
+        }
+    }
+}
+
+// Nothing slides, fades or morphs for someone who has asked for less motion.
+@media (prefers-reduced-motion: reduce) {
+    .o_kx_dashboard,
+    .o_kx_dashboard *,
+    .o_kx_dashboard *::before {
+        animation: none !important;
+        transition: none !important;
+    }
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) { animation: none !important; }
+    html.o_kx_themed { transition: none !important; }
+}
+
+@media (max-width: 575.98px) {
+    .o_kx_dashboard_head { padding: 20px; }
+}
+
+// ---------------------------------------------------------------- Glass theme
+// The Glass theme's shapes and detail (1.1.8; 1.1.12). Its colours come from
+// ThemeManager like any theme (buildPalette with { glass: true }: deep navy,
+// clear white glass, white text). This makes the panels panes of frosted
+// glass over a lit backdrop:
+// - behind: the navy, three dim pools of light and a fine grid, softened and
+//   fading out towards the edges - what the glass has to frost;
+// - the panes: a strong blur, a faint sheen from the top left, a fine grain,
+//   an edge that catches the light at the top and fades along the sides, and
+//   a soft shadow that lifts them off the backdrop.
+// Every added light stays under what buildPalette checks the text against
+// (glass + a pressed fill over the lit backdrop), so the text keeps AA.
+
+// A fine grain: frosted glass is never perfectly smooth. White, 4% at most.
+// The SVG's own url(#n) is written url%28%23n%29: Odoo's asset bundler
+// rewrites every url( in a stylesheet into a path under the module, the one
+// inside a data URI included, and the filter then points nowhere. The rect is
+// transparent itself, so if the filter is ever lost the pane loses its grain,
+// not its glass (an unfiltered rect is painted solid black).
+$kx-glass-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill-opacity='0' filter='url%28%23n%29'/%3E%3C/svg%3E");
+
+html[data-kx-style="glass"] {
+    .o_kx_dashboard {
+        position: relative;
+        isolation: isolate;
+        background:
+            radial-gradient(70% 60% at 55% 45%, var(--glow), transparent 75%),
+            linear-gradient(160deg, var(--bg1) 0%, var(--bg-mid) 45%, var(--bg2) 100%);
+
+        // The grid: fine lines, a touch out of focus, gone towards the edges.
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px) 0 0 / 56px 56px,
+                linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px) 0 0 / 56px 56px;
+            filter: blur(.8px);
+            -webkit-mask-image: radial-gradient(110% 85% at 50% 32%, #000 18%, transparent 78%);
+            mask-image: radial-gradient(110% 85% at 50% 32%, #000 18%, transparent 78%);
+        }
+        // Pools of light behind the glass, far apart and dim.
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(30% 38% at 16% 14%, rgba(98, 140, 214, .10), transparent 70%),
+                radial-gradient(26% 34% at 88% 18%, rgba(128, 112, 222, .08), transparent 70%),
+                radial-gradient(38% 42% at 64% 94%, rgba(64, 168, 196, .08), transparent 72%);
+            filter: blur(28px);
+        }
+
+        :is(.o_kx_glass, .o_dashboard_designer_widget.card),
+        .o_kx_sidenav .o_kx_sidenav_glass {
+            border-radius: 14px;
+            border-color: rgba(255, 255, 255, .08);
+            background:
+                $kx-glass-grain,
+                linear-gradient(135deg, rgba(255, 255, 255, .06) 0%, rgba(255, 255, 255, 0) 40%),
+                linear-gradient(180deg, var(--glass) 0%, var(--glass-2) 100%);
+            box-shadow:
+                0 16px 36px -18px var(--shadow),
+                0 2px 6px -2px var(--shadow),
+                inset 0 1px 0 rgba(255, 255, 255, .12),
+                inset 0 -1px 0 rgba(0, 0, 0, .10);
+            backdrop-filter: blur(22px) saturate(140%);
+            -webkit-backdrop-filter: blur(22px) saturate(140%);
+        }
+        .o_kx_sidenav .o_kx_sidenav_glass {
+            position: relative;
+            border-radius: 18px;
+        }
+        // The edge: light at the top left, fading along the sides, a little
+        // again at the bottom right - drawn over the border, which stays as a
+        // faint base. Not on the Appearance panel: it scrolls, and the edge
+        // would scroll away with its content.
+        :is(.o_kx_glass:not(.o_kx_appearance_panel), .o_dashboard_designer_widget.card)::before,
+        .o_kx_sidenav .o_kx_sidenav_glass::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            z-index: 0;
+            border-radius: inherit;
+            padding: 1px;
+            pointer-events: none;
+            background: linear-gradient(155deg,
+                rgba(255, 255, 255, .40) 0%,
+                rgba(255, 255, 255, .10) 30%,
+                rgba(255, 255, 255, .04) 60%,
+                rgba(255, 255, 255, .16) 100%);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+        }
+        // A card lifts a little when the pointer is over it.
+        .o_dashboard_designer_widget.card {
+            transition: box-shadow .2s ease, border-color .2s ease;
+            &:hover {
+                border-color: rgba(255, 255, 255, .14);
+                box-shadow:
+                    0 22px 44px -18px var(--shadow),
+                    0 2px 8px -2px var(--shadow),
+                    inset 0 1px 0 rgba(255, 255, 255, .16),
+                    inset 0 -1px 0 rgba(0, 0, 0, .10);
+            }
+        }
+        // Buttons are panes too: squarer, and "on" is lit glass with a bright edge.
+        .o_kx_pill { border-radius: 10px; }
+        :is(.o_kx_round, .o_kx_pill).o_kx_on,
+        .o_kx_choice .o_kx_choice_input:checked + .o_kx_choice_face {
+            border-color: var(--line-strong);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18);
+        }
+        // The selected dashboard in the menu: a lit pane of its own.
+        .o_kx_sidenav_item.o_kx_active {
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 6px 16px -10px var(--shadow);
+        }
+        .o_kx_appearance_panel {
+            border-radius: 16px;
+            background:
+                $kx-glass-grain,
+                linear-gradient(180deg, var(--glass) 0%, var(--glass-2) 100%), var(--bg-mid);
+        }
+    }
+}
+
+// Less motion asked for: nothing lifts on hover.
+@media (prefers-reduced-motion: reduce) {
+    html[data-kx-style="glass"] .o_kx_dashboard .o_dashboard_designer_widget.card { transition: none; }
+}
+
+// The theme colour and mode stand aside while the Glass or KX theme is on.
+.o_kx_appearance .o_kx_appearance_off {
+    opacity: .5;
+}
+.o_kx_appearance .o_kx_glass_toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    justify-content: center;
+    .o_kx_icon { width: 22px; height: 22px; }
+}
+
+// ------------------------------------------------------------------- KX theme
+// The KX theme's shapes (1.1.17). Its colours come from ThemeManager like any
+// theme (buildPalette with { kx: true }: soft grey page, white cards, ink text,
+// magenta accents, ink for what is on). This makes it read like a product
+// overview rather than glass:
+// - flat white cards with a hairline edge and the lightest lift, no blur;
+// - the dashboard's header a dark card with a magenta and violet glow and a
+//   fine grain, with colours of its own (white text, white "on" buttons)
+//   written as the same variables, so everything inside follows them;
+// - a widget's colour shown as a tinted tile behind its icon (a small square
+//   when it has none) instead of a coloured left edge;
+// - figures in a tighter, lighter bold; progress bars in magenta.
+// Dropdowns and dialogs opened from the header are drawn outside it and keep
+// the page's light colours.
+
+html[data-kx-style="kx"] {
+    .o_kx_dashboard {
+        background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+
+        :is(.o_kx_glass, .o_dashboard_designer_widget.card),
+        .o_kx_sidenav .o_kx_sidenav_glass {
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--glass);
+            box-shadow: 0 1px 2px var(--shadow), 0 10px 28px -20px var(--shadow);
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+        .o_kx_sidenav .o_kx_sidenav_glass { border-radius: 20px; }
+
+        .o_dashboard_designer_widget.card {
+            transition: box-shadow .2s ease, border-color .2s ease;
+            &:hover {
+                border-color: var(--line-strong);
+                box-shadow: 0 1px 2px var(--shadow), 0 16px 32px -18px var(--shadow);
+            }
+            .o_dashboard_designer_widget_head.card-header {
+                color: var(--text);
+                font-size: 1rem;
+                .o_dashboard_designer_widget_title { font-weight: 600 !important; }
+            }
+            .o_dashboard_designer_value {
+                font-weight: 700;
+                letter-spacing: -.02em;
+            }
+            .progress { background-color: var(--bg2); border-radius: 999px; }
+            .progress-bar { background-color: var(--accent); border-radius: 999px; }
+        }
+        .o_kx_dashboard_title { letter-spacing: -.02em; }
+        .o_dashboard_designer_headline .o_dashboard_designer_headline_value {
+            font-weight: 700;
+            letter-spacing: -.02em;
+        }
+
+        // The widget's colour: a tile behind its icon, a square without one.
+        @each $edge in slate, indigo, teal, amber, rose, emerald {
+            .o_dashboard_designer_widget.card.o_dashboard_designer_#{$edge} {
+                --kx-tile: var(--edge-#{$edge});
+                border-left: 1px solid var(--line);
+            }
+        }
+        .o_dashboard_designer_widget_head.card-header {
+            gap: 10px !important;
+            > .fa:first-child {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                flex: 0 0 auto;
+                width: 28px;
+                height: 28px;
+                border-radius: 8px;
+                color: var(--kx-tile, var(--accent));
+                background: color-mix(in srgb, var(--kx-tile, var(--accent)) 14%, transparent);
+                font-size: .85rem;
+            }
+            &:not(:has(> .fa:first-child))::before {
+                content: "";
+                flex: 0 0 auto;
+                width: 10px;
+                height: 10px;
+                border-radius: 3px;
+                background: var(--kx-tile, var(--accent));
+            }
+        }
+
+        // Buttons: white with a hairline edge, rounded rather than round.
+        .o_kx_pill { border-radius: 10px; background: var(--glass); }
+        .o_kx_pill:hover, .o_kx_pill:focus-visible { background: var(--hover); }
+        .o_kx_pill.o_kx_on { background: var(--accent-fill); }
+        .o_kx_round { background: var(--glass); }
+        .o_kx_round:hover, .o_kx_round:focus-visible { background: var(--hover); }
+        .o_kx_round.o_kx_on { background: var(--accent-fill); }
+        .o_dashboard_designer_filter_bar .btn { border-radius: 10px; }
+
+        // The selected dashboard in the menu: a magenta wash and edge bar.
+        .o_kx_sidenav_item.o_kx_active {
+            border-color: transparent;
+            box-shadow: none;
+        }
+
+        // ---- The header: the dark card.
+        .o_kx_dashboard_head.o_kx_glass {
+            --text: #ffffff;
+            --muted: #cbc3d1;
+            --line: rgba(255, 255, 255, .14);
+            --line-strong: rgba(255, 255, 255, .3);
+            --hover: rgba(255, 255, 255, .08);
+            --active: rgba(255, 255, 255, .16);
+            --accent-fill: #ffffff;
+            --accent-ink: #1b1620;
+            --ring: #f08ae4;
+            --link: #f3a6ea;
+            --bg2: #1d1722;
+            color-scheme: dark;
+            overflow: hidden;
+            border-color: rgba(0, 0, 0, .6);
+            border-radius: 18px;
+            color: var(--text);
+            background:
+                $kx-glass-grain,
+                radial-gradient(55% 130% at 8% 0%, rgba(118, 44, 140, .55), transparent 62%),
+                radial-gradient(42% 120% at 58% 108%, rgba(182, 47, 166, .42), transparent 66%),
+                radial-gradient(34% 95% at 94% 6%, rgba(92, 50, 150, .38), transparent 70%),
+                linear-gradient(135deg, #1b1421 0%, #120e16 100%);
+            // Under the gradients: what the header is if they are not drawn.
+            background-color: #120e16;
+            box-shadow: 0 2px 4px rgba(18, 10, 24, .12), 0 18px 40px -22px rgba(18, 10, 24, .55);
+            .o_kx_pill, .o_kx_round, .o_dashboard_designer_filter_bar .btn {
+                background: var(--hover);
+                &:hover, &:focus-visible { background: var(--active); }
+                &.o_kx_on { background: var(--accent-fill); }
+            }
+            .o_dashboard_designer_filter_bar .btn-primary.o_dashboard_designer_filter_active {
+                background: var(--accent-fill);
+            }
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-kx-style="kx"] .o_kx_dashboard .o_dashboard_designer_widget.card { transition: none; }
+}
+
+// The two style buttons, side by side.
+.o_kx_appearance .o_kx_style_buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    .o_kx_glass_toggle { padding: 0 12px; }
+}
+
+// ------------------------------------------- pivot tables, slicers, selections
+// 1.1.15. In the theme's colours like every card; what is selected is lit.
+.o_kx_dashboard {
+    .o_dashboard_designer_pivot {
+        .table {
+            --table-bg: transparent;
+            --table-color: var(--text);
+            --table-border-color: var(--line);
+            font-size: .9rem;
+        }
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            color: var(--muted);
+            font-weight: 600;
+            background: var(--surface);
+            white-space: nowrap;
+        }
+        tbody th { color: var(--text); max-width: 16rem; }
+        tfoot :is(th, td) { border-top: 1px solid var(--line-strong); color: var(--text); }
+        .o_dashboard_designer_clickable { cursor: pointer; }
+        .o_dashboard_designer_clickable:hover { background: var(--hover); }
+        .o_kx_picked {
+            background: var(--active);
+            box-shadow: inset 0 0 0 1px var(--ring);
+        }
+    }
+    .o_dashboard_designer_slicer_value {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--text);
+        background: var(--hover);
+        &:hover:not(:disabled) { background: var(--active); }
+        &.o_kx_on {
+            color: var(--accent-ink);
+            background: var(--accent-fill);
+            border-color: var(--accent-fill);
+        }
+        .o_dashboard_designer_slicer_count { opacity: .8; font-variant-numeric: tabular-nums; }
+    }
+    .o_dashboard_designer_selection_chip {
+        height: auto;
+        min-height: 36px;
+        padding: 4px 12px;
+        font-size: .9rem;
+        max-width: 26rem;
+        .btn-link { color: inherit; }
+    }
+}
+
+// A tile or a KPI carries one more tool (the alert bell): its title keeps
+// clear of four buttons, not three.
+.o_kx_dashboard .o_dashboard_designer_widget.card:is(.o_dashboard_designer_kind_tile, .o_dashboard_designer_kind_kpi)
+    .o_dashboard_designer_widget_head.card-header {
+    padding-right: 152px !important;
+}
+
+// ---------------------------------------------- headline and "Live" (1.1.16)
+.o_kx_dashboard {
+    .o_dashboard_designer_headline {
+        margin: 2px 0 6px;
+        min-width: 0;
+        .o_dashboard_designer_headline_value {
+            font-size: 2.6rem;
+            font-weight: 300;
+            line-height: 1;
+            letter-spacing: -.02em;
+            color: var(--text);
+        }
+        .o_dashboard_designer_headline_caption {
+            padding-bottom: 4px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+    .o_dashboard_designer_live {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        flex: 0 0 auto;
+        padding: 1px 9px;
+        border-radius: 999px;
+        color: var(--accent-ink);
+        background: var(--accent-fill);
+        font-size: .75rem;
+        font-weight: 600;
+        .o_dashboard_designer_live_dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+            animation: o_kx_live 2s ease-in-out infinite;
+        }
+    }
+}
+@keyframes o_kx_live { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) {
+    .o_kx_dashboard .o_dashboard_designer_live .o_dashboard_designer_live_dot { animation: none; }
+}
+
+// The KX theme (1.1.17): a card's small buttons - alert, downloads, menu -
+// show while the pointer is over the card or something in it has the
+// keyboard focus, as a product overview shows its actions; the title has the
+// card's whole width the rest of the time, where four buttons and a "Live"
+// badge used to leave a small tile no room for it. On a touch screen (no
+// hover) they stay, and the title keeps clear of them as before.
+@media (hover: hover) {
+    html[data-kx-style="kx"] .o_kx_dashboard .o_dashboard_designer_widget.card {
+        .o_dashboard_designer_widget_head.card-header { padding-right: 20px !important; }
+        .o_dashboard_designer_widget_tools {
+            padding: 3px 3px 3px 10px;
+            border-radius: 999px;
+            background: var(--glass);
+            box-shadow: -14px 0 14px -4px var(--glass);
+            opacity: 0;
+            transition: opacity .15s ease;
+        }
+        &:is(:hover, :focus-within) .o_dashboard_designer_widget_tools,
+        .o_dashboard_designer_widget_tools:has(.show, [aria-expanded="true"]) { opacity: 1; }
+    }
+}
+@media (hover: hover) and (prefers-reduced-motion: reduce) {
+    html[data-kx-style="kx"] .o_kx_dashboard .o_dashboard_designer_widget_tools { transition: none; }
+}

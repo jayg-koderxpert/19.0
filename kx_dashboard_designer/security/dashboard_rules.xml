@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        The 1.0.0 rule file, reduced to the one rule 1.1.0 keeps unchanged.
+
+        It stays noupdate="1" because it always was: on an upgrade Odoo neither
+        updates nor deletes noupdate records. The rules 1.1.0 changed therefore
+        live in dashboard_rules_v2.xml under new XML ids, and
+        migrations/19.0.1.1.0/post-migrate.py deletes the four 1.0.0 rules they
+        replace (rule_dashboard_widget_company, rule_dashboard_filter_read,
+        rule_dashboard_filter_own, rule_dashboard_filter_designer).
+    -->
+    <data noupdate="1">
+
+        <!--
+            Company separation on the dashboard itself, not only on what it
+            contains. The product this replaces filters its widgets by company
+            and leaves the dashboard unfiltered, which produces a dashboard with
+            holes in it rather than an error - the harder failure to notice.
+        -->
+        <record id="rule_dashboard_board_company" model="ir.rule">
+            <field name="name">Dashboard: own companies</field>
+            <field name="model_id" ref="model_dashboard_board"/>
+            <field name="domain_force">
+                ['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]
+            </field>
+        </record>
+
+    </data>
+</odoo>

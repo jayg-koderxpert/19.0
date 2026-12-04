@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        On every install and update: bring each published dashboard's menu
+        up to date - its menu group, its members and the groups on the menu.
+        This is what upgrades a database whose menus were published by
+        earlier code (19.0.1.0.0, or 19.0.1.1.0 before menus followed every
+        person who may open the dashboard), whatever version it records.
+        Idempotent: nothing is written where nothing changed.
+    -->
+    <function model="dashboard.board" name="_sync_published_menus"/>
+</odoo>

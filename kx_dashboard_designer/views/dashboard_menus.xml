@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        The root menu is in its own file and loaded first, because a dashboard's
+        parent_menu_id defaults to it - so it has to exist before any dashboard
+        record does.
+    -->
+    <!--
+        "Business Dashboards", not "Dashboards": Odoo itself ships an app
+        called Dashboards (spreadsheet_dashboard), which arrives with several
+        common apps. Two identically-named tiles in the apps menu is a support
+        call, and the one that answers it is always "which one did you click?"
+    -->
+    <menuitem id="menu_dashboard_root" name="Business Dashboards"
+              web_icon="kx_dashboard_designer,static/description/icon.png"
+              sequence="12"
+              groups="base.group_user"/>
+
+    <!--
+        My Dashboards: the dashboard used last on this browser, else the first
+        the user may open, with the switcher to reach the others. The same
+        client action as a published dashboard, without a board_id.
+    -->
+    <record id="action_my_dashboards" model="ir.actions.client">
+        <field name="name">My Dashboards</field>
+        <field name="tag">kx_dashboard_designer.board</field>
+    </record>
+
+    <menuitem id="menu_my_dashboards" name="My Dashboards"
+              parent="menu_dashboard_root" action="action_my_dashboards"
+              sequence="1" groups="base.group_user"/>
+
+    <!--
+        Configuration: open to every user since 1.1.18, because it holds Alerts
+        and Scheduled Reports, which anyone may set for themselves. What only
+        designers may use (Dashboards, Widgets, Import) carries the designer
+        group itself; Model Policy, the administrator group. "-" removes the
+        designer group a database installed before 1.1.18 has on this menu:
+        an update only adds or removes the groups named here.
+    -->
+    <menuitem id="menu_dashboard_config" name="Configuration"
+              parent="menu_dashboard_root" sequence="90"
+              groups="-group_dashboard_designer,base.group_user"/>
+</odoo>

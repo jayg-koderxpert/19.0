@@ -1,0 +1,143 @@
+{
+  "_comment": "Captured against kx_review_32, which carries Odoo's own sale and contacts demo data and one dashboard seeded by scratchpad/r32_seed.py holding all twelve widget kinds. Photographing a dashboard tool over an empty database shows nothing about what it does, and photographing only the two easy kinds shows nothing about the rest - so the seed is the whole product on one screen.",
+  "_note_on_selectors": "The dashboard list opens from td[name='name'] rather than from the first .o_data_cell. Its first column is a sequence handle, so clicking the first cell starts a drag instead of opening the record, and every shot over that list timed out waiting for a form that was never going to appear. The widget list has no handle and opens from either.",
+  "base_url": "http://localhost:8070",
+  "db": "kx_review_32",
+  "side": "after",
+  "login": {
+    "login": "admin",
+    "password": "admin"
+  },
+  "viewport": {
+    "width": 1600,
+    "height": 1002
+  },
+  "output_size": [
+    1030,
+    717
+  ],
+  "hide": [
+    ".o-mail-DiscussSystray-class",
+    ".o_menu_systray > button",
+    ".o_menu_systray .o_user_menu"
+  ],
+  "shots": [
+    {
+      "key": "dashboard",
+      "url": "/odoo/action-kx_dashboard_designer.dashboard_board_action",
+      "wait": ".o_list_view",
+      "steps": [
+        {
+          "click_selector": ".o_data_row:has-text('Sales Overview') td[name='name']",
+          "wait": ".o_form_view",
+          "settle_ms": 2500
+        },
+        {
+          "click_selector": "button:has-text('Open')",
+          "wait": ".o_kx_dashboard_grid .o_kx_widget canvas",
+          "settle_ms": 3500
+        }
+      ],
+      "settle_ms": 1500,
+      "caption": "One screen, twelve widgets, its own menu",
+      "app_menu_id": "kx_dashboard_designer.menu_dashboard_root"
+    },
+    {
+      "key": "charts",
+      "url": "/odoo/action-kx_dashboard_designer.dashboard_board_action",
+      "wait": ".o_list_view",
+      "steps": [
+        {
+          "click_selector": ".o_data_row:has-text('Sales Overview') td[name='name']",
+          "wait": ".o_form_view",
+          "settle_ms": 2500
+        },
+        {
+          "click_selector": "button:has-text('Open')",
+          "wait": ".o_kx_dashboard_grid .o_kx_widget canvas",
+          "settle_ms": 3500
+        }
+      ],
+      "_note": "A plain CSS selector: scroll_to runs through document.querySelector, which does not know Playwright's :has-text() extension and refuses the whole selector.",
+      "scroll_to": ".o_kx_dashboard_grid .o_kx_widget:nth-child(10)",
+      "settle_ms": 2000,
+      "caption": "Nine chart shapes, all drawn with the Chart.js Odoo already ships",
+      "app_menu_id": "kx_dashboard_designer.menu_dashboard_root"
+    },
+    {
+      "key": "widget",
+      "url": "/odoo/action-kx_dashboard_designer.dashboard_widget_action",
+      "wait": ".o_list_view",
+      "steps": [
+        {
+          "click_selector": ".o_data_row:has-text('Revenue by Salesperson') .o_data_cell",
+          "wait": ".o_form_view",
+          "settle_ms": 2500
+        }
+      ],
+      "settle_ms": 1500,
+      "caption": "A widget is a model, a filter, a measure and a group-by",
+      "app_menu_id": "kx_dashboard_designer.menu_dashboard_root"
+    },
+    {
+      "key": "arrange",
+      "url": "/odoo/action-kx_dashboard_designer.dashboard_board_action",
+      "wait": ".o_list_view",
+      "steps": [
+        {
+          "click_selector": ".o_data_row:has-text('Sales Overview') td[name='name']",
+          "wait": ".o_form_view",
+          "settle_ms": 2500
+        },
+        {
+          "click_selector": "button:has-text('Open')",
+          "wait": ".o_kx_dashboard_grid .o_kx_widget canvas",
+          "settle_ms": 3500
+        },
+        {
+          "click_selector": "button:has-text('Arrange')",
+          "wait": ".o_kx_editing .o_kx_resize",
+          "settle_ms": 1500
+        }
+      ],
+      "settle_ms": 1200,
+      "caption": "Drag to arrange - widgets push each other down rather than stacking",
+      "app_menu_id": "kx_dashboard_designer.menu_dashboard_root"
+    },
+    {
+      "key": "board",
+      "url": "/odoo/action-kx_dashboard_designer.dashboard_board_action",
+      "wait": ".o_list_view",
+      "steps": [
+        {
+          "click_selector": ".o_data_row:has-text('Sales Overview') td[name='name']",
+          "wait": ".o_form_view",
+          "settle_ms": 2500
+        }
+      ],
+      "settle_ms": 1500,
+      "caption": "The dashboard itself: its period, its refresh, and who may open it",
+      "app_menu_id": "kx_dashboard_designer.menu_dashboard_root"
+    },
+    {
+      "key": "access",
+      "url": "/odoo/action-kx_dashboard_designer.dashboard_board_action",
+      "wait": ".o_list_view",
+      "steps": [
+        {
+          "click_selector": ".o_data_row:has-text('Sales Overview') td[name='name']",
+          "wait": ".o_form_view",
+          "settle_ms": 2500
+        },
+        {
+          "click_selector": "a.nav-link:has-text('Where It Appears')",
+          "wait": ".o_field_widget[name='group_ids']",
+          "settle_ms": 1500
+        }
+      ],
+      "settle_ms": 1200,
+      "caption": "Who gets the menu - and every figure still read as whoever opens it",
+      "app_menu_id": "kx_dashboard_designer.menu_dashboard_root"
+    }
+  ]
+}

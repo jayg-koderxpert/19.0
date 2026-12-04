@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="dashboard_widget_view_form" model="ir.ui.view">
+        <field name="name">dashboard.widget.form</field>
+        <field name="model">dashboard.widget</field>
+        <field name="arch" type="xml">
+            <!--
+                The model and field pickers are this module's own widgets: they
+                ask dashboard.widget.picker_models / picker_fields, which list
+                what the policy allows and the user may read, instead of
+                searching ir.model and ir.model.fields - which ordinary
+                employees, designers among them, cannot read at all.
+            -->
+            <form string="Widget">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Orders this quarter"/></h1>
+                    </div>
+                    <!--
+                        What the widget reads runs the whole width, so the
+                        domain editor has the room for a rule's field, operator
+                        and value. Below it, the settings that shape the widget
+                        sit beside the live preview (992 px and up; under it on
+                        a narrower screen), one field per line, so a model or
+                        field name is shown whole in the dashboard's dialog as
+                        well as on this page.
+                    -->
+                    <group string="What it reads" name="reads">
+                        <field name="board_id" options="{'no_create': True, 'no_open': True}"
+                               invisible="context.get('dashboard_designer_hide_board')"/>
+                        <field name="model_id" widget="dashboard_designer_model_picker"
+                               options="{'no_create': True}"/>
+                        <field name="model_domain" invisible="1"/>
+                        <field name="model_name" invisible="1"/>
+                    </group>
+                    <!-- Data Conditions (1.1.14): Odoo's rule editor - fields of this
+                         model and of related ones, operators by type, AND / OR,
+                         nested groups - plus a formula, applied to every figure. -->
+                    <div class="o_dashboard_designer_conditions mb-4" invisible="not model_name">
+                        <div class="o_horizontal_separator mt-2 mb-3 text-uppercase fw-bolder small">Data Conditions</div>
+                        <widget name="dashboard_designer_conditions"/>
+                        <div class="o_dashboard_designer_domain mb-3">
+                            <label for="domain" string="Rules" class="o_form_label mb-1"/>
+                            <field name="domain" widget="domain" class="w-100"
+                                   options="{'model': 'model_name'}"/>
+                        </div>
+                        <label for="formula" class="o_form_label mb-1"/>
+                        <field name="formula" class="w-100 font-monospace o_dashboard_designer_formula"
+                               placeholder="price_unit * product_uom_qty &gt; 50000 and state == 'sale'"/>
+                        <field name="conditions_preview" class="w-100 text-muted small o_dashboard_designer_conditions_preview"
+                               invisible="not conditions_preview"/>
+                    </div>
+
+                    <div class="row o_dashboard_designer_widget_form">
+                        <div class="col-lg-7 o_dashboard_designer_settings">
+                            <group string="What it shows" name="shows">
+                                <field name="kind"/>
+                                <field name="measure" invisible="kind in ('slicer', 'range')"/>
+                                <field name="measure_field_id"
+                                       widget="dashboard_designer_field_picker"
+                                       options="{'role': 'measure'}"
+                                       invisible="(measure in ('count', 'formula') and kind != 'range') or kind == 'slicer'"
+                                       required="(measure not in ('count', 'formula') or kind == 'range') and kind != 'slicer'"/>
+                                <div colspan="2" class="text-muted small" invisible="kind != 'range'">
+                                    For each group: the lowest and the highest value of this
+                                    field as a capsule, its average as a dot.
+                                </div>
+                                <field name="measure_formula"
+                                       class="font-monospace"
+                                       placeholder="sum(price_subtotal) / count_distinct(order_id)"
+                                       invisible="measure != 'formula' or kind in ('slicer', 'range')"
+                                       required="measure == 'formula' and kind not in ('slicer', 'list', 'range')"/>
+                                <field name="show_as"
+                                       invisible="kind in ('tile', 'kpi', 'list', 'slicer', 'range') or measure not in ('count', 'sum')"/>
+                            </group>
+
+                            <group string="Reference line" name="reference"
+                                   invisible="kind not in ('bar', 'stacked_bar', 'combo', 'dot_column', 'range', 'horizontal_bar', 'line', 'area', 'scatter')">
+                                <field name="reference_line" string="Show"/>
+                                <field name="reference_value" invisible="not reference_line"/>
+                            </group>
+
+                            <group string="Line" name="line" invisible="kind != 'combo'">
+                                <field name="line_measure" string="Measure"
+                                       required="kind == 'combo'"/>
+                                <field name="line_measure_field_id" string="Field"
+                                       widget="dashboard_designer_field_picker"
+                                       options="{'role': 'measure', 'measure_field': 'line_measure'}"
+                                       invisible="line_measure in ('count', 'formula')"
+                                       required="kind == 'combo' and line_measure not in ('count', 'formula')"/>
+                                <field name="line_measure_formula" string="Formula"
+                                       class="font-monospace"
+                                       placeholder="sum(price_subtotal) / count()"
+                                       invisible="line_measure != 'formula'"
+                                       required="kind == 'combo' and line_measure == 'formula'"/>
+                            </group>
+
+                            <group string="Grouping" name="grouping"
+                                   invisible="kind in ('tile', 'kpi')">
+                                <field name="group_field_id"
+                                       widget="dashboard_designer_field_picker"
+                                       options="{'role': 'group'}"
+                                       required="kind not in ('tile', 'kpi', 'list')"/>
+                                <field name="group_field_type" invisible="1"/>
+                                <field name="group_interval"
+                                       invisible="group_field_type not in ('date', 'datetime')"/>
+                                <field name="sub_group_path" invisible="1"/>
+                                <field name="sub_group_model_name" invisible="1"/>
+                                <field name="sub_group_model_id"
+                                       widget="dashboard_designer_split_model_picker"
+                                       placeholder="Not split"
+                                       invisible="kind in ('list', 'pie', 'doughnut', 'polar', 'combo', 'slicer')"/>
+                                <field name="sub_group_field_id"
+                                       widget="dashboard_designer_field_picker"
+                                       options="{'role': 'split', 'model_field': 'sub_group_model_name'}"
+                                       invisible="kind in ('list', 'pie', 'doughnut', 'polar', 'combo', 'slicer') or not sub_group_model_id"
+                                       required="sub_group_model_id and kind not in ('tile', 'kpi', 'list', 'pie', 'doughnut', 'polar', 'combo', 'slicer')"/>
+                                <field name="limit" invisible="kind in ('list', 'slicer')"/>
+                                <field name="sort_order" invisible="kind in ('list', 'slicer')"/>
+                                <field name="page_size" invisible="kind != 'list'"/>
+                                <field name="list_order_field_id"
+                                       widget="dashboard_designer_field_picker"
+                                       options="{'role': 'sort'}"
+                                       invisible="kind != 'list'"/>
+                                <field name="list_order_desc"
+                                       invisible="kind != 'list' or not list_order_field_id"/>
+                            </group>
+
+                            <group string="Period" name="period">
+                                <field name="date_field_id"
+                                       widget="dashboard_designer_field_picker"
+                                       options="{'role': 'date'}"/>
+                                <field name="period_mode" invisible="not date_field_id"/>
+                                <field name="period"
+                                       invisible="not date_field_id or period_mode != 'preset'"
+                                       required="date_field_id and period_mode == 'preset'"/>
+                                <field name="date_from"
+                                       invisible="not date_field_id or period_mode != 'range'"/>
+                                <field name="date_to"
+                                       invisible="not date_field_id or period_mode != 'range'"/>
+                                <field name="compare"
+                                       invisible="not date_field_id or kind not in ('tile', 'kpi')"/>
+                            </group>
+                            <div class="text-muted mb-3" invisible="date_field_id">
+                                Without a date field this widget ignores the dashboard's
+                                period entirely, and always shows everything.
+                            </div>
+
+                            <group string="Target" name="target" invisible="kind != 'kpi'">
+                                <field name="target_display"/>
+                                <field name="target_value"
+                                       invisible="target_display == 'none'"/>
+                                <field name="higher_is_better"/>
+                            </group>
+                        </div>
+                        <div class="col-lg-5 o_dashboard_designer_preview_column">
+                            <widget name="dashboard_designer_widget_preview"/>
+                        </div>
+                    </div>
+
+                    <notebook>
+                        <!--
+                            autofocus: the notebook opens this page as soon as
+                            it becomes visible - choosing List shows the
+                            Columns the list needs, without scrolling for them.
+                        -->
+                        <page string="Columns" name="columns" autofocus="autofocus"
+                              invisible="kind != 'list'">
+                            <field name="column_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="field_id"
+                                           widget="dashboard_designer_field_picker"
+                                           options="{'role': 'column'}"/>
+                                    <field name="label" placeholder="Customer"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Drill-Down" name="drill"
+                              invisible="kind in ('tile', 'kpi', 'list')">
+                            <field name="drill_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="group_field_id"
+                                           widget="dashboard_designer_field_picker"
+                                           options="{'role': 'group'}"
+                                           required="1"/>
+                                    <field name="field_type" column_invisible="1"/>
+                                    <field name="group_interval"
+                                           invisible="field_type not in ('date', 'datetime')"/>
+                                    <field name="kind" placeholder="As the widget"/>
+                                    <field name="sort_order"/>
+                                    <field name="limit"/>
+                                </list>
+                            </field>
+                            <div class="text-muted">
+                                Up to four levels. Clicking a bar or slice shows
+                                the next level for that bar only - Year, then
+                                Quarter, then Month of the same date; or Stage,
+                                then Salesperson - with a breadcrumb on the card
+                                to go back up. A click on the last level opens
+                                the records. The "Others" bar opens its records
+                                instead of drilling.
+                            </div>
+                        </page>
+                        <page string="Appearance" name="appearance">
+                            <group>
+                                <group>
+                                    <field name="colour"/>
+                                    <field name="icon" widget="dashboard_designer_icon_picker"
+                                           invisible="kind != 'tile'"
+                                           placeholder="fa-shopping-cart"
+                                           help="A Font Awesome name: fa- followed by lowercase letters, digits and dashes."/>
+                                    <field name="decimals"/>
+                                    <field name="unit"/>
+                                    <field name="legend"
+                                           invisible="kind in ('tile', 'kpi', 'list')"/>
+                                </group>
+                                <group>
+                                    <field name="click_through"/>
+                                    <field name="open_action_id"
+                                           widget="dashboard_designer_action_picker"
+                                           invisible="not click_through or not model_name"
+                                           options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="refresh_interval"/>
+                                    <field name="active" widget="boolean_toggle"/>
+                                </group>
+                            </group>
+                            <group string="Position on the grid">
+                                <group>
+                                    <field name="column"/>
+                                    <field name="row"/>
+                                </group>
+                                <group>
+                                    <field name="width"/>
+                                    <field name="height"/>
+                                </group>
+                            </group>
+                            <div class="text-muted">
+                                Twelve columns across. You will normally set
+                                these by dragging the widget on the dashboard
+                                rather than typing them here.
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="dashboard_widget_view_list" model="ir.ui.view">
+        <field name="name">dashboard.widget.list</field>
+        <field name="model">dashboard.widget</field>
+        <field name="arch" type="xml">
+            <list string="Widgets">
+                <field name="name"/>
+                <field name="kind"/>
+                <field name="model_id"/>
+                <field name="measure"/>
+                <field name="group_field_id" optional="show"/>
+                <field name="date_field_id" optional="hide"/>
+                <field name="active" widget="boolean_toggle" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="dashboard_widget_view_search" model="ir.ui.view">
+        <field name="name">dashboard.widget.search</field>
+        <field name="model">dashboard.widget</field>
+        <field name="arch" type="xml">
+            <search string="Widgets">
+                <field name="name"/>
+                <field name="model_id"/>
+                <field name="board_id"/>
+                <filter string="Archived" name="inactive"
+                        domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Dashboard" name="by_board" domain="[]"
+                            context="{'group_by': 'board_id'}"/>
+                    <filter string="Shown As" name="by_kind" domain="[]"
+                            context="{'group_by': 'kind'}"/>
+                    <filter string="Model" name="by_model" domain="[]"
+                            context="{'group_by': 'model_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="dashboard_widget_action" model="ir.actions.act_window">
+        <field name="name">Widgets</field>
+        <field name="res_model">dashboard.widget</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_dashboard_widgets" name="Widgets"
+              parent="menu_dashboard_config"
+              action="dashboard_widget_action" sequence="20"
+              groups="group_dashboard_designer"/>
+
+</odoo>

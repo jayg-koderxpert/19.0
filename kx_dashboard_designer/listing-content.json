@@ -1,0 +1,305 @@
+{
+  "app_name": "Dashboard Designer",
+  "hero": {
+    "chip": "Visual",
+    "title": "Dashboard Designer",
+    "art": "/kx_dashboard_designer/static/description/images/hero.svg"
+  },
+  "overview": {
+    "text": "puts the figures your team watches on one screen, shared with exactly the people who need them. A widget names a model, which records count, what to measure and how to group, and comes out as a tile, a KPI, a list or a chart. Readers pick a period, filter, drill down and open the records behind any bar, and every figure is read as the person looking at it, so record rules apply exactly as they do everywhere else in Odoo.",
+    "media": "/kx_dashboard_designer/static/description/images/overview.gif"
+  },
+  "why": {
+    "headline": "The number you need is never on the screen you are on",
+    "body": "Every business watches a handful of figures that live on five different screens, so somebody exports them to a spreadsheet on Monday morning and everyone argues about whose copy is current. The screen that would settle it is always weeks of developer time away. Here a designer builds it in minutes, shares it with the right people, and each reader sees only what Odoo already lets them see.",
+    "art": "/kx_dashboard_designer/static/description/images/why.svg",
+    "cards": [
+      {
+        "icon": "/kx_dashboard_designer/static/description/images/why/why-01.svg",
+        "title": "Minutes, not a release",
+        "body": "Pick a model, a measure and a group-by, see the preview, save."
+      },
+      {
+        "icon": "/kx_dashboard_designer/static/description/images/why/why-02.svg",
+        "title": "Safe to give everyone",
+        "body": "Read as whoever opens it, shared only with its audience."
+      },
+      {
+        "icon": "/kx_dashboard_designer/static/description/images/why/why-03.svg",
+        "title": "One version of the number",
+        "body": "A screen everybody opens beats a spreadsheet everybody copies."
+      }
+    ]
+  },
+  "features": [
+    {
+      "icon": "/kx_dashboard_designer/static/description/images/features/feat-01.svg",
+      "title": "Tiles, KPIs, Lists, Charts",
+      "body": "Bar, horizontal bar, line, area, pie, doughnut, polar, radar and scatter charts, beside tiles, KPIs and lists."
+    },
+    {
+      "icon": "/kx_dashboard_designer/static/description/images/features/feat-05.svg",
+      "title": "Read As The Reader",
+      "body": "Every figure is an ORM query run as whoever is looking. Record rules and companies apply unchanged."
+    },
+    {
+      "icon": "/kx_dashboard_designer/static/description/images/features/feat-09.svg",
+      "title": "Shared With Exactly Who",
+      "body": "An owner, editors, named people and groups. Outsiders cannot even read the definition."
+    },
+    {
+      "icon": "/kx_dashboard_designer/static/description/images/features/feat-10.svg",
+      "title": "Filters Readers Understand",
+      "body": "Grouped filters, on by default where useful. Readers add conditions and save their own."
+    },
+    {
+      "icon": "/kx_dashboard_designer/static/description/images/features/feat-11.svg",
+      "title": "Drill Down, Then Open",
+      "body": "Up to four levels with a breadcrumb back up. The last click opens exactly those records."
+    },
+    {
+      "icon": "/kx_dashboard_designer/static/description/images/features/feat-04.svg",
+      "title": "Thirty-One Periods",
+      "body": "This quarter, last 90 days, two dates of your own. Days start at midnight in your time zone."
+    },
+    {
+      "icon": "/kx_dashboard_designer/static/description/images/features/feat-02.svg",
+      "title": "Compare And Aim",
+      "body": "A KPI shows the change on the period before and its target as a number or a progress bar."
+    },
+    {
+      "icon": "/kx_dashboard_designer/static/description/images/features/feat-12.svg",
+      "title": "A Model Policy",
+      "body": "Technical and security tables are refused to dashboards; administrators add exceptions with a reason."
+    },
+    {
+      "icon": "/kx_dashboard_designer/static/description/images/features/feat-08.svg",
+      "title": "Import With A Preview",
+      "body": "See what a file will create and what it skips before anything is saved. Imports stay private."
+    },
+    {
+      "icon": "/kx_dashboard_designer/static/description/images/features/feat-07.svg",
+      "title": "The Data, Not A Picture",
+      "body": "XLSX or CSV of what is on screen, at the drill level shown, with dates in your format."
+    }
+  ],
+  "walkthrough": {
+    "chip": "How this module works",
+    "slides": [
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/reader-dashboard.png",
+        "title": "One screen, its own menu",
+        "body": "Rita opens Sales Overview from its menu: a KPI with its target bar and the change on the period before, three tiles, revenue by year and by salesperson. The filter bar above holds the default Without cancelled, the Team group and her own filter."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/two-viewers.png",
+        "title": "Same dashboard, her own numbers",
+        "body": "Uma may only see her own sales orders, so the same Sales Overview shows her 42 confirmed orders where Rita sees 128, and only her bar under Revenue by salesperson. Every figure is read as the person looking."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/refusal-not-shared.png",
+        "title": "Outside the audience, nothing",
+        "body": "Oscar is not in the audience of Sales Overview. Following its link he gets \"This dashboard could not be opened. This dashboard is not shared with you.\" - and its widgets and filters stay hidden from him by RPC too."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/switcher.png",
+        "title": "Every dashboard in one switcher",
+        "body": "Click the dashboard name to switch. Eli sees under Mine the dashboards he owns or edits, including his own Team Leads Weekly, and under Everyone the Company Overview."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/pipeline.png",
+        "title": "Any model you can read",
+        "body": "Sales Pipeline reads opportunities: open count, expected revenue this quarter against the quarter before, the pipeline by stage and a pie by salesperson, with a Priority filter group."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/chart-shapes.png",
+        "title": "Line, polar, radar and area",
+        "body": "Sales Trends: revenue per month as a line, orders by sales team as a polar area chart, orders per salesperson as a radar with one series per status, and order value per week as an area. The opportunities tile says the order filter was not applied to it."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/scatter.png",
+        "title": "And a scatter chart",
+        "body": "Further down Sales Trends, the average order of each customer as a scatter chart: one point per customer, largest first, on a euro axis. The pointer on a point gives the customer and the exact average."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/reader-lists-dates.png",
+        "title": "Lists with dates in your format",
+        "body": "Further down: Orders by status as a doughnut and Latest orders, its Order Date in the reader's time zone and date format, with a pager (1-8 of 143) and See all."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/period-between.png",
+        "title": "Any period, or two dates",
+        "body": "Between Two Dates from 07/01/2026 to 09/30/2026: the tiles and the salesperson chart now read that quarter, while Revenue this month keeps its own period and Revenue over time ignores it."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/reader-condition.png",
+        "title": "Conditions without a domain",
+        "body": "Add condition: Rita picks Customer, the operator is, and types two letters - only the records she may see are offered. Readers never type filter code; they only use fields the designer exposed."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/save-shared-filter.png",
+        "title": "Save it, for you or for all",
+        "body": "Eli, an editor, saves the condition Customer is Liège Design Lab as a filter, offers it to everyone who opens the dashboard and puts it in a group. A reader's saved filter stays private to them."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/drill-dates.png",
+        "title": "Drill from year to day",
+        "body": "Revenue over time clicked on 2026, then Q3 2026, then Sep 2026: the breadcrumb All > 2026 > 2026 Q3 > 2026-09 sits on the card. Years and quarters are bars, the days of September a line - each level is drawn as its designer chose - and one day's tooltip shows its exact amount."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/drill-salesperson.png",
+        "title": "Or from a person to customers",
+        "body": "Revenue by salesperson clicked on Uma Brennan drills into her customers, largest first, with the breadcrumb All > Uma Brennan to go back up."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/click-through.png",
+        "title": "The last click opens the records",
+        "body": "A click on Sep 16, 2026 at the last level opens exactly that day's two orders. The list title in the breadcrumb names the widget and the path, and Sales Overview is one step back."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/open-with.png",
+        "title": "Open in the action you choose",
+        "body": "See all on Latest orders opens the orders in the Sales Orders action the designer chose, with the dashboard's period and filters already applied."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/phone.png",
+        "title": "On a phone, one column",
+        "body": "Sales Overview on a phone: filters, KPI and tiles; then the salesperson chart and the doughnut; then the latest orders with their pager. No Arrange and no widget menu on a phone."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/designer-bar.png",
+        "title": "What a designer gets",
+        "body": "Dana owns Sales Overview, so she also gets Add widget, Arrange, the menu on each card and the options menu: Settings, Export definition and Delete dashboard."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/add-widget.png",
+        "title": "Add a widget, see it first",
+        "body": "Model Contact, shown as a bar chart, grouped by country: the preview on the right draws the widget as Dana before it is saved. Only models the policy allows and she can read are offered."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/kpi-target.png",
+        "title": "A KPI with its own period and target",
+        "body": "Editing Revenue this month: date field Order Date, its own period This Month, compare with the previous period, a 60,000 target shown as a progress bar where higher is better."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/arrange.png",
+        "title": "Drag it where you want it",
+        "body": "Arrange: the blue note explains it, Save and Discard replace the usual buttons, and Open quotations is being dragged by its title while the other cards make room."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/stale-layout.png",
+        "title": "Nobody overwrites anybody by accident",
+        "body": "Someone else saved this layout after Dana opened it, so Save asks first: Reload to see theirs and lose her changes, or Overwrite theirs with hers."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/board-list.png",
+        "title": "Every dashboard you may see",
+        "body": "Configuration > Dashboards: owner, who may see each one, widget count and whether it is in a menu. Export Definitions downloads the selected dashboards as one file."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/board-form.png",
+        "title": "The dashboard itself",
+        "body": "The In Menu ribbon, Open and Remove From Menu, the reminder that every widget is read as the viewer, the default period and refresh, and the widgets page."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/filters-setup.png",
+        "title": "Filters, grouped and on by default",
+        "body": "The Filters page: Without cancelled starts switched on, Large orders is optional, Benelux and International share the group Team - OR inside a group, AND across groups."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/filterable-fields.png",
+        "title": "Fields readers may filter on",
+        "body": "Filterable Fields: Salesperson, Sales team, Customer and Order date. Each line maps the field onto every model the dashboard reads; here Salesperson on sales orders."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/sharing.png",
+        "title": "Who may change it, who may open it",
+        "body": "Owner Dana, editor Eli, shared with Uma and the group Sales Team Leads. Sales Overview is in the menu, and that menu reaches all of them - owner and editor included."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/menu-confirm.png",
+        "title": "A menu is a deliberate step",
+        "body": "Dana clicks Show In Menu on Sales Pipeline and it appears in the navbar at once. The menu is shown to exactly the people who may open the dashboard: owner, editor, Uma and Sales Team Leads."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/import-preview.png",
+        "title": "Import after a preview",
+        "body": "Nothing has been created yet: Pipeline Review would arrive with 6 widgets and 2 filters, and two lines are skipped with the reason - a model this database lacks, and one the policy refuses."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/model-policy.png",
+        "title": "Administrators set the model policy",
+        "body": "Ada, a dashboard Administrator without Settings rights, sees the one exception, Attachments, with why it exists. A new line offers only the models the deny-list refuses."
+      },
+      {
+        "screen": "/kx_dashboard_designer/static/description/images/screens/roles.png",
+        "title": "Three roles, one line per user",
+        "body": "On Dana's user form the Business Dashboards line reads Designer. The other choices are Administrator and Read only, the default for every employee."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "icon": "/kx_dashboard_designer/static/description/images/benefits/benefit-01.svg",
+      "title": "The wait disappears",
+      "body": "A reporting request stops being a release and becomes twenty minutes."
+    },
+    {
+      "icon": "/kx_dashboard_designer/static/description/images/benefits/benefit-02.svg",
+      "title": "One version of the number",
+      "body": "A screen everybody opens beats a spreadsheet everybody has a copy of."
+    },
+    {
+      "icon": "/kx_dashboard_designer/static/description/images/benefits/benefit-03.svg",
+      "title": "Safe to hand to the company",
+      "body": "Each dashboard reaches its audience only, and every figure obeys your record rules."
+    },
+    {
+      "icon": "/kx_dashboard_designer/static/description/images/benefits/benefit-04.svg",
+      "title": "Answers, not more questions",
+      "body": "Readers filter, drill and open the records themselves instead of asking for a new report."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which Odoo apps does it need?",
+      "a": "None beyond the platform: it depends only on base and web and builds dashboards over any app you have installed. It works on Odoo 19 Community and Enterprise."
+    },
+    {
+      "q": "Does it work on Odoo Online, Odoo.sh and On-Premise?",
+      "a": "Odoo.sh and On-Premise, yes. Odoo Online does not allow custom modules to be installed."
+    },
+    {
+      "q": "Do record rules apply to a dashboard?",
+      "a": "Yes. Every widget, drill level, click-through and download is an ordinary ORM read as the logged-in user, so access rights, record rules and multi-company apply exactly as on the model's own screens. Two people can open the same dashboard and correctly see different numbers."
+    },
+    {
+      "q": "Who can build, change and open dashboards?",
+      "a": "Every employee can read the dashboards shared with them. Designers build dashboards and change the ones they own or edit; dashboard Administrators change all of them and keep the model policy. Who may open a dashboard - named people, groups or the whole company - is enforced by record rules."
+    },
+    {
+      "q": "Can readers filter without knowing Odoo domains?",
+      "a": "Yes. They switch the designer's filters on and off and add conditions on the fields the designer exposed, choosing from values they are allowed to see. They never type filter code, and can save their conditions as their own filter."
+    },
+    {
+      "q": "How deep does drill-down go?",
+      "a": "Up to four levels per chart - year, quarter, month, day, or stage, salesperson, customer. A breadcrumb on the card goes back up, and a click on the last level opens the records."
+    },
+    {
+      "q": "Does a dashboard appear in everybody's menu?",
+      "a": "Only when someone presses Show In Menu, and then only for the people who may open the dashboard. Designers publish under Business Dashboards; Administrators may also publish under another app's menu."
+    },
+    {
+      "q": "How do I move a dashboard to another database?",
+      "a": "Export its definition as JSON and import it there. The import shows a preview of what it will create and what it skips, and the result is visible only to you until you share it."
+    },
+    {
+      "q": "I use version 1.0.0 - what happens on upgrade?",
+      "a": "Dashboards, widgets, menus and their ids are kept. Owners come from who created each dashboard, and existing designers become dashboard Administrators so nobody loses rights."
+    },
+    {
+      "q": "Does it add any JavaScript libraries?",
+      "a": "No. Charts use the Chart.js bundle that Odoo 19 already ships, included by name. Nothing is vendored and no third-party licence travels with the module."
+    }
+  ]
+}

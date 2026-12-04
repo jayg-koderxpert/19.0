@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!--
+            "Business Dashboards", like the app. Core's spreadsheet_dashboard
+            declares a privilege called "Dashboard", and two rows reading
+            "Dashboard" and "Dashboards" side by side on the user form is a
+            support call. Labels only: the XML ids are unchanged.
+        -->
+        <record id="module_category_dashboard_designer" model="ir.module.category">
+            <field name="name">Business Dashboards</field>
+            <field name="description">Who may design dashboards, and who may
+                administer all of them.</field>
+            <field name="sequence">27</field>
+        </record>
+
+        <record id="privilege_dashboard_designer" model="res.groups.privilege">
+            <field name="name">Business Dashboards</field>
+            <field name="description">Readers open the dashboards shared with
+                them. Designers build their own and change the ones they own or
+                edit. Administrators can change every dashboard.</field>
+            <field name="category_id" ref="module_category_dashboard_designer"/>
+            <field name="placeholder">Read only</field>
+            <field name="sequence">27</field>
+        </record>
+
+        <!--
+            Designer: builds dashboards and changes the ones they own or edit.
+            It can go to team leads - the record rules keep each designer to
+            their own dashboards, and a menu goes under Business Dashboards
+            only.
+        -->
+        <record id="group_dashboard_designer" model="res.groups">
+            <field name="name">Designer</field>
+            <field name="privilege_id" ref="privilege_dashboard_designer"/>
+            <field name="sequence">20</field>
+            <field name="implied_ids" eval="[Command.link(ref('base.group_user'))]"/>
+            <field name="comment">Creates dashboards and changes the ones they
+                own or edit. Can show a dashboard under the Business Dashboards
+                menu, never under another app.</field>
+        </record>
+
+        <!--
+            Administrator: every dashboard, the model policy, and menus under
+            other apps' top menus. Implied by Settings administrators.
+        -->
+        <record id="group_dashboard_admin" model="res.groups">
+            <field name="name">Administrator</field>
+            <field name="privilege_id" ref="privilege_dashboard_designer"/>
+            <field name="sequence">30</field>
+            <field name="implied_ids" eval="[Command.link(ref('group_dashboard_designer'))]"/>
+            <field name="comment">Changes and deletes every dashboard, transfers
+                ownership, edits the model policy, and may publish a dashboard
+                under the top menu of any application.</field>
+        </record>
+
+        <record id="base.group_system" model="res.groups">
+            <field name="implied_ids"
+                   eval="[Command.link(ref('kx_dashboard_designer.group_dashboard_admin'))]"/>
+        </record>
+
+    </data>
+</odoo>

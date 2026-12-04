@@ -1,0 +1,1099 @@
+{
+ "_recapture": [
+  "createdb -T kx_dashboard_v2_test kx_dashboard_v2_capture && cp -a ~/.local/share/Odoo/filestore/kx_dashboard_v2_test ~/.local/share/Odoo/filestore/kx_dashboard_v2_capture",
+  "cd /home/nikunj/Documents/workspace/V19/odoo && KXDD_CAPTURE_OUT=$SCRATCH TZ=Europe/Brussels ./odoo19e/bin/python odoo-bin shell -d kx_dashboard_v2_capture --addons-path=./addons,$W/v19_tools_migrated,$W/git_custom_modules/kx_demo_19_community --no-http < $W/dev_docs/kx_dashboard_designer_v2/scripts/prepare_capture_db.py",
+  "TZ=Europe/Brussels ./odoo19e/bin/python odoo-bin -d kx_dashboard_v2_capture --db-filter='^kx_dashboard_v2_capture$' --addons-path=<same> --http-port=8342 --gevent-port=8343 --workers=0 --max-cron-threads=0   (background)",
+  "TZ=Europe/Brussels python3 $W/dev_docs/kx_dashboard_designer_v2/scripts/capture_shots.py --password '<TEST_PLAN.md password>'",
+  "python3 $W/dev_docs/kx_dashboard_designer_v2/scripts/write_screen_manifest.py",
+  "stop the server; dropdb kx_dashboard_v2_capture; rm -rf ~/.local/share/Odoo/filestore/kx_dashboard_v2_capture"
+ ],
+ "base_url": "http://localhost:8342",
+ "db": "kx_dashboard_v2_capture",
+ "viewport": [
+  1440,
+  1002
+ ],
+ "device_scale_factor": 2,
+ "output_size": [
+  1030,
+  717
+ ],
+ "timezone": "Europe/Brussels",
+ "locale": "en-US",
+ "out_dir": "images/screens",
+ "gif_dir": "images",
+ "shots": [
+  {
+   "name": "reader-dashboard",
+   "login": "rita",
+   "_shows": "Rita (reader, group Sales Team Leads) on Sales Overview from its own menu: the KPI Revenue this month with its target bar and the change on the period before, three tiles, the filter bar (Without cancelled on by default, Large orders, the Team group, her own filter My own orders, Add condition), Revenue over time and Revenue by salesperson",
+   "steps": [
+    {
+     "url": "/odoo/action-406",
+     "wait": ".o_dashboard_designer_widget canvas",
+     "settle_ms": 2500
+    }
+   ]
+  },
+  {
+   "name": "reader-lists-dates",
+   "login": "rita",
+   "_shows": "Sales Overview scrolled down: the doughnut Orders by status with its legend and the Latest orders list, Order Date in Brussels time and the US date format, pager 1-8 of N, See all",
+   "steps": [
+    {
+     "url": "/odoo/action-406",
+     "wait": ".o_dashboard_designer_widget canvas",
+     "settle_ms": 2000
+    },
+    {
+     "scroll": [
+      ".o_dashboard_designer .flex-grow-1.overflow-auto",
+      5000
+     ],
+     "settle_ms": 1500
+    }
+   ]
+  },
+  {
+   "name": "switcher",
+   "login": "eli",
+   "_shows": "Eli (Designer) opens the switcher: under Mine the dashboards he owns or edits (Sales Overview, Sales Pipeline, Sales Trends, his own Team Leads Weekly), under Everyone Company Overview",
+   "steps": [
+    {
+     "url": "/odoo/action-87",
+     "wait": ".o_dashboard_designer_switcher",
+     "settle_ms": 2000
+    },
+    {
+     "click": ".o_dashboard_designer_switcher",
+     "settle_ms": 1000
+    }
+   ]
+  },
+  {
+   "name": "pipeline",
+   "login": "rita",
+   "_shows": "Sales Pipeline as Rita: tiles, the KPI Expected revenue, Pipeline by stage (bar, drills into salesperson then customer), Opportunities by salesperson (pie) and the Priority filter group",
+   "steps": [
+    {
+     "url": "/odoo/action-87",
+     "wait": ".o_dashboard_designer_switcher",
+     "settle_ms": 1500
+    },
+    {
+     "click": ".o_dashboard_designer_switcher",
+     "settle_ms": 500
+    },
+    {
+     "click_text": [
+      ".o_dashboard_designer_switcher_item",
+      "Sales Pipeline"
+     ],
+     "wait": ".o_dashboard_designer_name:text-is('Sales Pipeline')",
+     "settle_ms": 2500
+    }
+   ]
+  },
+  {
+   "name": "chart-shapes",
+   "login": "rita",
+   "_shows": "Sales Trends: Revenue per month as a line, Orders by sales team as a polar area chart, Orders per salesperson and status as a radar (one series per status), Order value per week as an area chart; the sales-order filter Without cancelled is on and the opportunities tile says \"Filter not applied: Without cancelled\"",
+   "steps": [
+    {
+     "url": "/odoo/action-87",
+     "wait": ".o_dashboard_designer_switcher",
+     "settle_ms": 1500
+    },
+    {
+     "click": ".o_dashboard_designer_switcher",
+     "settle_ms": 500
+    },
+    {
+     "click_text": [
+      ".o_dashboard_designer_switcher_item",
+      "Sales Trends"
+     ],
+     "wait": ".o_dashboard_designer_name:text-is('Sales Trends')",
+     "settle_ms": 2500
+    },
+    {
+     "click_text": [
+      ".o_dashboard_designer_filter",
+      "Without cancelled"
+     ],
+     "settle_ms": 2500
+    }
+   ]
+  },
+  {
+   "name": "scatter",
+   "login": "rita",
+   "_shows": "Sales Trends scrolled down: Average order by customer as a scatter chart (step D3 fixed D2-2), one point per customer, largest first, on a euro axis; the pointer on the first point shows its customer and exact average in the tooltip",
+   "steps": [
+    {
+     "url": "/odoo/action-87",
+     "wait": ".o_dashboard_designer_switcher",
+     "settle_ms": 1500
+    },
+    {
+     "click": ".o_dashboard_designer_switcher",
+     "settle_ms": 500
+    },
+    {
+     "click_text": [
+      ".o_dashboard_designer_switcher_item",
+      "Sales Trends"
+     ],
+     "wait": ".o_dashboard_designer_name:text-is('Sales Trends')",
+     "settle_ms": 2500
+    },
+    {
+     "scroll": [
+      ".o_dashboard_designer .flex-grow-1.overflow-auto",
+      5000
+     ],
+     "settle_ms": 1500
+    },
+    {
+     "hover_bar": [
+      "Average order by customer",
+      "@first"
+     ],
+     "settle_ms": 1000
+    }
+   ],
+   "park": false
+  },
+  {
+   "name": "period-between",
+   "login": "rita",
+   "_shows": "Between Two Dates chosen in the period selector, 07/01/2026 to 09/30/2026: the tiles and the salesperson chart now read that quarter; Revenue this month keeps its own period",
+   "steps": [
+    {
+     "url": "/odoo/action-406",
+     "wait": ".o_dashboard_designer_widget canvas",
+     "settle_ms": 1500
+    },
+    {
+     "select": [
+      ".o_dashboard_designer_period",
+      "Between Two Dates"
+     ],
+     "settle_ms": 1200
+    },
+    {
+     "fill": [
+      ".o_dashboard_designer_date_from input, input.o_dashboard_designer_date_from",
+      "07/01/2026"
+     ],
+     "press": "Enter",
+     "settle_ms": 1200
+    },
+    {
+     "fill": [
+      ".o_dashboard_designer_date_to input, input.o_dashboard_designer_date_to",
+      "09/30/2026"
+     ],
+     "press": "Enter",
+     "settle_ms": 2500
+    }
+   ],
+   "after": [
+    {
+     "select": [
+      ".o_dashboard_designer_period",
+      "This Year"
+     ],
+     "settle_ms": 1000
+    }
+   ]
+  },
+  {
+   "name": "reader-condition",
+   "login": "rita",
+   "_shows": "Add condition: Rita picks the filterable field Customer, the operator is, and types \"lie\" - the records she can see are offered (Liège Design Lab...)",
+   "steps": [
+    {
+     "url": "/odoo/action-406",
+     "wait": ".o_dashboard_designer_widget canvas",
+     "settle_ms": 1500
+    },
+    {
+     "click": ".o_dashboard_designer_add_condition",
+     "settle_ms": 800
+    },
+    {
+     "select": [
+      ".o_dashboard_designer_condition_field",
+      "Customer"
+     ],
+     "settle_ms": 800
+    },
+    {
+     "type": [
+      ".o_dashboard_designer_condition_record input",
+      "Li"
+     ],
+     "settle_ms": 1500
+    }
+   ]
+  },
+  {
+   "name": "drill-dates",
+   "login": "rita",
+   "_shows": "Drill-down: Revenue over time (bars by year, then by quarter) clicked on 2026, then Q3 2026, then Sep 2026 - the breadcrumb All > 2026 > 2026 Q3 > 2026-09 on the card and the days of September drawn as a line, the kind configured for that level (step D3 fixed D2-1), one day hovered",
+   "steps": [
+    {
+     "url": "/odoo/action-406",
+     "wait": ".o_dashboard_designer_widget canvas",
+     "settle_ms": 2000
+    },
+    {
+     "click_bar": [
+      "Revenue over time",
+      "2026"
+     ],
+     "settle_ms": 2000
+    },
+    {
+     "click_bar": [
+      "Revenue over time",
+      "Q3 2026"
+     ],
+     "settle_ms": 2000
+    },
+    {
+     "click_bar": [
+      "Revenue over time",
+      "Sep 2026"
+     ],
+     "settle_ms": 2500
+    },
+    {
+     "hover_bar": [
+      "Revenue over time",
+      "Sep 18, 2026"
+     ],
+     "settle_ms": 800
+    }
+   ],
+   "park": false
+  },
+  {
+   "name": "drill-salesperson",
+   "login": "rita",
+   "_shows": "Revenue by salesperson clicked on Uma Brennan drills into her customers, largest first, breadcrumb All > Uma Brennan",
+   "steps": [
+    {
+     "url": "/odoo/action-406",
+     "wait": ".o_dashboard_designer_widget canvas",
+     "settle_ms": 2000
+    },
+    {
+     "click_bar": [
+      "Revenue by salesperson",
+      "Uma Brennan"
+     ],
+     "settle_ms": 2500
+    }
+   ]
+  },
+  {
+   "name": "click-through",
+   "login": "rita",
+   "_shows": "A click on Sep 16, 2026 at the last drill level opens exactly that day's two orders as a list, titled \"Revenue over time - 2026 / 2026 Q3 / 2026-09 / 09/16/2026\" in the breadcrumb after Sales Overview",
+   "steps": [
+    {
+     "url": "/odoo/action-406",
+     "wait": ".o_dashboard_designer_widget canvas",
+     "settle_ms": 2000
+    },
+    {
+     "click_bar": [
+      "Revenue over time",
+      "2026"
+     ],
+     "settle_ms": 2000
+    },
+    {
+     "click_bar": [
+      "Revenue over time",
+      "Q3 2026"
+     ],
+     "settle_ms": 2000
+    },
+    {
+     "click_bar": [
+      "Revenue over time",
+      "Sep 2026"
+     ],
+     "settle_ms": 2000
+    },
+    {
+     "click_bar": [
+      "Revenue over time",
+      "Sep 16, 2026"
+     ],
+     "wait": ".o_list_view",
+     "settle_ms": 2000
+    }
+   ]
+  },
+  {
+   "name": "open-with",
+   "login": "rita",
+   "_shows": "See all on Latest orders opens the orders in the Sales Orders action the designer chose (Open with), with the dashboard's period and filters applied",
+   "steps": [
+    {
+     "url": "/odoo/action-406",
+     "wait": ".o_dashboard_designer_widget canvas",
+     "settle_ms": 2000
+    },
+    {
+     "scroll": [
+      ".o_dashboard_designer .flex-grow-1.overflow-auto",
+      5000
+     ],
+     "settle_ms": 800
+    },
+    {
+     "click": ".o_dashboard_designer_widget:has(.o_dashboard_designer_widget_title:text-is('Latest orders')) .o_dashboard_designer_see_all",
+     "wait": ".o_list_view",
+     "settle_ms": 2000
+    }
+   ]
+  },
+  {
+   "name": "two-viewers",
+   "login": "uma",
+   "_shows": "Uma (Sales: own documents only, named viewer) opens the same Sales Overview: 42 confirmed orders instead of 128, only her own revenue - every figure is read as the viewer",
+   "steps": [
+    {
+     "url": "/odoo/action-87",
+     "wait": ".o_dashboard_designer_switcher",
+     "settle_ms": 1500
+    },
+    {
+     "click": ".o_dashboard_designer_switcher",
+     "settle_ms": 500
+    },
+    {
+     "click_text": [
+      ".o_dashboard_designer_switcher_item",
+      "Sales Overview"
+     ],
+     "wait": ".o_dashboard_designer_name:text-is('Sales Overview')",
+     "settle_ms": 2500
+    }
+   ]
+  },
+  {
+   "name": "refusal-not-shared",
+   "login": "oscar",
+   "_shows": "Oscar (no access to sales dashboards) follows a link to Sales Overview: \"This dashboard could not be opened. This dashboard is not shared with you.\"",
+   "steps": [
+    {
+     "url": "/odoo/action-406",
+     "wait": ".o_dashboard_designer_error",
+     "settle_ms": 1500
+    }
+   ]
+  },
+  {
+   "name": "phone",
+   "login": "rita",
+   "_shows": "Sales Overview on a phone (three real 390x950 phone-viewport captures side by side on the 1440x1002 canvas): one column in reading order - filters, KPI and tiles; Revenue by salesperson and Orders by status; Latest orders with its pager - no Arrange and no widget menu",
+   "phone": {
+    "viewport": [
+     390,
+     950
+    ],
+    "gap": 40,
+    "top": 26,
+    "screens": [
+     [
+      {
+       "url": "/odoo/action-406",
+       "wait": ".o_dashboard_designer_widget canvas",
+       "settle_ms": 2500
+      }
+     ],
+     [
+      {
+       "scroll": [
+        ".o_dashboard_designer .flex-grow-1.overflow-auto",
+        760
+       ],
+       "settle_ms": 1500
+      }
+     ],
+     [
+      {
+       "scroll": [
+        ".o_dashboard_designer .flex-grow-1.overflow-auto",
+        2350
+       ],
+       "settle_ms": 1500
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "designer-bar",
+   "login": "dana",
+   "_shows": "Dana (Designer, owner) on Sales Overview: Add widget, Arrange and the options menu (Settings, Export definition, Delete dashboard) that readers do not get",
+   "steps": [
+    {
+     "url": "/odoo/action-87",
+     "wait": ".o_dashboard_designer_switcher",
+     "settle_ms": 1500
+    },
+    {
+     "click": ".o_dashboard_designer_switcher",
+     "settle_ms": 500
+    },
+    {
+     "click_text": [
+      ".o_dashboard_designer_switcher_item",
+      "Sales Overview"
+     ],
+     "wait": ".o_dashboard_designer_name:text-is('Sales Overview')",
+     "settle_ms": 2500
+    },
+    {
+     "click": ".o_dashboard_designer_configure",
+     "settle_ms": 800
+    }
+   ]
+  },
+  {
+   "name": "add-widget",
+   "login": "dana",
+   "_shows": "Add widget on Company Overview, an extra-large dialog (step D4): What it reads across the whole width (Model Contact (res.partner), Match all records), then one field per line - Shown As Bar Chart, Group By Country (country_id), no Interval (asked only for a date, step D3 fixed O-2) - with the preview beside them drawing it as Dana",
+   "steps": [
+    {
+     "url": "/odoo/action-407",
+     "wait": ".o_dashboard_designer_widget canvas",
+     "settle_ms": 1500
+    },
+    {
+     "click": ".o_dashboard_designer_add_widget",
+     "wait": ".modal .o_form_view",
+     "settle_ms": 1500
+    },
+    {
+     "fill": [
+      ".modal .o_field_widget[name=name] input",
+      "Contacts by country"
+     ],
+     "settle_ms": 300
+    },
+    {
+     "click": ".modal .o_field_widget[name=model_id] .o_select_menu_toggler",
+     "settle_ms": 500
+    },
+    {
+     "fill": [
+      ".modal .o_field_widget[name=model_id] input",
+      "res.partner"
+     ],
+     "settle_ms": 1000
+    },
+    {
+     "click": ".o_select_menu_item:has-text('(res.partner)')",
+     "settle_ms": 1200
+    },
+    {
+     "click": ".modal .o_field_widget[name=kind] .o_select_menu_toggler, .modal .o_field_widget[name=kind] select",
+     "settle_ms": 500
+    },
+    {
+     "click": ".o_select_menu_item:has-text('Bar Chart')",
+     "settle_ms": 1000
+    },
+    {
+     "click": ".modal .o_field_widget[name=group_field_id] .o_select_menu_toggler",
+     "settle_ms": 500
+    },
+    {
+     "fill": [
+      ".modal .o_field_widget[name=group_field_id] input",
+      "country_id"
+     ],
+     "settle_ms": 1000
+    },
+    {
+     "click": ".o_select_menu_item:has-text('(country_id)')",
+     "settle_ms": 2500
+    }
+   ],
+   "after": [
+    {
+     "click": ".modal .o_form_button_cancel, .modal .btn-close",
+     "settle_ms": 800
+    }
+   ]
+  },
+  {
+   "name": "kpi-target",
+   "login": "dana",
+   "_shows": "Edit on the KPI Revenue this month (extra-large dialog, step D4), scrolled to Period: Date Field Order Date (date_order) shown whole, its own period This Month, compare with the previous period; Target 60,000 shown as a progress bar, higher is better; the preview stays beside the settings and shows the bar",
+   "steps": [
+    {
+     "url": "/odoo/action-406",
+     "wait": ".o_dashboard_designer_widget canvas",
+     "settle_ms": 1500
+    },
+    {
+     "click": ".o_dashboard_designer_widget:has(.o_dashboard_designer_widget_title:text-is('Revenue this month')) .o_dashboard_designer_widget_menu",
+     "settle_ms": 600
+    },
+    {
+     "click": ".dropdown-menu .o_dashboard_designer_widget_edit",
+     "wait": ".modal .o_form_view",
+     "settle_ms": 2000
+    },
+    {
+     "eval": "() => { const t = [...document.querySelectorAll('.modal .o_horizontal_separator, .modal .o_form_label')].find(n => n.textContent.trim() === 'Period'); if (t) t.scrollIntoView({block: 'start'}); }",
+     "settle_ms": 1200
+    }
+   ],
+   "after": [
+    {
+     "click": ".modal .o_form_button_cancel, .modal .btn-close",
+     "settle_ms": 800
+    }
+   ]
+  },
+  {
+   "name": "arrange",
+   "login": "dana",
+   "_shows": "Arrange: the blue note, Save and Discard, and the Open quotations card being dragged by its title - the others make room",
+   "steps": [
+    {
+     "url": "/odoo/action-406",
+     "wait": ".o_dashboard_designer_widget canvas",
+     "settle_ms": 1500
+    },
+    {
+     "click": ".o_dashboard_designer_arrange",
+     "settle_ms": 1000
+    },
+    {
+     "drag": {
+      "from": ".o_dashboard_designer_widget:has(.o_dashboard_designer_widget_title:text-is('Open quotations')) .o_dashboard_designer_widget_head",
+      "by": [
+       -330,
+       0
+      ],
+      "release": false
+     },
+     "settle_ms": 800
+    }
+   ],
+   "park": false
+  },
+  {
+   "name": "stale-layout",
+   "login": "dana",
+   "_shows": "Save after somebody else saved this dashboard's layout: \"The layout has changed\" with Reload (theirs) and Overwrite (yours)",
+   "steps": [
+    {
+     "url": "/odoo/action-406",
+     "wait": ".o_dashboard_designer_widget canvas",
+     "settle_ms": 1500
+    },
+    {
+     "click": ".o_dashboard_designer_arrange",
+     "settle_ms": 1000
+    },
+    {
+     "drag": {
+      "from": ".o_dashboard_designer_widget:has(.o_dashboard_designer_widget_title:text-is('Average order value')) .o_dashboard_designer_widget_head",
+      "by": [
+       -1000,
+       0
+      ]
+     },
+     "settle_ms": 800
+    },
+    {
+     "sql": "UPDATE dashboard_board SET layout_revision = coalesce(layout_revision, 0) + 1 WHERE id = 1",
+     "settle_ms": 200
+    },
+    {
+     "click": ".o_dashboard_designer_layout_save",
+     "wait": ".modal",
+     "settle_ms": 1200
+    }
+   ],
+   "after": [
+    {
+     "click_text": [
+      ".modal button",
+      "Reload"
+     ],
+     "settle_ms": 1500
+    }
+   ]
+  },
+  {
+   "name": "board-list",
+   "login": "dana",
+   "_shows": "Configuration > Dashboards: Name, Owner, Visible To, Widgets, Shown In Menu; Export Definitions for the selected lines",
+   "steps": [
+    {
+     "url": "/odoo/action-89",
+     "wait": ".o_list_view",
+     "settle_ms": 1500
+    },
+    {
+     "click": ".o_list_view thead .o_list_record_selector input",
+     "settle_ms": 800
+    }
+   ]
+  },
+  {
+   "name": "board-form",
+   "login": "dana",
+   "_shows": "The Sales Overview form: In Menu ribbon, Open / Remove From Menu, the read-as-the-viewer notice, Default Period, Refresh, and the Widgets page",
+   "steps": [
+    {
+     "url": "/odoo/action-89/1",
+     "wait": ".o_form_view",
+     "settle_ms": 1500
+    }
+   ]
+  },
+  {
+   "name": "filters-setup",
+   "login": "dana",
+   "_shows": "The Filters page: Without cancelled on by default, Large orders, Benelux and International in the group Team (OR inside a group, AND across)",
+   "steps": [
+    {
+     "url": "/odoo/action-89/1",
+     "wait": ".o_form_view",
+     "settle_ms": 1200
+    },
+    {
+     "click_text": [
+      ".o_notebook .nav-link",
+      "Filters"
+     ],
+     "settle_ms": 1200
+    }
+   ]
+  },
+  {
+   "name": "filterable-fields",
+   "login": "dana",
+   "_shows": "Filterable Fields: Salesperson, Sales team, Customer and Order date, each mapped onto the models the dashboard reads; the Salesperson line opened",
+   "steps": [
+    {
+     "url": "/odoo/action-89/1",
+     "wait": ".o_form_view",
+     "settle_ms": 1200
+    },
+    {
+     "click_text": [
+      ".o_notebook .nav-link",
+      "Filterable Fields"
+     ],
+     "settle_ms": 1200
+    },
+    {
+     "click": ".o_field_widget[name=filter_field_ids] .o_data_row td[name=name]:has-text('Salesperson')",
+     "wait": ".modal .o_form_view",
+     "settle_ms": 1500
+    }
+   ],
+   "after": [
+    {
+     "click": ".modal .btn-close",
+     "settle_ms": 800
+    }
+   ]
+  },
+  {
+   "name": "save-shared-filter",
+   "login": "eli",
+   "_shows": "Eli (editor) saves the condition Customer is Liège Design Lab as a shared filter: Share with everyone, Group, On by default",
+   "steps": [
+    {
+     "url": "/odoo/action-406",
+     "wait": ".o_dashboard_designer_widget canvas",
+     "settle_ms": 1500
+    },
+    {
+     "click": ".o_dashboard_designer_add_condition",
+     "settle_ms": 800
+    },
+    {
+     "select": [
+      ".o_dashboard_designer_condition_field",
+      "Customer"
+     ],
+     "settle_ms": 800
+    },
+    {
+     "type": [
+      ".o_dashboard_designer_condition_record input",
+      "Liège"
+     ],
+     "settle_ms": 1500
+    },
+    {
+     "click": ".o_select_menu_item:has-text('Liège Design Lab')",
+     "settle_ms": 800
+    },
+    {
+     "click": ".o_dashboard_designer_condition_apply",
+     "settle_ms": 2000
+    },
+    {
+     "click": ".o_dashboard_designer_save_filter",
+     "wait": ".modal",
+     "settle_ms": 800
+    },
+    {
+     "fill": [
+      ".modal .o_dashboard_designer_filter_name",
+      "Liège Design Lab"
+     ],
+     "settle_ms": 300
+    },
+    {
+     "click": ".modal .o_dashboard_designer_filter_shared",
+     "settle_ms": 600
+    },
+    {
+     "fill": [
+      ".modal .o_dashboard_designer_filter_group_input",
+      "Key accounts"
+     ],
+     "settle_ms": 800
+    }
+   ],
+   "after": [
+    {
+     "click_text": [
+      ".modal button",
+      "Cancel"
+     ],
+     "settle_ms": 800
+    }
+   ]
+  },
+  {
+   "name": "sharing",
+   "login": "dana",
+   "_shows": "The Sharing page: Owner Dana, Editor Eli, shared with Uma and the group Sales Team Leads, and the menu block (Shown In Menu ticked, Business Dashboards/Sales Overview) with no warning: since the 1.1.0 menu fix the menu reaches everyone who may open the dashboard",
+   "steps": [
+    {
+     "url": "/odoo/action-89/1",
+     "wait": ".o_form_view",
+     "settle_ms": 1200
+    },
+    {
+     "click_text": [
+      ".o_notebook .nav-link",
+      "Sharing"
+     ],
+     "settle_ms": 1200
+    }
+   ]
+  },
+  {
+   "name": "menu-confirm",
+   "login": "dana",
+   "_shows": "Dana clicks Show In Menu on Sales Pipeline (shared with Uma and Sales Team Leads, editor Eli): no question, no warning - the page reloads with Sales Pipeline in the navbar, the In Menu ribbon, and on the Sharing page Shown In Menu ticked with Business Dashboards/Sales Pipeline. The menu reaches exactly the people who may open it (the 1.1.0 menu fix). The shot is restored afterwards with Remove From Menu",
+   "steps": [
+    {
+     "url": "/odoo/action-89/2",
+     "wait": ".o_form_view",
+     "settle_ms": 1200
+    },
+    {
+     "click_text": [
+      ".o_notebook .nav-link",
+      "Sharing"
+     ],
+     "settle_ms": 1200
+    },
+    {
+     "click_text": [
+      ".o_form_statusbar button, .o_statusbar_buttons button",
+      "Show In Menu"
+     ],
+     "wait": ".o_main_navbar .o_menu_sections :text-is('Sales Pipeline')",
+     "settle_ms": 2000
+    },
+    {
+     "wait": ".o_form_view .o_notebook",
+     "settle_ms": 600
+    },
+    {
+     "click_text": [
+      ".o_notebook .nav-link",
+      "Sharing"
+     ],
+     "settle_ms": 1200
+    }
+   ],
+   "after": [
+    {
+     "click_text": [
+      ".o_form_statusbar button, .o_statusbar_buttons button",
+      "Remove From Menu"
+     ],
+     "wait_gone": ".o_main_navbar .o_menu_sections :text-is('Sales Pipeline')",
+     "settle_ms": 1500
+    }
+   ]
+  },
+  {
+   "name": "import-preview",
+   "login": "dana",
+   "_shows": "Configuration > Import, after Preview: \"Nothing has been created yet. Import will create:\" Pipeline Review with its widgets, and the two Skipped lines (a model this database lacks, a model the policy refuses)",
+   "steps": [
+    {
+     "url": "/odoo/action-89",
+     "wait": ".o_list_view",
+     "settle_ms": 1200
+    },
+    {
+     "click_text": [
+      ".o_menu_sections button",
+      "Configuration"
+     ],
+     "settle_ms": 500
+    },
+    {
+     "click_text": [
+      ".dropdown-menu .dropdown-item",
+      "Import"
+     ],
+     "wait": ".modal .o_form_view",
+     "settle_ms": 1200
+    },
+    {
+     "upload": [
+      ".modal .o_field_widget[name=file] input[type=file]",
+      "$SCRATCH/pipeline_review.json"
+     ],
+     "settle_ms": 1500
+    },
+    {
+     "click": ".modal button[name=action_preview]",
+     "wait": ".modal .o_dashboard_designer_import_preview",
+     "settle_ms": 1500
+    }
+   ],
+   "after": [
+    {
+     "click_text": [
+      ".modal button",
+      "Close"
+     ],
+     "settle_ms": 800
+    }
+   ]
+  },
+  {
+   "name": "model-policy",
+   "login": "ada",
+   "_shows": "Ada (dashboard Administrator, not Settings) on Configuration > Model Policy: one exception, Attachments, with why it exists; New offers only the models the deny-list refuses (technical, security and mail tables)",
+   "steps": [
+    {
+     "url": "/odoo/action-90",
+     "wait": ".o_list_view",
+     "settle_ms": 1500
+    },
+    {
+     "click": ".o_list_button_add",
+     "wait": ".o_selected_row",
+     "settle_ms": 800
+    },
+    {
+     "click": ".o_selected_row td[name=model_name] input, .o_selected_row td[name=model_name] select",
+     "settle_ms": 1200
+    }
+   ]
+  },
+  {
+   "name": "roles",
+   "login": "admin",
+   "_shows": "Settings > Users > Dana Whitfield: the Business Dashboards line set to Designer (Administrator is the other choice; empty = reader)",
+   "steps": [
+    {
+     "url": "/odoo/action-base.action_res_users/5",
+     "wait": ".o_form_view",
+     "settle_ms": 2000
+    },
+    {
+     "click": ".o_inner_group:has(label:text-is('Business Dashboards')) .o_field_res_user_group_ids_privilege input",
+     "settle_ms": 1000
+    }
+   ]
+  },
+  {
+   "name": "overview",
+   "login": "dana",
+   "make_gif": {
+    "seconds": 2.5
+   },
+   "_shows": "One workflow: Dana (designer) adds a doughnut \"Orders by sales team\" to Sales Overview with the live preview and saves it; Rita (reader) switches on the Benelux filter (figures change), drills Revenue over time from 2026 to its quarters (bars), Q3 to its months and September to its days (lines, as those levels are configured), and a click on Sep 18 opens that day's only order, S00211, in its form",
+   "gif": {
+    "frames": [
+     {
+      "url": "/odoo/action-87",
+      "wait": ".o_dashboard_designer_switcher",
+      "settle_ms": 1500,
+      "grab": false
+     },
+     {
+      "click": ".o_dashboard_designer_switcher",
+      "settle_ms": 500,
+      "grab": false
+     },
+     {
+      "click_text": [
+       ".o_dashboard_designer_switcher_item",
+       "Sales Overview"
+      ],
+      "wait": ".o_dashboard_designer_name:text-is('Sales Overview')",
+      "settle_ms": 2500
+     },
+     {
+      "click": ".o_dashboard_designer_add_widget",
+      "wait": ".modal .o_form_view",
+      "settle_ms": 1200,
+      "grab": false
+     },
+     {
+      "fill": [
+       ".modal .o_field_widget[name=name] input",
+       "Orders by sales team"
+      ],
+      "settle_ms": 300,
+      "grab": false
+     },
+     {
+      "click": ".modal .o_field_widget[name=model_id] .o_select_menu_toggler",
+      "settle_ms": 500,
+      "grab": false
+     },
+     {
+      "fill": [
+       ".modal .o_field_widget[name=model_id] input",
+       "sale.order"
+      ],
+      "settle_ms": 1000,
+      "grab": false
+     },
+     {
+      "click": ".o_select_menu_item:has-text('(sale.order)')",
+      "settle_ms": 1500
+     },
+     {
+      "click": ".modal .o_field_widget[name=kind] .o_select_menu_toggler",
+      "settle_ms": 500,
+      "grab": false
+     },
+     {
+      "click": ".o_select_menu_item:has-text('Doughnut Chart')",
+      "settle_ms": 800,
+      "grab": false
+     },
+     {
+      "click": ".modal .o_field_widget[name=group_field_id] .o_select_menu_toggler",
+      "settle_ms": 500,
+      "grab": false
+     },
+     {
+      "fill": [
+       ".modal .o_field_widget[name=group_field_id] input",
+       "team_id"
+      ],
+      "settle_ms": 1000,
+      "grab": false
+     },
+     {
+      "click": ".o_select_menu_item:has-text('(team_id)')",
+      "settle_ms": 2500
+     },
+     {
+      "click": ".modal .o_form_button_save",
+      "wait_gone": ".modal",
+      "settle_ms": 2500,
+      "grab": false
+     },
+     {
+      "scroll": [
+       ".o_dashboard_designer .flex-grow-1.overflow-auto",
+       9000
+      ],
+      "settle_ms": 2000
+     },
+     {
+      "url": "/odoo/action-87",
+      "wait": ".o_dashboard_designer_switcher",
+      "settle_ms": 1500,
+      "login": "rita",
+      "grab": false
+     },
+     {
+      "click": ".o_dashboard_designer_switcher",
+      "settle_ms": 500,
+      "grab": false
+     },
+     {
+      "click_text": [
+       ".o_dashboard_designer_switcher_item",
+       "Sales Overview"
+      ],
+      "wait": ".o_dashboard_designer_name:text-is('Sales Overview')",
+      "settle_ms": 2500
+     },
+     {
+      "click_text": [
+       ".o_dashboard_designer_filter",
+       "Benelux"
+      ],
+      "settle_ms": 2500
+     },
+     {
+      "click_bar": [
+       "Revenue over time",
+       "2026"
+      ],
+      "settle_ms": 2500
+     },
+     {
+      "click_bar": [
+       "Revenue over time",
+       "Q3 2026"
+      ],
+      "settle_ms": 2500
+     },
+     {
+      "click_bar": [
+       "Revenue over time",
+       "@last"
+      ],
+      "settle_ms": 2500
+     },
+     {
+      "click_bar": [
+       "Revenue over time",
+       "@last"
+      ],
+      "wait": ".o_list_view, .o_form_view",
+      "settle_ms": 2500
+     }
+    ]
+   }
+  }
+ ]
+}

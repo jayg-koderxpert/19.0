@@ -1,0 +1,256 @@
+{
+ "database": "kx_dashboard_v2_capture (kx_dashboard_v2_test as demo_seed/seed_test_db.py builds it - a copy, or since step D4 a fresh seed, as the user edits the test DB - prepared by dev_docs/kx_dashboard_designer_v2/scripts/prepare_capture_db.py, dropped after capture)",
+ "server": "http://localhost:8342 (gevent 8343), Odoo 19.0 Community, kx_dashboard_designer 19.0.1.1.0 from v19_tools_migrated, no cron threads",
+ "captured": "2026-10-21, TZ=Europe/Brussels (the demo company's), locale en-US, viewport 1440x1002 at device scale 2, system Google Chrome via dev_docs/kx_dashboard_designer_v2/scripts/capture_shots.py; whole browser content area, cover-cropped (skill cover_crop, lossless) to exactly 1030x717 RGB PNG (the phone slide: three 390x950 phone-viewport captures side by side on the 1440x1002 canvas); overview.gif = listing skill scripts/make_gif.py, 900x626",
+ "order": "file order of shots.json (the overview GIF adds a widget, so it runs last)",
+ "frames": [
+  {
+   "file": "images/screens/reader-dashboard.png",
+   "login": "rita",
+   "url": "/odoo/action-406",
+   "shows": "Rita (reader, group Sales Team Leads) on Sales Overview from its own menu: the KPI Revenue this month with its target bar and the change on the period before, three tiles, the filter bar (Without cancelled on by default, Large orders, the Team group, her own filter My own orders, Add condition), Revenue over time and Revenue by salesperson",
+   "bytes": 161171,
+   "sha256": "9a2945a9dc7d60eb575c945f72eb7c3c839f67dde9ce09c403ad0bcf10f26f83"
+  },
+  {
+   "file": "images/screens/reader-lists-dates.png",
+   "login": "rita",
+   "url": "/odoo/action-406",
+   "shows": "Sales Overview scrolled down: the doughnut Orders by status with its legend and the Latest orders list, Order Date in Brussels time and the US date format, pager 1-8 of N, See all",
+   "bytes": 177966,
+   "sha256": "1016e596af56e2b6e2286b29b6fb846947dab38930236d9b8bf385ac3d67be9f"
+  },
+  {
+   "file": "images/screens/switcher.png",
+   "login": "eli",
+   "url": "/odoo/action-87",
+   "shows": "Eli (Designer) opens the switcher: under Mine the dashboards he owns or edits (Sales Overview, Sales Pipeline, Sales Trends, his own Team Leads Weekly), under Everyone Company Overview",
+   "bytes": 69310,
+   "sha256": "5c1d0d764833e699af14c06ad20cb74fcb799bd2c9ba38b122fcba86c78b8192"
+  },
+  {
+   "file": "images/screens/pipeline.png",
+   "login": "rita",
+   "url": "/odoo/action-87",
+   "shows": "Sales Pipeline as Rita: tiles, the KPI Expected revenue, Pipeline by stage (bar, drills into salesperson then customer), Opportunities by salesperson (pie) and the Priority filter group",
+   "bytes": 114089,
+   "sha256": "b6098824c06faee60f38b245b520e54bb3395236ed5dc8b01cf2f99b6abcdf2a"
+  },
+  {
+   "file": "images/screens/chart-shapes.png",
+   "login": "rita",
+   "url": "/odoo/action-87",
+   "shows": "Sales Trends: Revenue per month as a line, Orders by sales team as a polar area chart, Orders per salesperson and status as a radar (one series per status), Order value per week as an area chart; the sales-order filter Without cancelled is on and the opportunities tile says \"Filter not applied: Without cancelled\"",
+   "bytes": 180937,
+   "sha256": "80e9f3940c85b4d6e8a3a17b853979555f054fc278d6c6a8e5a99e064278187d"
+  },
+  {
+   "file": "images/screens/scatter.png",
+   "login": "rita",
+   "url": "/odoo/action-87",
+   "shows": "Sales Trends scrolled down: Average order by customer as a scatter chart (step D3 fixed D2-2), one point per customer, largest first, on a euro axis; the pointer on the first point shows its customer and exact average in the tooltip",
+   "bytes": 167022,
+   "sha256": "45d248a3daa2d205048ef20b3b58798da083602d29a7f6ddbaaffe27c3952775"
+  },
+  {
+   "file": "images/screens/period-between.png",
+   "login": "rita",
+   "url": "/odoo/action-406",
+   "shows": "Between Two Dates chosen in the period selector, 07/01/2026 to 09/30/2026: the tiles and the salesperson chart now read that quarter; Revenue this month keeps its own period",
+   "bytes": 165541,
+   "sha256": "5085cabbf74fdbe789d7871097c34f99e5bba8954efabdc4b87f72f832279c80"
+  },
+  {
+   "file": "images/screens/reader-condition.png",
+   "login": "rita",
+   "url": "/odoo/action-406",
+   "shows": "Add condition: Rita picks the filterable field Customer, the operator is, and types \"lie\" - the records she can see are offered (Liège Design Lab...)",
+   "bytes": 172752,
+   "sha256": "da6e608bddb96481cde6975a0aff0c38465323e7c4baa87053bf38dd37add913"
+  },
+  {
+   "file": "images/screens/drill-dates.png",
+   "login": "rita",
+   "url": "/odoo/action-406",
+   "shows": "Drill-down: Revenue over time (bars by year, then by quarter) clicked on 2026, then Q3 2026, then Sep 2026 - the breadcrumb All > 2026 > 2026 Q3 > 2026-09 on the card and the days of September drawn as a line, the kind configured for that level (step D3 fixed D2-1), one day hovered",
+   "bytes": 189123,
+   "sha256": "003e24304cb041296c8079b72170503839df5f2cedffd52fdc28ac7295af6834"
+  },
+  {
+   "file": "images/screens/drill-salesperson.png",
+   "login": "rita",
+   "url": "/odoo/action-406",
+   "shows": "Revenue by salesperson clicked on Uma Brennan drills into her customers, largest first, breadcrumb All > Uma Brennan",
+   "bytes": 183408,
+   "sha256": "f76ef411a6c4980bdae7da052b88e361e36fbc44b09accf6cfda1d04e7b8098d"
+  },
+  {
+   "file": "images/screens/click-through.png",
+   "login": "rita",
+   "url": "/odoo/action-406",
+   "shows": "A click on Sep 16, 2026 at the last drill level opens exactly that day's two orders as a list, titled \"Revenue over time - 2026 / 2026 Q3 / 2026-09 / 09/16/2026\" in the breadcrumb after Sales Overview",
+   "bytes": 65776,
+   "sha256": "1efd753ec4b37895fac83bf8ae0cd6d080dd82fe51742be4cbf683ca9e980e96"
+  },
+  {
+   "file": "images/screens/open-with.png",
+   "login": "rita",
+   "url": "/odoo/action-406",
+   "shows": "See all on Latest orders opens the orders in the Sales Orders action the designer chose (Open with), with the dashboard's period and filters applied",
+   "bytes": 258202,
+   "sha256": "0b4d7da3ef5408e8c055006ea6d92b3517a45b07966a198da38015e4ba8a83db"
+  },
+  {
+   "file": "images/screens/two-viewers.png",
+   "login": "uma",
+   "url": "/odoo/action-87",
+   "shows": "Uma (Sales: own documents only, named viewer) opens the same Sales Overview: 42 confirmed orders instead of 128, only her own revenue - every figure is read as the viewer",
+   "bytes": 144315,
+   "sha256": "7f04d1081bf5f51c4aa0c5a4af0593438aed52f9c67a98a5dba0437b7199b6b8"
+  },
+  {
+   "file": "images/screens/refusal-not-shared.png",
+   "login": "oscar",
+   "url": "/odoo/action-406",
+   "shows": "Oscar (no access to sales dashboards) follows a link to Sales Overview: \"This dashboard could not be opened. This dashboard is not shared with you.\"",
+   "bytes": 25332,
+   "sha256": "36fe78ba334058037a399ba1136d7311f162855697172fd5086ef7e23fe66962"
+  },
+  {
+   "file": "images/screens/phone.png",
+   "login": "rita",
+   "url": "/odoo/action-406",
+   "shows": "Sales Overview on a phone (three real 390x950 phone-viewport captures side by side on the 1440x1002 canvas): one column in reading order - filters, KPI and tiles; Revenue by salesperson and Orders by status; Latest orders with its pager - no Arrange and no widget menu",
+   "bytes": 221855,
+   "sha256": "9c359bb268976dccccb19b1684a6eefbf6a1168e260353de160b687e7d62eea9"
+  },
+  {
+   "file": "images/screens/designer-bar.png",
+   "login": "dana",
+   "url": "/odoo/action-87",
+   "shows": "Dana (Designer, owner) on Sales Overview: Add widget, Arrange and the options menu (Settings, Export definition, Delete dashboard) that readers do not get",
+   "bytes": 170967,
+   "sha256": "39c6354c714740b9b529bbd43ffa437a0d853fbde9312b0a8140525bb90429ec"
+  },
+  {
+   "file": "images/screens/add-widget.png",
+   "login": "dana",
+   "url": "/odoo/action-407",
+   "shows": "Add widget on Company Overview, an extra-large dialog (step D4): What it reads across the whole width (Model Contact (res.partner), Match all records), then one field per line - Shown As Bar Chart, Group By Country (country_id), no Interval (asked only for a date, step D3 fixed O-2) - with the preview beside them drawing it as Dana",
+   "bytes": 115756,
+   "sha256": "282b8d56038f93339402f80d9fde950df7c7a338675afd794fdd4b11feb256ff"
+  },
+  {
+   "file": "images/screens/kpi-target.png",
+   "login": "dana",
+   "url": "/odoo/action-406",
+   "shows": "Edit on the KPI Revenue this month (extra-large dialog, step D4), scrolled to Period: Date Field Order Date (date_order) shown whole, its own period This Month, compare with the previous period; Target 60,000 shown as a progress bar, higher is better; the preview stays beside the settings and shows the bar",
+   "bytes": 151186,
+   "sha256": "cab61fe488f160dd6adaac4f52e4cd37b47d1eac3550ad53e5e9b64c74cabf4f"
+  },
+  {
+   "file": "images/screens/arrange.png",
+   "login": "dana",
+   "url": "/odoo/action-406",
+   "shows": "Arrange: the blue note, Save and Discard, and the Open quotations card being dragged by its title - the others make room",
+   "bytes": 159102,
+   "sha256": "17c1ae7848e0e1124f980dc9c0bfb16b4667bdf9aa5bcb6bcedb76d5327a21ea"
+  },
+  {
+   "file": "images/screens/stale-layout.png",
+   "login": "dana",
+   "url": "/odoo/action-406",
+   "shows": "Save after somebody else saved this dashboard's layout: \"The layout has changed\" with Reload (theirs) and Overwrite (yours)",
+   "bytes": 141868,
+   "sha256": "28c9ebcf78de3aa566b41734f5f207db76b6d1bb18978adccde16dce03575c10"
+  },
+  {
+   "file": "images/screens/board-list.png",
+   "login": "dana",
+   "url": "/odoo/action-89",
+   "shows": "Configuration > Dashboards: Name, Owner, Visible To, Widgets, Shown In Menu; Export Definitions for the selected lines",
+   "bytes": 77309,
+   "sha256": "b6113030c9d4c4fa80fa2bbd65118fe62eed4f1c2d30f5c5ffa7399563cdfd35"
+  },
+  {
+   "file": "images/screens/board-form.png",
+   "login": "dana",
+   "url": "/odoo/action-89/1",
+   "shows": "The Sales Overview form: In Menu ribbon, Open / Remove From Menu, the read-as-the-viewer notice, Default Period, Refresh, and the Widgets page",
+   "bytes": 163780,
+   "sha256": "e2c6581542a909eff4f799f7921623b0407d371181959d47573cc713eef0422d"
+  },
+  {
+   "file": "images/screens/filters-setup.png",
+   "login": "dana",
+   "url": "/odoo/action-89/1",
+   "shows": "The Filters page: Without cancelled on by default, Large orders, Benelux and International in the group Team (OR inside a group, AND across)",
+   "bytes": 194051,
+   "sha256": "4de2cf9aec5f1cca434ba4b38dd7d524266ff62bffb6f1a2b1e8a39bca62f83c"
+  },
+  {
+   "file": "images/screens/filterable-fields.png",
+   "login": "dana",
+   "url": "/odoo/action-89/1",
+   "shows": "Filterable Fields: Salesperson, Sales team, Customer and Order date, each mapped onto the models the dashboard reads; the Salesperson line opened",
+   "bytes": 126573,
+   "sha256": "7626c6d9367ef89b7b7b16c32aa75007626d7d0755506ba5f9d0cb42066fb796"
+  },
+  {
+   "file": "images/screens/save-shared-filter.png",
+   "login": "eli",
+   "url": "/odoo/action-406",
+   "shows": "Eli (editor) saves the condition Customer is Liège Design Lab as a shared filter: Share with everyone, Group, On by default",
+   "bytes": 169542,
+   "sha256": "329899843721c38bf1c3eaa7cde9e122ac2e55dfbf7751adc50cfb82abfc031c"
+  },
+  {
+   "file": "images/screens/sharing.png",
+   "login": "dana",
+   "url": "/odoo/action-89/1",
+   "shows": "The Sharing page: Owner Dana, Editor Eli, shared with Uma and the group Sales Team Leads, and the menu block (Shown In Menu ticked, Business Dashboards/Sales Overview) with no warning: since the 1.1.0 menu fix the menu reaches everyone who may open the dashboard",
+   "bytes": 183953,
+   "sha256": "e375de6188c3e2aede82c11273221a310f20b6862396f1584a5780dbd2eb225b"
+  },
+  {
+   "file": "images/screens/menu-confirm.png",
+   "login": "dana",
+   "url": "/odoo/action-89/2",
+   "shows": "Dana clicks Show In Menu on Sales Pipeline (shared with Uma and Sales Team Leads, editor Eli): no question, no warning - the page reloads with Sales Pipeline in the navbar, the In Menu ribbon, and on the Sharing page Shown In Menu ticked with Business Dashboards/Sales Pipeline. The menu reaches exactly the people who may open it (the 1.1.0 menu fix). The shot is restored afterwards with Remove From Menu",
+   "bytes": 179307,
+   "sha256": "170b97e24206a3d04d77743561cd51227d2425b6d02a31c7e6a94bb0408e8c81"
+  },
+  {
+   "file": "images/screens/import-preview.png",
+   "login": "dana",
+   "url": "/odoo/action-89",
+   "shows": "Configuration > Import, after Preview: \"Nothing has been created yet. Import will create:\" Pipeline Review with its widgets, and the two Skipped lines (a model this database lacks, a model the policy refuses)",
+   "bytes": 101666,
+   "sha256": "141878a14a6cdacc6068e7a825d143ffa0d23787a76d3bc079dd847d769066d6"
+  },
+  {
+   "file": "images/screens/model-policy.png",
+   "login": "ada",
+   "url": "/odoo/action-90",
+   "shows": "Ada (dashboard Administrator, not Settings) on Configuration > Model Policy: one exception, Attachments, with why it exists; New offers only the models the deny-list refuses (technical, security and mail tables)",
+   "bytes": 93019,
+   "sha256": "7668fb1110f96e1d4a0227a027ccb4a79f1d0daf67077bf8de01ff1466660527"
+  },
+  {
+   "file": "images/screens/roles.png",
+   "login": "admin",
+   "url": "/odoo/action-base.action_res_users/5",
+   "shows": "Settings > Users > Dana Whitfield: the Business Dashboards line set to Designer (Administrator is the other choice; empty = reader)",
+   "bytes": 84982,
+   "sha256": "e1a3964deb84854934fe64c4c833e3db089c85ccf7b44d252c26df5d765a728d"
+  },
+  {
+   "file": "images/overview.gif",
+   "login": "dana, rita",
+   "url": "/odoo/action-87",
+   "shows": "One workflow: Dana (designer) adds a doughnut \"Orders by sales team\" to Sales Overview with the live preview and saves it; Rita (reader) switches on the Benelux filter (figures change), drills Revenue over time from 2026 to its quarters (bars), Q3 to its months and September to its days (lines, as those levels are configured), and a click on Sep 18 opens that day's only order, S00211, in its form",
+   "bytes": 514396,
+   "sha256": "9d249b69d2bdfd1f9b19454c029b5f9c82a3a8430d5203d6a72129ddceb77f30"
+  }
+ ]
+}

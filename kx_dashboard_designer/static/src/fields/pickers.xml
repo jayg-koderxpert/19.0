@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="kx_dashboard_designer.PickerField">
+        <t t-if="props.readonly">
+            <span t-esc="string"/>
+        </t>
+        <t t-else="">
+            <SelectMenu class="'border-0 o_dashboard_designer_picker'"
+                        menuClass="'o_dashboard_designer_picker_menu'"
+                        value="value"
+                        choices="choices"
+                        onSelect.bind="onSelect"
+                        placeholder="props.placeholder"
+                        id="props.id"/>
+        </t>
+    </t>
+
+    <t t-name="kx_dashboard_designer.SplitModelPicker">
+        <t t-if="props.readonly">
+            <span t-esc="string"/>
+        </t>
+        <t t-else="">
+            <SelectMenu class="'border-0 o_dashboard_designer_picker o_dashboard_designer_split_model'"
+                        menuClass="'o_dashboard_designer_picker_menu'"
+                        value="value"
+                        groups="groups"
+                        autoSort="false"
+                        onSelect.bind="onSelect"
+                        placeholder="props.placeholder"
+                        id="props.id"/>
+        </t>
+    </t>
+
+    <t t-name="kx_dashboard_designer.ConditionAdder">
+        <div class="o_dashboard_designer_condition_tools d-flex flex-wrap align-items-center gap-2"
+             t-if="!readonly">
+            <span class="text-muted small">Add a condition on</span>
+            <SelectMenu class="'o_dashboard_designer_picker o_dashboard_designer_condition_model'"
+                        menuClass="'o_dashboard_designer_picker_menu'"
+                        value="false"
+                        groups="groups"
+                        autoSort="false"
+                        onSelect.bind="add"
+                        placeholder.translate="a model..."/>
+            <button type="button" class="btn btn-link btn-sm ms-auto o_dashboard_designer_clear_conditions"
+                    t-att-disabled="!hasConditions"
+                    t-on-click="clearAll">
+                <i class="fa fa-eraser me-1"/>Clear all conditions
+            </button>
+        </div>
+    </t>
+
+    <t t-name="kx_dashboard_designer.IconPicker">
+        <t t-if="props.readonly">
+            <i t-if="props.record.data[props.name]" class="fa fa-fw me-1"
+               t-att-class="props.record.data[props.name]"/>
+            <span t-esc="formattedValue"/>
+        </t>
+        <t t-else="">
+            <div class="d-flex align-items-center gap-1 w-100">
+                <input class="o_input"
+                       type="text"
+                       autocomplete="off"
+                       t-att-id="props.id"
+                       t-att-placeholder="props.placeholder"
+                       t-on-blur="onBlur"
+                       t-ref="input"/>
+                <Dropdown position="'bottom-end'" menuClass="'o_dashboard_designer_icon_menu'">
+                    <button class="btn btn-light border py-0 px-2 o_dashboard_designer_icon_toggle"
+                            title="Choose an icon">
+                        <i class="fa fa-fw"
+                           t-att-class="props.record.data[props.name] or 'fa-th'"/>
+                    </button>
+                    <t t-set-slot="content">
+                        <div class="o_dashboard_designer_icon_choices">
+                            <t t-foreach="icons" t-as="icon" t-key="icon">
+                                <DropdownItem class="'o_dashboard_designer_icon_choice btn btn-light p-1 text-center'"
+                                              onSelected="() => this.pick(icon)">
+                                    <i class="fa fa-fw" t-att-class="icon" t-att-title="icon"/>
+                                </DropdownItem>
+                            </t>
+                        </div>
+                    </t>
+                </Dropdown>
+            </div>
+        </t>
+    </t>
+
+</templates>

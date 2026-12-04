@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="kx_dashboard_designer.ConditionEditor">
+    <div class="o_dashboard_designer_condition_editor d-flex flex-wrap align-items-center gap-2 py-2">
+        <select class="form-select form-select-sm w-auto o_dashboard_designer_condition_field"
+                t-on-change="onField" aria-label="Field">
+            <t t-foreach="props.fields" t-as="choice" t-key="choice.id">
+                <option t-att-value="choice.id"
+                        t-att-selected="choice.id === state.fieldId"
+                        t-esc="choice.name"/>
+            </t>
+        </select>
+        <select t-if="field" class="form-select form-select-sm w-auto o_dashboard_designer_condition_operator"
+                t-on-change="onOperator" aria-label="Operator">
+            <t t-foreach="field.operators" t-as="operator" t-key="operator">
+                <option t-att-value="operator"
+                        t-att-selected="operator === state.operator"
+                        t-esc="operatorLabel(operator)"/>
+            </t>
+        </select>
+        <t t-if="field and needsValue">
+            <input t-if="field.type === 'char'" type="text" maxlength="256"
+                   class="form-control form-control-sm w-auto o_dashboard_designer_condition_value"
+                   aria-label="Value" t-model="state.value"/>
+            <select t-elif="field.type === 'selection'"
+                    class="form-select form-select-sm w-auto o_dashboard_designer_condition_value"
+                    aria-label="Value" t-model="state.value">
+                <t t-foreach="field.selection" t-as="choice" t-key="choice[0]">
+                    <option t-att-value="choice[0]" t-esc="choice[1]"/>
+                </t>
+            </select>
+            <select t-elif="field.type === 'boolean'"
+                    class="form-select form-select-sm w-auto o_dashboard_designer_condition_value"
+                    aria-label="Value" t-model="state.value">
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+            </select>
+            <input t-elif="isNumber" type="text" inputmode="decimal"
+                   class="form-control form-control-sm w-auto o_dashboard_designer_condition_value"
+                   aria-label="Value" t-model="state.value"/>
+            <div t-elif="field.type === 'many2one'" class="o_dashboard_designer_condition_record">
+                <SelectMenu choices="state.recordChoices"
+                            value="state.value or undefined"
+                            onSelect.bind="onRecord"
+                            onInput.bind="searchRecords"
+                            togglerClass="'form-select form-select-sm'"
+                            searchPlaceholder="placeholders.search"/>
+            </div>
+            <t t-elif="isDate">
+                <DateTimeInput type="'date'" value="state.dateFrom"
+                               placeholder="placeholders.from"
+                               class="'o_dashboard_designer_condition_date_from form-control-sm'"
+                               onChange="(value) => this.state.dateFrom = value"/>
+                <t t-if="state.operator === 'between'">
+                    <span class="text-muted">-</span>
+                    <DateTimeInput type="'date'" value="state.dateTo"
+                                   placeholder="placeholders.to"
+                                   class="'o_dashboard_designer_condition_date_to form-control-sm'"
+                                   onChange="(value) => this.state.dateTo = value"/>
+                </t>
+            </t>
+        </t>
+        <button class="btn btn-sm btn-primary o_dashboard_designer_condition_apply" t-on-click="add">
+            Apply
+        </button>
+        <button t-if="props.onCancel" class="btn btn-sm btn-link o_dashboard_designer_condition_cancel"
+                t-on-click="() => props.onCancel()">
+            Cancel
+        </button>
+        <span t-if="state.error" class="text-danger small o_dashboard_designer_condition_error"
+              t-esc="state.error"/>
+    </div>
+</t>
+
+<t t-name="kx_dashboard_designer.FilterBar">
+    <div class="o_dashboard_designer_filter_bar">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <t t-foreach="clusters" t-as="cluster" t-key="cluster.key">
+                <div class="o_dashboard_designer_filter_group d-flex align-items-center gap-1"
+                     t-att-class="cluster.label ? 'border rounded px-1' : ''"
+                     t-att-data-group="cluster.label or ''">
+                    <span t-if="cluster.label"
+                          class="o_dashboard_designer_filter_group_label small text-muted"
+                          t-esc="cluster.label"/>
+                    <t t-foreach="cluster.filters" t-as="filter" t-key="filter.id">
+                        <div class="btn-group btn-group-sm">
+                            <button class="btn btn-sm o_dashboard_designer_filter"
+                                    t-att-class="isActive(filter) ? 'btn-primary o_dashboard_designer_filter_active' : 'btn-outline-secondary'"
+                                    t-att-data-filter-id="filter.id"
+                                    t-att-title="filter.broken ? brokenTitle : ''"
+                                    t-att-disabled="props.disabled"
+                                    t-on-click="() => props.onToggle(filter.id)">
+                                <i t-if="filter.personal" class="fa fa-user-o me-1"/>
+                                <s t-if="filter.broken" t-esc="filter.name"/>
+                                <t t-else="" t-esc="filter.name"/>
+                            </button>
+                            <Dropdown t-if="filter.personal" position="'bottom-end'">
+                                <button class="btn btn-sm btn-outline-secondary o_dashboard_designer_filter_menu"
+                                        t-att-title="menuTitle">
+                                    <i class="fa fa-caret-down"/>
+                                </button>
+                                <t t-set-slot="content">
+                                    <DropdownItem class="'o_dashboard_designer_filter_rename'"
+                                                  onSelected="() => props.onRename(filter)">
+                                        <i class="fa fa-pencil me-2"/>Rename
+                                    </DropdownItem>
+                                    <DropdownItem class="'o_dashboard_designer_filter_delete text-danger'"
+                                                  onSelected="() => props.onDelete(filter)">
+                                        <i class="fa fa-trash me-2"/>Delete
+                                    </DropdownItem>
+                                </t>
+                            </Dropdown>
+                        </div>
+                    </t>
+                </div>
+            </t>
+            <t t-foreach="props.conditions" t-as="condition" t-key="condition_index">
+                <span class="badge rounded-pill text-bg-light border d-inline-flex align-items-center o_dashboard_designer_condition_chip">
+                    <i class="fa fa-filter me-1 text-muted"/>
+                    <span t-esc="condition.label"/>
+                    <button class="btn btn-link btn-sm p-0 ms-1 o_dashboard_designer_condition_remove"
+                            title="Remove this condition"
+                            t-on-click="() => props.onRemoveCondition(condition_index)">
+                        <i class="fa fa-times"/>
+                    </button>
+                </span>
+            </t>
+            <span t-if="props.skippedConditions" class="small text-warning o_dashboard_designer_conditions_skipped">
+                <i class="fa fa-exclamation-triangle me-1"/>
+                <t t-esc="skippedText"/>
+            </span>
+            <button t-if="props.filterFields.length and !state.editor and !props.disabled"
+                    class="btn btn-sm btn-outline-secondary o_dashboard_designer_add_condition"
+                    t-att-disabled="props.conditions.length >= maxConditions"
+                    t-on-click="() => this.state.editor = true">
+                <i class="fa fa-plus me-1"/>Add condition
+            </button>
+            <button t-if="props.conditions.length and !props.disabled"
+                    class="btn btn-sm btn-link o_dashboard_designer_save_filter"
+                    t-on-click="() => props.onSave()">
+                <i class="fa fa-floppy-o me-1"/>Save as filter
+            </button>
+        </div>
+        <ConditionEditor t-if="state.editor"
+                         fields="props.filterFields"
+                         onAdd.bind="addCondition"
+                         onCancel="() => this.state.editor = false"/>
+    </div>
+</t>
+
+<t t-name="kx_dashboard_designer.SaveFilterDialog">
+    <Dialog title="props.title" size="'md'">
+        <div class="o_dashboard_designer_save_filter_dialog">
+            <div class="mb-3">
+                <label class="form-label" for="o_dashboard_designer_save_filter_name">Name</label>
+                <input id="o_dashboard_designer_save_filter_name" type="text" maxlength="200"
+                       class="form-control o_dashboard_designer_filter_name" t-model="state.name"
+                       t-ref="name"/>
+            </div>
+            <t t-if="props.canShare">
+                <div class="form-check mb-2">
+                    <input id="o_dashboard_designer_save_filter_shared" type="checkbox"
+                           class="form-check-input o_dashboard_designer_filter_shared" t-model="state.shared"/>
+                    <label class="form-check-label" for="o_dashboard_designer_save_filter_shared">
+                        Offer it to everyone who opens this dashboard
+                    </label>
+                </div>
+                <t t-if="state.shared">
+                    <div class="mb-2">
+                        <label class="form-label" for="o_dashboard_designer_save_filter_group">Group</label>
+                        <input id="o_dashboard_designer_save_filter_group" type="text" maxlength="64"
+                               class="form-control o_dashboard_designer_filter_group_input"
+                               placeholder="e.g. Region" t-model="state.group"/>
+                        <div class="form-text">
+                            Filters switched on together that share a group are
+                            combined with OR.
+                        </div>
+                    </div>
+                    <div class="form-check">
+                        <input id="o_dashboard_designer_save_filter_default" type="checkbox"
+                               class="form-check-input o_dashboard_designer_filter_default"
+                               t-model="state.defaultActive"/>
+                        <label class="form-check-label" for="o_dashboard_designer_save_filter_default">
+                            On by default
+                        </label>
+                    </div>
+                </t>
+                <div t-if="!state.shared" class="form-text">
+                    Only you will see this filter.
+                </div>
+            </t>
+            <div t-else="" class="form-text">Only you will see this filter.</div>
+            <div t-if="state.error" class="text-danger small mt-2" t-esc="state.error"/>
+        </div>
+        <t t-set-slot="footer">
+            <button class="btn btn-primary o_dashboard_designer_filter_save_confirm" t-on-click="confirm">
+                Save
+            </button>
+            <button class="btn btn-secondary" t-on-click="() => props.close()">Cancel</button>
+        </t>
+    </Dialog>
+</t>
+
+</templates>

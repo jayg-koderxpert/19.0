@@ -1,0 +1,55 @@
+{
+ "_comment": "Inputs for build_banner.py (kx-banner-logo-kit). Every module is this file with different paths and content; the script is shared.",
+ "module": "kx_dashboard_designer",
+ "display_name": "Dashboard Designer",
+ "_display_name_source": "__manifest__.py 'name'",
+ "reference_gif": "/home/nikunj/Documents/workspace/.claude/skills/kx-banner-logo-kit/assets/banner-reference.gif",
+ "geometry": "banner-geometry.json",
+ "report": "banner-report.json",
+ "logo_png": "logo.png",
+ "output_gif": "banner-full.gif",
+ "backup_gif": "banner.gif.bak",
+ "_features_source": "listing-content.json features[].title / [].icon",
+ "features": [
+  {
+   "title": "Tiles, KPIs, Lists, Charts",
+   "glyph": "../../static/description/images/features/feat-01.svg"
+  },
+  {
+   "title": "Read As The Reader",
+   "glyph": "../../static/description/images/features/feat-05.svg"
+  },
+  {
+   "title": "Shared With Exactly Who",
+   "glyph": "../../static/description/images/features/feat-09.svg"
+  },
+  {
+   "title": "Filters Readers Understand",
+   "glyph": "../../static/description/images/features/feat-10.svg"
+  },
+  {
+   "title": "Drill Down, Then Open",
+   "glyph": "../../static/description/images/features/feat-11.svg"
+  },
+  {
+   "title": "Thirty-One Periods",
+   "glyph": "../../static/description/images/features/feat-04.svg"
+  },
+  {
+   "title": "Compare And Aim",
+   "glyph": "../../static/description/images/features/feat-02.svg"
+  },
+  {
+   "title": "A Model Policy",
+   "glyph": "../../static/description/images/features/feat-12.svg"
+  },
+  {
+   "title": "Import With A Preview",
+   "glyph": "../../static/description/images/features/feat-08.svg"
+  },
+  {
+   "title": "The Data, Not A Picture",
+   "glyph": "../../static/description/images/features/feat-07.svg"
+  }
+ ]
+}

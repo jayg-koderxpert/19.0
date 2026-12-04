@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Two demo dashboards over contacts and countries - models every database
+        has. Owned by the administrator, open to everyone in the company, and
+        not in any menu: they are reached from My Dashboards.
+    -->
+
+    <record id="demo_board_contacts_by_country" model="dashboard.board">
+        <field name="name">Contacts by country</field>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="note">Where your contacts are, and how many of them.</field>
+        <field name="period">all</field>
+        <field name="sequence">100</field>
+    </record>
+
+    <record id="demo_widget_contacts_total" model="dashboard.widget">
+        <field name="board_id" ref="demo_board_contacts_by_country"/>
+        <field name="name">Contacts</field>
+        <field name="kind">tile</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="icon">fa-users</field>
+        <field name="colour">indigo</field>
+        <field name="column">0</field><field name="row">0</field>
+        <field name="width">3</field><field name="height">3</field>
+    </record>
+
+    <record id="demo_widget_contacts_new" model="dashboard.widget">
+        <field name="board_id" ref="demo_board_contacts_by_country"/>
+        <field name="name">New contacts this month</field>
+        <field name="kind">kpi</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="date_field_id" ref="base.field_res_partner__create_date"/>
+        <field name="period_mode">preset</field>
+        <field name="period">this_month</field>
+        <field name="compare" eval="True"/>
+        <field name="colour">teal</field>
+        <field name="column">0</field><field name="row">3</field>
+        <field name="width">3</field><field name="height">4</field>
+    </record>
+
+    <record id="demo_widget_contacts_by_country" model="dashboard.widget">
+        <field name="board_id" ref="demo_board_contacts_by_country"/>
+        <field name="name">Contacts by country</field>
+        <field name="kind">bar</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="group_field_id" ref="base.field_res_partner__country_id"/>
+        <field name="limit">10</field>
+        <field name="sort_order">value_desc</field>
+        <field name="colour">indigo</field>
+        <field name="column">3</field><field name="row">0</field>
+        <field name="width">9</field><field name="height">7</field>
+    </record>
+
+    <record id="demo_widget_countries" model="dashboard.widget">
+        <field name="board_id" ref="demo_board_contacts_by_country"/>
+        <field name="name">Countries</field>
+        <field name="kind">list</field>
+        <field name="model_id" ref="base.model_res_country"/>
+        <field name="page_size">10</field>
+        <field name="list_order_field_id" ref="base.field_res_country__name"/>
+        <field name="click_through" eval="False"/>
+        <field name="colour">slate</field>
+        <field name="column">0</field><field name="row">7</field>
+        <field name="width">12</field><field name="height">7</field>
+    </record>
+    <record id="demo_column_country_name" model="dashboard.widget.column">
+        <field name="widget_id" ref="demo_widget_countries"/>
+        <field name="field_id" ref="base.field_res_country__name"/>
+        <field name="sequence">1</field>
+    </record>
+    <record id="demo_column_country_code" model="dashboard.widget.column">
+        <field name="widget_id" ref="demo_widget_countries"/>
+        <field name="field_id" ref="base.field_res_country__code"/>
+        <field name="sequence">2</field>
+    </record>
+    <record id="demo_column_country_phone" model="dashboard.widget.column">
+        <field name="widget_id" ref="demo_widget_countries"/>
+        <field name="field_id" ref="base.field_res_country__phone_code"/>
+        <field name="label">Calling code</field>
+        <field name="sequence">3</field>
+    </record>
+
+    <record id="demo_board_companies_individuals" model="dashboard.board">
+        <field name="name">Companies vs individuals</field>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="note">Who your contacts are: companies, or the people in them.</field>
+        <field name="period">all</field>
+        <field name="sequence">101</field>
+    </record>
+
+    <record id="demo_widget_companies" model="dashboard.widget">
+        <field name="board_id" ref="demo_board_companies_individuals"/>
+        <field name="name">Companies</field>
+        <field name="kind">tile</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="domain">[('is_company', '=', True)]</field>
+        <field name="icon">fa-building</field>
+        <field name="colour">emerald</field>
+        <field name="column">0</field><field name="row">0</field>
+        <field name="width">3</field><field name="height">3</field>
+    </record>
+
+    <record id="demo_widget_individuals" model="dashboard.widget">
+        <field name="board_id" ref="demo_board_companies_individuals"/>
+        <field name="name">Individuals</field>
+        <field name="kind">tile</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="domain">[('is_company', '=', False)]</field>
+        <field name="icon">fa-user</field>
+        <field name="colour">amber</field>
+        <field name="column">3</field><field name="row">0</field>
+        <field name="width">3</field><field name="height">3</field>
+    </record>
+
+    <record id="demo_widget_company_split" model="dashboard.widget">
+        <field name="board_id" ref="demo_board_companies_individuals"/>
+        <field name="name">Companies and individuals</field>
+        <field name="kind">doughnut</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="group_field_id" ref="base.field_res_partner__is_company"/>
+        <field name="legend">show</field>
+        <field name="colour">teal</field>
+        <field name="column">6</field><field name="row">0</field>
+        <field name="width">6</field><field name="height">7</field>
+    </record>
+
+    <record id="demo_widget_contacts_per_month" model="dashboard.widget">
+        <field name="board_id" ref="demo_board_companies_individuals"/>
+        <field name="name">New contacts per month</field>
+        <field name="kind">line</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="group_field_id" ref="base.field_res_partner__create_date"/>
+        <field name="group_interval">month</field>
+        <field name="sub_group_field_id" ref="base.field_res_partner__is_company"/>
+        <field name="colour">indigo</field>
+        <field name="column">0</field><field name="row">3</field>
+        <field name="width">6</field><field name="height">7</field>
+    </record>
+
+    <!--
+        Filters and drill-down (1.1.0 step C): readers filter "Contacts by
+        country" on the contact's country with Add condition, two filters in
+        one group combine with OR, and the bar drills from a country into
+        companies and individuals.
+    -->
+    <record id="demo_filter_field_country" model="dashboard.filter.field">
+        <field name="board_id" ref="demo_board_contacts_by_country"/>
+        <field name="name">Country</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="demo_filter_field_country_partner" model="dashboard.filter.field.mapping">
+        <field name="filter_field_id" ref="demo_filter_field_country"/>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="field_id" ref="base.field_res_partner__country_id"/>
+    </record>
+    <record id="demo_filter_companies" model="dashboard.filter">
+        <field name="board_id" ref="demo_board_contacts_by_country"/>
+        <field name="name">Companies</field>
+        <field name="filter_group">Kind</field>
+        <field name="model_name">res.partner</field>
+        <field name="domain">[('is_company', '=', True)]</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="demo_filter_individuals" model="dashboard.filter">
+        <field name="board_id" ref="demo_board_contacts_by_country"/>
+        <field name="name">Individuals</field>
+        <field name="filter_group">Kind</field>
+        <field name="model_name">res.partner</field>
+        <field name="domain">[('is_company', '=', False)]</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="demo_drill_country_company" model="dashboard.widget.drill">
+        <field name="widget_id" ref="demo_widget_contacts_by_country"/>
+        <field name="group_field_id" ref="base.field_res_partner__is_company"/>
+        <field name="kind">doughnut</field>
+        <field name="sequence">1</field>
+    </record>
+</odoo>

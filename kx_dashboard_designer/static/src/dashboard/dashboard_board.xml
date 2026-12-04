@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="kx_dashboard_designer.DashboardBoard">
+    <!--
+        The root stays a plain column: Odoo's action manager forces
+        flex-flow: column on its direct .o_action child, so the menu and the
+        board sit side by side one level down.
+
+        data-nav lays the menu out (LayoutManager); the theme's colours are
+        CSS variables written onto this element (ThemeManager). The screen is
+        full screen (DashboardBoard.target): Odoo's top bar is hidden here and
+        the menu carries everything it held (side_menu.js).
+    -->
+    <div class="o_dashboard_designer o_kx_dashboard o_action h-100"
+         t-ref="root"
+         t-att-data-nav="navPosition"
+         t-att-class="isPhone ? 'o_dashboard_designer_mobile' : ''">
+    <div class="o_kx_dashboard_layout d-flex h-100">
+
+        <DashboardSideMenu actionId="props.action.id or false" boardId="state.board?.id or false"/>
+
+        <main class="o_kx_dashboard_main flex-grow-1">
+
+            <header class="o_kx_glass o_kx_dashboard_head o_dashboard_designer_bar">
+                <div class="d-flex align-items-start gap-3">
+                    <div class="flex-grow-1 min-w-0">
+                        <!-- The switcher: every dashboard this reader may open, by why. -->
+                        <Dropdown t-if="state.board" menuClass="'o_dashboard_designer_switcher_menu'">
+                            <button class="btn btn-link text-reset text-decoration-none p-0 o_dashboard_designer_switcher o_kx_dashboard_switcher"
+                                    title="Switch dashboard">
+                                <span class="o_dashboard_designer_name o_kx_dashboard_title" t-esc="state.board.name"/>
+                                <i class="fa fa-angle-down o_kx_switcher_caret"/>
+                            </button>
+                            <t t-set-slot="content">
+                                <t t-foreach="switcherSections" t-as="section" t-key="section.key">
+                                    <div class="dropdown-header o_dashboard_designer_switcher_section" t-esc="section.label"/>
+                                    <t t-foreach="section.entries" t-as="entry" t-key="entry.id">
+                                        <DropdownItem class="'o_dashboard_designer_switcher_item' + (entry.id === boardId ? ' active' : '')"
+                                                      onSelected="() => this.openBoard(entry.id)">
+                                            <!-- Its theme colour, so each dashboard's look shows in the list. -->
+                                            <span class="o_kx_dot" t-att-style="dotStyle(entry.id)" aria-hidden="true"/>
+                                            <t t-esc="entry.name"/>
+                                        </DropdownItem>
+                                    </t>
+                                </t>
+                                <div t-if="!state.switcher.length" class="dropdown-item-text text-muted">
+                                    No other dashboard
+                                </div>
+                            </t>
+                        </Dropdown>
+                        <div class="o_kx_dashboard_company text-truncate" t-esc="companyName"/>
+                    </div>
+
+                    <div class="o_kx_dashboard_actions d-flex flex-wrap align-items-center justify-content-end gap-2">
+                        <span t-if="state.board and state.updatedAt" class="text-muted small o_dashboard_designer_updated">
+                            Updated <t t-esc="state.updatedAt"/>
+                        </span>
+                        <button class="o_kx_round o_kx_appearance_toggle" t-ref="appearanceButton"
+                                t-att-class="{ 'o_kx_on': state.appearanceOpen }"
+                                t-on-click="toggleAppearance"
+                                title="Appearance" aria-haspopup="dialog"
+                                t-att-aria-expanded="state.appearanceOpen ? 'true' : 'false'">
+                            <SideMenuIcon name="'palette'"/>
+                        </button>
+                        <t t-if="state.board">
+                            <button class="o_kx_round o_dashboard_designer_refresh"
+                                    t-on-click="() => this.refreshAll()" title="Refresh now"
+                                    t-att-disabled="state.editing">
+                                <i class="fa fa-refresh"/>
+                            </button>
+                            <button class="o_kx_round o_dashboard_designer_schedule"
+                                    t-on-click="scheduleEmail"
+                                    title="Email this dashboard as a spreadsheet, every day, week or month">
+                                <i class="fa fa-envelope-o"/>
+                            </button>
+                            <t t-if="state.board.can_edit">
+                                <t t-if="state.editing">
+                                    <!-- Free placement (gaps stay) or every block floated up. -->
+                                    <button class="o_kx_pill o_dashboard_designer_layout_compact"
+                                            t-att-class="{ 'o_kx_on': state.board.layout_compact }"
+                                            t-att-aria-pressed="state.board.layout_compact ? 'true' : 'false'"
+                                            title="Every block moves to the top, then to the left, so no empty space is left before it"
+                                            t-on-click="toggleCompact">
+                                        <i class="fa fa-compress me-1"/>Compact blocks
+                                    </button>
+                                    <button class="o_kx_round o_dashboard_designer_layout_undo"
+                                            title="Undo (Ctrl+Z)" t-att-disabled="!state.canUndo"
+                                            t-on-click="undo">
+                                        <i class="fa fa-undo"/>
+                                    </button>
+                                    <button class="o_kx_round o_dashboard_designer_layout_redo"
+                                            title="Redo (Ctrl+Y)" t-att-disabled="!state.canRedo"
+                                            t-on-click="redo">
+                                        <i class="fa fa-repeat"/>
+                                    </button>
+                                    <button class="o_kx_pill o_kx_on o_dashboard_designer_layout_save"
+                                            t-on-click="() => this.saveLayout()">
+                                        <i class="fa fa-check me-1"/>Save
+                                    </button>
+                                    <button class="o_kx_pill o_dashboard_designer_layout_discard"
+                                            t-on-click="discardLayout">
+                                        Discard
+                                    </button>
+                                </t>
+                                <t t-else="">
+                                    <button class="o_kx_pill o_dashboard_designer_add_widget"
+                                            t-att-disabled="!canAddWidget"
+                                            t-att-title="addWidgetTitle"
+                                            t-on-click="addWidget">
+                                        <i class="fa fa-plus me-1"/>Add widget
+                                    </button>
+                                    <button t-if="canArrangeHere" class="o_kx_round o_dashboard_designer_arrange"
+                                            t-on-click="startArranging" title="Arrange">
+                                        <i class="fa fa-arrows"/>
+                                    </button>
+                                    <Dropdown position="'bottom-end'">
+                                        <button class="o_kx_round o_dashboard_designer_configure"
+                                                title="Dashboard options">
+                                            <i class="fa fa-cog"/>
+                                        </button>
+                                        <t t-set-slot="content">
+                                            <DropdownItem class="'o_dashboard_designer_settings'" onSelected="() => this.editDashboard()">
+                                                <i class="fa fa-sliders me-2"/>Settings
+                                            </DropdownItem>
+                                            <DropdownItem class="'o_dashboard_designer_export_definition'" onSelected="() => this.exportDashboard()">
+                                                <i class="fa fa-download me-2"/>Export definition
+                                            </DropdownItem>
+                                            <DropdownItem t-if="state.board.can_delete"
+                                                          class="'o_dashboard_designer_delete_dashboard text-danger'"
+                                                          onSelected="() => this.deleteDashboard()">
+                                                <i class="fa fa-trash me-2"/>Delete dashboard
+                                            </DropdownItem>
+                                        </t>
+                                    </Dropdown>
+                                </t>
+                            </t>
+                        </t>
+                    </div>
+                </div>
+
+                <div t-if="state.board" class="o_kx_dashboard_filters d-flex flex-wrap align-items-center gap-2">
+                    <!-- The wrapper draws the chevron in the text colour, which
+                         a select's own background image cannot follow. -->
+                    <span class="o_kx_select_wrap">
+                        <select class="o_kx_pill o_kx_pill_select o_dashboard_designer_period"
+                                t-on-change="onPeriodChange"
+                                t-att-disabled="state.editing"
+                                aria-label="Period">
+                            <t t-foreach="state.board.periods" t-as="period" t-key="period.key">
+                                <option t-att-value="period.key"
+                                        t-att-selected="period.key === state.period"
+                                        t-esc="period.label"/>
+                            </t>
+                        </select>
+                    </span>
+
+                    <!-- Cross-filtering: what is selected, each removable. -->
+                    <t t-foreach="selectionChips" t-as="chip" t-key="chip.widget_id">
+                        <span class="o_kx_pill o_kx_on o_dashboard_designer_selection_chip d-inline-flex align-items-center gap-2">
+                            <i class="fa fa-crosshairs"/>
+                            <span class="text-truncate" t-esc="chip.label"/>
+                            <button type="button" class="btn btn-link p-0 o_dashboard_designer_selection_remove"
+                                    t-att-aria-label="'Remove ' + chip.label"
+                                    t-on-click="() => this.clearSelection(chip.widget_id)">
+                                <i class="fa fa-times"/>
+                            </button>
+                        </span>
+                    </t>
+                    <button t-if="selectionChips.length > 1" type="button"
+                            class="btn btn-link btn-sm o_dashboard_designer_selection_clear"
+                            t-on-click="() => this.clearSelection()">Clear selection</button>
+
+                    <div t-if="isCustom" class="d-flex align-items-center gap-1 o_dashboard_designer_custom_range">
+                        <DateTimeInput type="'date'"
+                                       value="dateValue(state.dateFrom)"
+                                       placeholder="placeholders.from"
+                                       class="'o_dashboard_designer_date_from form-control-sm'"
+                                       onChange="(value) => this.onDateChange('from', value)"/>
+                        <span class="text-muted">-</span>
+                        <DateTimeInput type="'date'"
+                                       value="dateValue(state.dateTo)"
+                                       placeholder="placeholders.to"
+                                       class="'o_dashboard_designer_date_to form-control-sm'"
+                                       onChange="(value) => this.onDateChange('to', value)"/>
+                    </div>
+                </div>
+
+                <!-- The filters: the designer's (grouped), the reader's own, and
+                     the reader's ad-hoc conditions on the exposed fields. -->
+                <div t-if="hasFilterStrip" class="o_dashboard_designer_filter_strip">
+                    <FilterBar filters="state.board.filters"
+                               activeFilters="state.activeFilters"
+                               conditions="state.conditions"
+                               filterFields="state.board.filter_fields or []"
+                               skippedConditions="state.skippedConditions"
+                               disabled="state.editing"
+                               onToggle.bind="toggleFilter"
+                               onAddCondition.bind="addCondition"
+                               onRemoveCondition.bind="removeCondition"
+                               onSave.bind="saveFilter"
+                               onRename.bind="renameFilter"
+                               onDelete.bind="deleteFilter"/>
+                </div>
+            </header>
+
+            <div t-if="state.loading and !state.board" class="o_kx_glass text-center text-muted p-5">
+                <i class="fa fa-circle-o-notch fa-spin fa-2x"/>
+            </div>
+
+            <div t-elif="state.nothingShared" class="o_kx_glass o_view_nocontent o_dashboard_designer_nothing_shared text-center text-muted p-5">
+                <p class="fs-4">No dashboard has been shared with you yet</p>
+                <button t-if="state.canDesign" class="o_kx_pill o_kx_on o_dashboard_designer_create_dashboard"
+                        t-on-click="createDashboard">
+                    Create one
+                </button>
+            </div>
+
+            <div t-elif="state.error" class="o_kx_glass alert o_dashboard_designer_error">
+                <strong>This dashboard could not be opened.</strong>
+                <div t-esc="state.error"/>
+            </div>
+
+            <t t-elif="state.board">
+                <div t-if="state.board.too_many_widgets and state.board.can_edit"
+                     class="o_kx_glass alert o_kx_alert_warning o_dashboard_designer_too_many" role="alert">
+                    This dashboard has <t t-esc="state.board.widget_count"/> widgets.
+                    Every widget is read again for every reader on every refresh, so
+                    beyond <t t-esc="state.board.widget_warning"/> it slows down; it
+                    holds at most <t t-esc="state.board.widget_limit"/>.
+                </div>
+                <div t-if="state.editing" class="o_kx_glass alert o_kx_alert_info o_dashboard_designer_arranging" role="status">
+                    Drag a widget by its title, resize it from its corner, then
+                    <b>Save</b> or <b>Discard</b>. Drop a widget on one of the same size to swap them; a widget of the same size next to the one you move slides into the place it leaves. With <b>Compact blocks</b> on, every widget then moves to the top, then to the left.
+                    Arrow keys move the focused widget,
+                    Shift+arrows resize it; Ctrl+Z undoes, Ctrl+Y redoes.
+                </div>
+
+                <div t-if="!state.board.widgets.length"
+                     class="o_kx_glass o_view_nocontent text-center text-muted p-5">
+                    <p class="fs-4">Nothing on this dashboard yet</p>
+                    <button t-if="canAddWidget" class="o_kx_pill o_kx_on o_dashboard_designer_add_first_widget"
+                            t-on-click="addWidget">
+                        <i class="fa fa-plus me-1"/>Add widget
+                    </button>
+                </div>
+
+                <div t-else="" class="o_dashboard_designer_grid"
+                     t-att-class="(state.editing ? 'o_dashboard_designer_editing ' : '') + (isPhone ? 'o_dashboard_designer_phone' : '')"
+                     t-att-style="gridStyle">
+                    <t t-foreach="orderedWidgets" t-as="widget" t-key="widget.id">
+                        <WidgetCard widget="widget"
+                                    editing="state.editing"
+                                    canEdit="state.board.can_edit and !isPhone"
+                                    onOpen="(hit) => this.openRecords(widget, hit)"
+                                    onExport="(format) => this.exportWidget(widget, format)"
+                                    onDragStart="(ev) => this.onDragStart(widget, ev)"
+                                    onResizeStart="(ev) => this.onResizeStart(widget, ev)"
+                                    onArrangeKey="(ev) => this.onArrangeKey(widget, ev)"
+                                    onEdit="() => this.editWidget(widget)"
+                                    onDuplicate="() => this.duplicateWidget(widget)"
+                                    onRemove="() => this.removeWidget(widget)"
+                                    onPage="(page) => this.goToPage(widget, page)"
+                                    onDrill="(segment) => this.drill(widget, segment)"
+                                    onDrillUp="(level) => this.drillUp(widget, level)"
+                                    selection="state.selections[widget.id] or null"
+                                    onSelect="(payload) => this.select(widget, payload)"
+                                    clickFilters="!!state.board.click_filters"
+                                    onAlert="() => this.setAlert(widget)"
+                                    live="isLive(widget)"/>
+                    </t>
+                    <!-- Where the card being dragged or resized will land. -->
+                    <div t-if="state.dragPlaceholder" class="o_kx_grid_placeholder"
+                         t-att-style="placeholderStyle" aria-hidden="true"/>
+                    <!-- A pending swap: where the other block will go. -->
+                    <div t-if="state.swapGhost" class="o_kx_grid_placeholder o_kx_swap_ghost"
+                         t-att-style="swapGhostStyle" aria-hidden="true"/>
+                </div>
+                <div class="visually-hidden" aria-live="polite" t-esc="state.announce"/>
+
+                <div t-if="state.board.note and !state.loading" class="o_kx_dashboard_note">
+                    <t t-esc="state.board.note"/>
+                </div>
+            </t>
+        </main>
+    </div>
+    <AppearancePanel t-if="state.appearanceOpen"
+                     boardId="state.board?.id or false"
+                     boardName="state.board?.name or ''"
+                     close="() => this.closeAppearance()"/>
+    </div>
+</t>
+
+</templates>

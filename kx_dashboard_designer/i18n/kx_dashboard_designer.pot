@@ -1,0 +1,3811 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* kx_dashboard_designer
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-21 12:51+0000\n"
+"PO-Revision-Date: 2026-10-21 12:51+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "%(board)s: the first date is after the second."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/filter_bar.js:0
+msgid ""
+"%(count)s condition(s) left out: their field is no longer offered on this "
+"dashboard."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "%(count)s people"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter_field.py:0
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "%(field)s belongs to %(other)s, not to %(model)s."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "%(field)s cannot be filtered on."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter_field.py:0
+msgid ""
+"%(field)s cannot be offered as a filter: only stored text, choice, record, "
+"yes/no, date and number fields can."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "%(field)s is not stored, so a list cannot show it."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "%(field)s needs a date."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "%(field)s needs a number."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "%(field)s needs a record."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "%(field)s needs a short text."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "%(field)s needs a whole number."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "%(field)s needs yes or no."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "%(field)s on %(model)s is not stored."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/widget_card.js:0
+msgid "%(first)s-%(last)s of %(total)s"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid ""
+"%(groups)s only shows a dashboard's menu and cannot be chosen to share a "
+"dashboard with."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "%(key)s must be a date."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "%(key)s must be a number."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "%(key)s must be text."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_model_policy.py:0
+msgid "%(model)s cannot be opened to dashboards."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "%(model)s has no field called %(field)s."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/domain_tools.py:0
+msgid "%(model)s holds no stored records a dashboard could count."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/domain_tools.py:0
+msgid ""
+"%(model)s is not allowed by the dashboard model policy. An administrator can"
+" add an exception under Configuration > Model Policy."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "%(model)s is not installed here."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+#: code:addons/kx_dashboard_designer/models/domain_tools.py:0
+msgid "%(model)s is not installed in this database."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "%(name)s has %(count)s widgets. A dashboard holds at most %(max)s."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "%(name)s must be a domain, in square brackets."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter_field.py:0
+msgid ""
+"%(name)s must mean the same kind of thing on every model: %(fields)s do not "
+"match."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "%(name)s: %(value)s is not a date, left empty."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "%(name)s: %(widgets)s widgets, %(filters)s filters"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "%(name)s: the first date is after the second, both left empty."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "%(name)s: unknown period %(period)s, All Time used."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "%(name)s: unknown refresh interval, Never used."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "%(operator)s cannot be used on %(field)s."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "%(period)s is not a period this dashboard knows."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "%(role)s is not a kind of field a widget uses."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "%(start)s and %(end)s"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "%(start)s to %(end)s"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid ""
+"%(user)s cannot own a dashboard: the owner must hold the Dashboard Designer "
+"role."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/fields/pickers.js:0
+msgid "%(user)s no longer holds the Designer role"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "%(value)s is not a choice of %(field)s."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "%(value)s is not a date."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "%(value)s is not a valid %(key)s."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid ""
+"%(widget)s groups %(field)s by the hour, and %(field)s is a date without a "
+"time. Choose Day or longer."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid ""
+"%(widget)s is a chart, so it needs a field to group by - that is what the "
+"chart's axis is."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "%(widget)s is a list, so it needs at least one column."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "%(widget)s is not a chart, so it cannot drill down."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "%(widget)s keeps its own period, so it needs one."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "%(widget)s measures a %(measure)s, so it needs a field to measure."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid ""
+"%(widget)s reads %(model)s, so it can only open its records with an action "
+"on %(model)s - %(action)s is about %(other)s."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid ""
+"%(widget)s: %(field)s cannot be a drill-down level - it must be a stored "
+"field of %(model)s that can be grouped by."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid ""
+"%(widget)s: %(field)s is a %(type)s field and cannot be the %(role)s field."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "%(widget)s: a chart drills down at most %(max)s levels."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid ""
+"%(widget)s: a currency only fits a measure over a monetary field, such as an"
+" amount."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid ""
+"%(widget)s: drill-down level %(level)s groups by %(field)s, like the level "
+"above it. Choose another field, or a finer interval of the same date."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "%(widget)s: each drill-down level needs a field to group by."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid ""
+"%(widget)s: the %(role)s field %(field)s belongs to %(other)s, not to "
+"%(model)s."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid ""
+"%(widget)s: the %(role)s field %(field)s is not stored, so it cannot be "
+"counted or grouped."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid ""
+"%(widget)s: the Open with action %(action)s is not available here and was "
+"left out."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "%(widget)s: the first date is after the second."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "%s (copy)"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid ", plus "
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+msgid "- or"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_import_wizard__file
+msgid "A .json file exported from Business Dashboards."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_widget__icon
+msgid "A Font Awesome name such as fa-shopping-cart. Tiles only."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_widget_view_form
+msgid ""
+"A Font Awesome name: fa- followed by lowercase letters, digits and dashes."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid ""
+"A chart went back to its top level: the part you had opened is no longer "
+"there."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "A condition is not valid."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+msgid ""
+"A dashboard appears in a menu only when you press\n"
+"                                <em>Show In Menu</em> - never because it was\n"
+"                                created, copied or imported. The menu is shown to\n"
+"                                exactly the people who may open the dashboard: the\n"
+"                                groups and people it is shared with, its owner and\n"
+"                                editors, and dashboard administrators - only those\n"
+"                                with access to its company. When both\n"
+"                                <em>Shared With</em> lists are empty, it is shown\n"
+"                                to every internal user."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid ""
+"A dashboard can be published under Business Dashboards or under the top menu"
+" of an application, not under %(menu)s."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter_field.py:0
+msgid "A dashboard exposes at most %(max)s filterable fields."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid ""
+"A dashboard holds at most %(max)s widgets. Split %(board)s into two "
+"dashboards."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "A dashboard offers at most %(max)s filters."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.constraint,message:kx_dashboard_designer.constraint_dashboard_board_name_company_uniq
+msgid "A dashboard with this name already exists in this company."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "A drill-down level of this widget lost its field and is skipped."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/filter_bar.js:0
+msgid ""
+"A field this filter used is no longer offered on this dashboard, so it is "
+"skipped."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "A filter field that was removed"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "A filter has at most %(max)s conditions."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid ""
+"A filter must use a field this dashboard offers as a filter on a model it "
+"shows."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+msgid ""
+"A filter offered on the dashboard's own bar.\n"
+"                                Filters switched on together that share a\n"
+"                                <em>Group</em> are combined with OR (Belgium or\n"
+"                                France); different groups, and filters without\n"
+"                                one, with AND. <em>On By Default</em> filters\n"
+"                                start switched on; each reader can switch them\n"
+"                                off. A filter of domain text applies to widgets\n"
+"                                over <em>Applies To</em>, or - left empty - to\n"
+"                                every widget whose model has the fields it\n"
+"                                names. Filters built from conditions on the\n"
+"                                <em>Filterable Fields</em> are saved from the\n"
+"                                dashboard itself (Add condition, then Save as\n"
+"                                filter) and apply wherever those fields are\n"
+"                                mapped. Readers can save filters of their own,\n"
+"                                which appear here against their name and which\n"
+"                                nobody else sees."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.constraint,message:kx_dashboard_designer.constraint_dashboard_filter_name_uniq
+msgid "A filter with this name already exists on this dashboard."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter_field.py:0
+msgid "A filterable field is mapped onto at most %(max)s models."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.constraint,message:kx_dashboard_designer.constraint_dashboard_filter_field_name_uniq
+msgid "A filterable field with this name already exists on this dashboard."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_model_policy__model_name
+msgid "A model the dashboard deny-list would refuse, allowed anyway."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model,name:kx_dashboard_designer.model_res_groups
+msgid "Access Groups"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__action_id
+msgid "Action"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__active
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__active
+msgid "Active"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid "Add a widget"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+msgid "Add a widget from"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "Add at least one condition first."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/filters.xml:0
+msgid "Add condition"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+msgid "Add widget"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.actions.act_window,help:kx_dashboard_designer.dashboard_board_action
+msgid ""
+"Add widgets over your own models, drag them where you want them,\n"
+"                share it with the people who need it, and show it in a menu\n"
+"                when it is ready."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:res.groups,name:kx_dashboard_designer.group_dashboard_admin
+msgid "Administrator"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "All"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__all
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__all
+msgid "All Time"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__allowed_parent_menu_ids
+msgid "Allowed Parent Menu"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__legend__show
+msgid "Always"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__colour__amber
+msgid "Amber"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_board__owner_active
+msgid ""
+"An archived owner leaves the dashboard working for its audience; only "
+"administrators can change it until it is handed over."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_widget__sub_group_field_id
+msgid "An optional second dimension, drawn as separate series."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_widget_view_form
+msgid "Appearance"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_board__period
+msgid ""
+"Applied to every widget that has a date field, unless the widget pins its "
+"own period. Whoever opens the dashboard can change it."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter__model_name
+msgid "Applies To"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/filters.xml:0
+msgid "Apply"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_search
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_widget_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__kind__area
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget_drill__kind__area
+msgid "Area Chart"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+msgid "Arrange"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__target_display__number
+msgid "As a number"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__target_display__progress
+msgid "As a progress bar"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__refresh_interval__inherit
+msgid "As the dashboard"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_widget_view_form
+msgid "As the widget"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "At most %(max)s conditions apply at once."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__decimals__auto
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__legend__auto
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__sort_order__auto
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget_drill__sort_order__auto
+msgid "Automatic"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_widget__legend
+msgid ""
+"Automatic shows a legend when the chart has more than one series, or slices."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_widget__sort_order
+msgid ""
+"Automatic shows the largest groups first, or the oldest first when grouping "
+"by a date."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_widget__decimals
+msgid ""
+"Automatic shows whole numbers without decimals and anything else with two."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__measure__avg
+msgid "Average"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__kind__bar
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget_drill__kind__bar
+msgid "Bar Chart"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_widget__page_size
+msgid "Between 5 and 50."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__custom
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__custom
+msgid "Between Two Dates"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "Between needs two dates."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter__board_id
+msgid "Board"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.module.category,name:kx_dashboard_designer.module_category_dashboard_designer
+#: model:ir.ui.menu,name:kx_dashboard_designer.menu_dashboard_root
+#: model:res.groups.privilege,name:kx_dashboard_designer.privilege_dashboard_designer
+msgid "Business Dashboards"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__sort_order__label_asc
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget_drill__sort_order__label_asc
+msgid "By label, ascending"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__sort_order__label_desc
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget_drill__sort_order__label_desc
+msgid "By label, descending"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__can_edit
+msgid "Can Edit"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_import_wizard__can_import
+msgid "Can Import"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__can_manage_sharing
+msgid "Can Manage Sharing"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/filters.xml:0
+msgid "Cancel"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:res.groups,comment:kx_dashboard_designer.group_dashboard_admin
+msgid ""
+"Changes and deletes every dashboard, transfers\n"
+"                ownership, edits the model policy, and may publish a dashboard\n"
+"                under the top menu of any application."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_import_wizard_view_form
+msgid "Choose Another File"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_import_wizard_view_form
+msgid ""
+"Choose a <code>.json</code> file exported from Business\n"
+"                        Dashboards. Nothing is created until you have seen the\n"
+"                        preview and pressed <strong>Import</strong>."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_import_wizard.py:0
+msgid "Choose a dashboard file first."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/condition_editor.js:0
+msgid "Choose a date."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_import_wizard__state__upload
+msgid "Choose a file"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "Choose a model to see a preview."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/condition_editor.js:0
+msgid "Choose a record."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/fields/pickers.xml:0
+msgid "Choose an icon"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/condition_editor.js:0
+msgid "Choose both dates."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter_field.py:0
+msgid "Choose the field on %(model)s."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/widget_card.xml:0
+msgid "Click a bar or slice to see what it is made of"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_widget__drill_ids
+msgid ""
+"Clicking a bar or slice shows the next level for that bar only - year, then "
+"quarter, then month; or stage, then salesperson. The last level opens the "
+"records."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_widget__click_through
+msgid ""
+"Clicking the widget opens the records behind it - on a chart, the records of"
+" the bar or slice that was clicked."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_import_wizard_view_form
+msgid "Close"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__colour
+msgid "Colour"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__column
+msgid "Column"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__column_ids
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_widget_view_form
+msgid "Columns"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__company_id
+msgid "Company"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__unit__currency
+msgid "Company currency"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__compare
+msgid "Compare With Previous"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter__conditions_summary
+msgid "Conditions"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "Conditions must be a list."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "Conditions need the model they apply to."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_filter__conditions
+msgid ""
+"Conditions on the dashboard's filterable fields, as JSON. The domain is "
+"built from them on the server, for each widget's model."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.ui.menu,name:kx_dashboard_designer.menu_dashboard_config
+msgid "Configuration"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+msgid "Configure"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__measure__count
+msgid "Count of records"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+msgid "Create one"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_import_wizard__board_ids
+msgid "Created Dashboards"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__create_uid
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter__create_uid
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter_field__create_uid
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter_field_mapping__create_uid
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_import_wizard__create_uid
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_model_policy__create_uid
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__create_uid
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget_column__create_uid
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget_drill__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__create_date
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter__create_date
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter_field__create_date
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter_field_mapping__create_date
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_import_wizard__create_date
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_model_policy__create_date
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__create_date
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget_column__create_date
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget_drill__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_import_wizard.py:0
+msgid "Created, owned by you and visible only to you until you share them:"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:res.groups,comment:kx_dashboard_designer.group_dashboard_designer
+msgid ""
+"Creates dashboards and changes the ones they\n"
+"                own or edit. Can show a dashboard under the Business Dashboards\n"
+"                menu, never under another app."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_widget_view_form
+msgid "Customer"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+#: model:ir.model,name:kx_dashboard_designer.model_dashboard_board
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter_field__board_id
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__board_id
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_widget_view_search
+msgid "Dashboard"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model,name:kx_dashboard_designer.model_dashboard_widget_drill
+msgid "Dashboard Drill-Down Level"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_import_wizard__file
+msgid "Dashboard File"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model,name:kx_dashboard_designer.model_dashboard_filter
+msgid "Dashboard Filter"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model,name:kx_dashboard_designer.model_dashboard_filter_field
+msgid "Dashboard Filterable Field"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model,name:kx_dashboard_designer.model_dashboard_filter_field_mapping
+msgid "Dashboard Filterable Field Mapping"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model,name:kx_dashboard_designer.model_dashboard_widget_column
+msgid "Dashboard List Column"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_res_groups__dashboard_menu_board_ids
+msgid "Dashboard Menu Of"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model,name:kx_dashboard_designer.model_dashboard_model_policy
+msgid "Dashboard Model Exception"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model,name:kx_dashboard_designer.model_dashboard_widget
+msgid "Dashboard Widget"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/fields/pickers.js:0
+msgid "Dashboard action"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/fields/pickers.js:0
+msgid "Dashboard field"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/fields/pickers.js:0
+msgid "Dashboard icon"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "Dashboard menu #%(id)s: %(board)s"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/fields/pickers.js:0
+msgid "Dashboard model"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+msgid "Dashboard options"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid "Dashboard settings"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.actions.act_window,name:kx_dashboard_designer.dashboard_board_action
+#: model:ir.ui.menu,name:kx_dashboard_designer.menu_dashboard_boards
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_list
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_search
+msgid "Dashboards"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/domain_tools.py:0
+msgid "Dashboards cannot be built over the dashboard designer's own tables."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.actions.act_window,help:kx_dashboard_designer.dashboard_model_policy_action
+msgid ""
+"Dashboards cannot read technical, security-sensitive or mail\n"
+"                plumbing models (ir.*, API keys, devices, login logs, bus,\n"
+"                mail internals and similar). Add a model here to open it to\n"
+"                dashboards anyway. Widgets still read it as each reader, under\n"
+"                the model's own access rules."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+msgid "Dashboards › Configuration › Dashboards"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__date_field_id
+msgid "Date Field"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__group_interval__day
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget_drill__group_interval__day
+msgid "Day"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__decimals
+msgid "Decimals"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__period
+msgid "Default Period"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+msgid "Defaults to the dashboard's name"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+#: code:addons/kx_dashboard_designer/static/src/dashboard/filters.xml:0
+msgid "Delete"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid ""
+"Delete %(board)s and its widgets for everybody? This cannot be undone. "
+"Archiving it instead keeps it for later."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid "Delete a filter"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+msgid "Delete dashboard"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid "Delete this dashboard"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid "Delete your filter %(filter)s?"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__list_order_desc
+msgid "Descending"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__note
+msgid "Description"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.actions.act_window,help:kx_dashboard_designer.dashboard_board_action
+msgid "Design a dashboard"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:res.groups,name:kx_dashboard_designer.group_dashboard_designer
+msgid "Designer"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid ""
+"Designers publish dashboards under Business Dashboards only. A dashboard "
+"administrator can place one under another app."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_board__parent_menu_id
+msgid ""
+"Designers publish under Business Dashboards. Dashboard administrators may "
+"also choose the top menu of another app."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_board__editor_ids
+msgid ""
+"Designers who may change this dashboard besides its owner. Editors may "
+"archive it but not delete it."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid ""
+"Designing a dashboard adds a menu to this database. That needs the Dashboard"
+" Designer role."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "Designing a dashboard needs the Dashboard Designer role."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+msgid "Discard"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid "Discard and leave"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__display_name
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter__display_name
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter_field__display_name
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter_field_mapping__display_name
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_import_wizard__display_name
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_model_policy__display_name
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__display_name
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget_column__display_name
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget_drill__display_name
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_res_groups__display_name
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_res_users__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter__domain
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__domain
+msgid "Domain"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_import_wizard__state__done
+msgid "Done"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__kind__doughnut
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget_drill__kind__doughnut
+msgid "Doughnut Chart"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/widget_card.xml:0
+msgid "Download as CSV"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/widget_card.xml:0
+msgid "Download as a spreadsheet"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+msgid "Drag a widget by its title, resize it from its corner, then"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/widget_card.xml:0
+msgid "Drag to resize"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_widget_view_form
+msgid "Drill-Down"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__drill_ids
+msgid "Drill-Down Levels"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/widget_card.xml:0
+msgid "Drill-down"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/widget_card.xml:0
+msgid "Duplicate on this dashboard"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/widget_card.xml:0
+msgid "Edit"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid "Edit %(widget)s"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__editor_ids
+msgid "Editors"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__lapsed_editor_ids
+msgid "Editors Without The Role"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "Editors must hold the Dashboard Designer role: %(users)s."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+msgid ""
+"Editors shown struck through no longer\n"
+"                                        hold the Designer role. They stay listed\n"
+"                                        but cannot change this dashboard until\n"
+"                                        the role is given back."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_board__lapsed_editor_ids
+msgid ""
+"Editors who no longer hold the Designer role. They stay listed but cannot "
+"change the dashboard until the role is given back."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__colour__emerald
+msgid "Emerald"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_widget__date_from
+msgid "Empty means no lower bound."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/condition_editor.js:0
+msgid "Enter a number."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/condition_editor.js:0
+msgid "Enter a whole number."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__refresh_interval__900
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__refresh_interval__900
+msgid "Every 15 minutes"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__refresh_interval__1800
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__refresh_interval__1800
+msgid "Every 30 minutes"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__refresh_interval__300
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__refresh_interval__300
+msgid "Every 5 minutes"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__refresh_interval__3600
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__refresh_interval__3600
+msgid "Every hour"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__refresh_interval__60
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__refresh_interval__60
+msgid "Every minute"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+msgid ""
+"Every widget is read <strong>as the person looking at\n"
+"                        it</strong> - record rules, access rights and company\n"
+"                        filtering all apply. Somebody who cannot open Sales\n"
+"                        Orders sees a message on the widget, not a number.\n"
+"                        The <em>Sharing</em> page decides who may open the\n"
+"                        dashboard at all."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid "Everyone"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid ""
+"Everyone in %(company)s may open this dashboard, so its menu is shown to "
+"every internal user. Users without access to %(company)s (%(count)s) see the"
+" menu but cannot open the dashboard. Share it with groups or people to show "
+"the menu to exactly them."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "Everyone in the company"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__future
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__future
+msgid "Everything After Now"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__past
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__past
+msgid "Everything Before Now"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__past_before_today
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__past_before_today
+msgid "Everything Before Today"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__future_from_tomorrow
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__future_from_tomorrow
+msgid "Everything From Tomorrow"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_list
+msgid "Export Definitions"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+msgid "Export definition"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+msgid "Export this dashboard's definition"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/filters.xml:0
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter_field_mapping__field_id
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget_column__field_id
+msgid "Field"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget_drill__field_type
+msgid "Field Type"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_board__filter_field_ids
+msgid ""
+"Fields readers may filter this dashboard on with Add condition, each mapped "
+"onto the models the widgets read."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_import_wizard__filename
+msgid "Filename"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "Filter"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter_field_mapping__filter_field_id
+msgid "Filter Field"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/widget_card.js:0
+msgid "Filter not applied: %(names)s"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+msgid "Filterable Field"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__filter_field_ids
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+msgid "Filterable Fields"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__filter_ids
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+msgid "Filters"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/filters.xml:0
+msgid ""
+"Filters switched on together that share a group are\n"
+"                            combined with OR."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_filter__filter_group
+msgid ""
+"Filters that are switched on together and share a group are combined with OR"
+" - Belgium or France. Different groups, and filters without one, are "
+"combined with AND."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period_mode__follow
+msgid "Follow the dashboard"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_widget__period_mode
+msgid ""
+"Follow the dashboard's period, keep one of its own, read between two dates "
+"of its own, or ignore the period altogether."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_board__date_from
+msgid ""
+"For Between Two Dates: the first day included. Empty means no lower bound."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_board__date_to
+msgid ""
+"For Between Two Dates: the last day included. Empty means no upper bound."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__decimals__4
+msgid "Four"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/condition_editor.js:0
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__date_from
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__date_from
+msgid "From"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+#: code:addons/kx_dashboard_designer/static/src/dashboard/filter_bar.js:0
+msgid "Give the filter a name."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_board__layout_revision
+msgid ""
+"Goes up each time somebody saves the layout, so an editor who arranged an "
+"older copy is told before overwriting a newer one."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/filters.xml:0
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter__filter_group
+msgid "Group"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__group_field_id
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget_drill__group_field_id
+msgid "Group By"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__group_field_type
+msgid "Group Field Type"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_widget_view_form
+msgid "Grouping"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__limit
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget_drill__limit
+msgid "Groups Shown"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "Groups Shown must be between 1 and %(max)s."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__height
+msgid "Height"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__higher_is_better
+msgid "Higher Is Better"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__kind__horizontal_bar
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget_drill__kind__horizontal_bar
+msgid "Horizontal Bar Chart"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__group_interval__hour
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget_drill__group_interval__hour
+msgid "Hour"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_widget__refresh_interval
+msgid ""
+"How often this widget re-reads its figures while the dashboard is open."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_search
+msgid "I Edit"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__id
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter__id
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter_field__id
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter_field_mapping__id
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_import_wizard__id
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_model_policy__id
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__id
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget_column__id
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget_drill__id
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_res_groups__id
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_res_users__id
+msgid "ID"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__icon
+msgid "Icon"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period_mode__ignore
+msgid "Ignore the period"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.ui.menu,name:kx_dashboard_designer.menu_dashboard_import
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_import_wizard_view_form
+msgid "Import"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_import_wizard.py:0
+#: model:ir.actions.act_window,name:kx_dashboard_designer.dashboard_import_wizard_action
+#: model:ir.model,name:kx_dashboard_designer.model_dashboard_import_wizard
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_import_wizard_view_form
+msgid "Import Dashboards"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "Imported Dashboard"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_import_wizard.py:0
+msgid "Imported Dashboards"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_import_wizard_view_form
+msgid ""
+"Imported dashboards belong to you and are visible only\n"
+"                        to you until you share them. They are never put in a\n"
+"                        menu. Widgets over a model this database lacks, or one\n"
+"                        the model policy refuses, are left out and listed."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_search
+msgid "In A Menu"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+msgid "In Menu"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_widget__date_to
+msgid "Included to the end of the day. Empty means no upper bound."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__colour__indigo
+msgid "Indigo"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__group_interval
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget_drill__group_interval
+msgid "Interval"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__is_dashboard_admin
+msgid "Is Dashboard Admin"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period_mode__range
+msgid "Its own dates"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period_mode__preset
+msgid "Its own period"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__kind__kpi
+msgid "KPI"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_board__menu_group_id
+msgid ""
+"Kept up to date automatically. Without a company: the owner, the editors and"
+" the people it is shared with by name. With a company: everyone who may open"
+" the dashboard in that company."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid ""
+"Kept up to date by Business Dashboards: who sees the menu of the dashboard "
+"%(board)s. It grants nothing else. Do not edit it or use it elsewhere; it is"
+" rewritten on every change of the dashboard's sharing."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__sort_order__value_desc
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget_drill__sort_order__value_desc
+msgid "Largest first"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__last_30_days
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__last_30_days
+msgid "Last 30 Days"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__last_365_days
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__last_365_days
+msgid "Last 365 Days"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__last_7_days
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__last_7_days
+msgid "Last 7 Days"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__last_90_days
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__last_90_days
+msgid "Last 90 Days"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__last_month
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__last_month
+msgid "Last Month"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__last_quarter
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__last_quarter
+msgid "Last Quarter"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__write_uid
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter__write_uid
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter_field__write_uid
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter_field_mapping__write_uid
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_import_wizard__write_uid
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_model_policy__write_uid
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__write_uid
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget_column__write_uid
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget_drill__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__write_date
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter__write_date
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter_field__write_date
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter_field_mapping__write_date
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_import_wizard__write_date
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_model_policy__write_date
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__write_date
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget_column__write_date
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget_drill__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__last_week
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__last_week
+msgid "Last Week"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__last_year
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__last_year
+msgid "Last Year"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__layout_revision
+msgid "Layout Revision"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid "Layout saved."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+msgid ""
+"Leave both <em>Shared With</em> lists empty and\n"
+"                                every internal user of the company may open it.\n"
+"                                Anybody else cannot open this dashboard or read\n"
+"                                its definition - its widgets, filters and\n"
+"                                domains are hidden from them too. The\n"
+"                                <em>figures</em> on it still follow Odoo's own\n"
+"                                access rules on each model, for every reader."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_widget_drill__kind
+msgid "Leave empty to draw this level like the widget itself."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_board__company_id
+msgid "Leave empty to show this dashboard in every company."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__legend
+msgid "Legend"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__kind__line
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget_drill__kind__line
+msgid "Line Chart"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__kind__list
+msgid "List"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__measure__max
+msgid "Maximum"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/controllers/dashboard_export.py:0
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__measure
+msgid "Measure"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__measure_field_id
+msgid "Measure Field"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_board__group_ids
+msgid ""
+"Members of these groups may open this dashboard. Leave both lists empty and "
+"every internal user of the company may."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__menu_id
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+msgid "Menu"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__menu_name
+msgid "Menu Name"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__menu_outside_policy
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_search
+msgid "Menu Outside Policy"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__menu_group_id
+msgid "Menu Visibility Group"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__menu_visibility_warning
+msgid "Menu Visibility Warning"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid "Mine"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__measure__min
+msgid "Minimum"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter_field_mapping__model_id
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_model_policy__model_name
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__model_id
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_widget_view_search
+msgid "Model"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__model_domain
+msgid "Model Domain"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.actions.act_window,name:kx_dashboard_designer.dashboard_model_policy_action
+#: model:ir.ui.menu,name:kx_dashboard_designer.menu_dashboard_model_policy
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_model_policy_view_list
+msgid "Model Policy"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter_field__mapped_models
+msgid "Models"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__group_interval__month
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget_drill__group_interval__month
+msgid "Month"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__month_to_date
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__month_to_date
+msgid "Month to Date"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.actions.client,name:kx_dashboard_designer.action_my_dashboards
+#: model:ir.ui.menu,name:kx_dashboard_designer.menu_my_dashboards
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_search
+msgid "My Dashboards"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/filters.xml:0
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__name
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter__name
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__name
+msgid "Name"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__refresh_interval__0
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__legend__hide
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__refresh_interval__0
+msgid "Never"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__next_30_days
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__next_30_days
+msgid "Next 30 Days"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__next_7_days
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__next_7_days
+msgid "Next 7 Days"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__next_90_days
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__next_90_days
+msgid "Next 90 Days"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__next_month
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__next_month
+msgid "Next Month"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__next_quarter
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__next_quarter
+msgid "Next Quarter"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__next_week
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__next_week
+msgid "Next Week"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__next_year
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__next_year
+msgid "Next Year"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/widget_card.xml:0
+msgid "Next page"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+#: code:addons/kx_dashboard_designer/static/src/dashboard/filters.xml:0
+msgid "No"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_search
+msgid "No Active Owner"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+msgid "No dashboard has been shared with you yet"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/widget_card.xml:0
+msgid "No data for this period"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.actions.act_window,help:kx_dashboard_designer.dashboard_model_policy_action
+msgid "No exceptions"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/domain_tools.py:0
+msgid "No model is set."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+msgid "No other dashboard"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__target_display__none
+msgid "No target"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__decimals__0
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__unit__none
+msgid "None"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "Note: %s"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_import_wizard.py:0
+msgid "Nothing has been created yet. Import will create:"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_import_wizard.py:0
+msgid "Nothing in this file can be imported."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+msgid "Nothing on this dashboard yet"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "Nothing to preview."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/widget_card.xml:0
+msgid "Nothing to show"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "Number of records"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/filters.xml:0
+msgid "Offer it to everyone who opens this dashboard"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter__default_active
+msgid "On By Default"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter_field__mapping_ids
+msgid "On Models"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/filters.xml:0
+msgid "On by default"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__decimals__1
+msgid "One"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "Only a chart opens the records of one segment."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/widget_card.js:0
+msgid "Only the first %(count)s groups are shown."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid ""
+"Only the owner of %(board)s and dashboard administrators may delete it. "
+"Editors can archive it instead."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid ""
+"Only the owner of %(board)s or a dashboard administrator may change its "
+"owner or its editors."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid ""
+"Only the owner of %(board)s, its editors and dashboard administrators may "
+"change it."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/filters.xml:0
+msgid "Only you will see this filter."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_import_wizard_view_form
+msgid "Open"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__click_through
+msgid "Open Records On Click"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__open_action_id
+msgid "Open With"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_widget__open_action_id
+msgid ""
+"Open the records with this window action - its views, its default filters - "
+"instead of a plain list. It must be an action on this widget's model."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/filters.xml:0
+msgid "Operator"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__sort_order
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget_drill__sort_order
+msgid "Order"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__menu_sequence
+msgid "Order in Menu"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid "Other dashboards"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "Others"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid "Overwrite"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__user_id
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_search
+msgid "Owner"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__owner_active
+msgid "Owner Is Active"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_board__audience_user_ids
+msgid "People who may open this dashboard, besides the groups below."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__period_mode
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_widget_view_form
+msgid "Period"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "Personal filters are saved as conditions, not as domain text."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__kind__pie
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget_drill__kind__pie
+msgid "Pie Chart"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__period
+msgid "Pinned Period"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__kind__polar
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget_drill__kind__polar
+msgid "Polar Area Chart"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_widget_view_form
+msgid "Position on the grid"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/fields/widget_preview.xml:0
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_import_wizard__preview
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_import_wizard__state__preview
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_import_wizard_view_form
+msgid "Preview"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/widget_card.xml:0
+msgid "Previous page"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/controllers/dashboard_export.py:0
+msgid "Previous period"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter__user_id
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+msgid "Private To"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/format.js:0
+msgid "Q%(quarter)s %(year)s"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__group_interval__quarter
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget_drill__group_interval__quarter
+msgid "Quarter"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__quarter_to_date
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__quarter_to_date
+msgid "Quarter to Date"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__kind__radar
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget_drill__kind__radar
+msgid "Radar Chart"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/fields/widget_preview.xml:0
+msgid "Read as you; nothing is saved"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__refresh_interval
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__refresh_interval
+msgid "Refresh"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+msgid "Refresh now"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid "Reload"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+#: code:addons/kx_dashboard_designer/static/src/dashboard/widget_card.xml:0
+msgid "Remove"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid "Remove %(widget)s from this dashboard? This cannot be undone."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+msgid "Remove From Menu"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid "Remove a widget"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/filters.xml:0
+msgid "Remove this condition"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/filters.xml:0
+msgid "Rename"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid "Rename %(filter)s"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/filter_bar.js:0
+msgid "Rename or delete your filter"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__colour__rose
+msgid "Rose"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__row
+msgid "Row"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__page_size
+msgid "Rows Per Page"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "Rows Per Page must be between %(min)s and %(max)s."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+#: code:addons/kx_dashboard_designer/static/src/dashboard/filters.xml:0
+msgid "Save"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+#: code:addons/kx_dashboard_designer/static/src/dashboard/filters.xml:0
+msgid "Save as filter"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__kind__scatter
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget_drill__kind__scatter
+msgid "Scatter Chart"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/condition_editor.js:0
+msgid "Search..."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/widget_card.xml:0
+msgid "See all"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "Select the dashboards to export."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__sequence
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter__sequence
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter_field__sequence
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter_field_mapping__sequence
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget_column__sequence
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget_drill__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_filter__user_id
+msgid ""
+"Set when somebody saves a filter of their own. Nobody else sees it, and it "
+"is removed with their user account."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_board__menu_published
+msgid ""
+"Set with Show in menu, never as a side effect of creating, copying or "
+"importing a dashboard."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+msgid "Settings"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__group_ids
+msgid "Shared With Groups"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_search
+msgid "Shared With Me"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__audience_user_ids
+msgid "Shared With Users"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid "Shared with me"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+msgid "Sharing"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+msgid "Show In Menu"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__target_display
+msgid "Show Target"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_widget__unit
+msgid ""
+"Show the figure with its currency: the records' own currency when they all "
+"share one, otherwise the current company's. Only for a measure over a "
+"monetary field."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_widget__compare
+msgid "Show the same figure for the period before, and the change."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter_field__name
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__kind
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget_column__label
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget_drill__kind
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_widget_view_search
+msgid "Shown As"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__menu_published
+msgid "Shown In Menu"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "Skipped: %s"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__colour__slate
+msgid "Slate"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__sort_order__value_asc
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget_drill__sort_order__value_asc
+msgid "Smallest first"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+msgid ""
+"Some internal users have no access to this dashboard's company: they will "
+"see its menu but cannot open it. Show it in the menu anyway?"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid ""
+"Somebody else saved this dashboard's layout after you opened it. Reload to "
+"see their layout and lose your changes, or overwrite theirs with yours."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__list_order_field_id
+msgid "Sort Rows By"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__sub_group_field_id
+msgid "Split By"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_import_wizard__state
+msgid "State"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid "Stay"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter__conditions
+msgid "Stored Conditions"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__measure__sum
+msgid "Sum"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+msgid "Switch dashboard"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_filter__default_active
+msgid ""
+"Switched on when somebody opens the dashboard. Each reader can switch it off"
+" for themselves."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/widget_card.xml:0
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__target_value
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_widget_view_form
+msgid "Target"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__colour__teal
+msgid "Teal"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter_field_mapping__model_name
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__model_name
+msgid "Technical Model Name"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/controllers/dashboard_export.py:0
+msgid "That dashboard no longer exists."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "That drill-down path is not one of this widget's."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/controllers/dashboard_export.py:0
+msgid "That export request is not valid."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.constraint,message:kx_dashboard_designer.constraint_dashboard_widget_column_field_uniq
+msgid "That field is already a column of this widget."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "That field is not offered as a filter on this dashboard."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "That file contains no dashboard."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_import_wizard.py:0
+msgid "That file could not be read."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid ""
+"That file holds %(count)s dashboards. Import at most %(max)s at a time."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+#: code:addons/kx_dashboard_designer/models/dashboard_import_wizard.py:0
+msgid "That file is %(size)s MB. Dashboard files are limited to 5 MB."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "That file is not a dashboard definition."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid ""
+"That file is not a dashboard definition.\n"
+"\n"
+"%(error)s"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid ""
+"That file is not a dashboard definition: it does not say which version wrote"
+" it."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid ""
+"That file was made by a newer version of the dashboard designer (schema "
+"%(version)s). Update this database first."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "That is not a dashboard."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.constraint,message:kx_dashboard_designer.constraint_dashboard_model_policy_model_uniq
+msgid "That model already has an exception."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "That segment is not one of this widget's."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/controllers/dashboard_export.py:0
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "That widget no longer exists."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "The Others group cannot be drilled into; click it to open its records."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "The conditions could not be read."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "The conditions must be a list."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+msgid ""
+"The field this means on each model\n"
+"                                            the dashboard reads: Salesperson is\n"
+"                                            <em>user_id</em> on sales orders and\n"
+"                                            on leads. Every row must be the same\n"
+"                                            kind of thing - a person, a date, a\n"
+"                                            number. Widgets over a model that is\n"
+"                                            not listed say the condition was not\n"
+"                                            applied to them."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_filter_field__mapping_ids
+msgid ""
+"The field this means on each model. Widgets over a model that is not listed "
+"say the filter was not applied to them."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+msgid ""
+"The fields readers may filter this dashboard on\n"
+"                                with <em>Add condition</em> - at most 20. Readers\n"
+"                                never type a domain: they pick one of these, an\n"
+"                                operator and a value, and only see records they\n"
+"                                are allowed to see as choices."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid ""
+"The filter %(name)s could not be read.\n"
+"\n"
+"%(error)s"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/domain_tools.py:0
+msgid ""
+"The filter on %(name)s could not be read.\n"
+"\n"
+"%(error)s"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/domain_tools.py:0
+msgid "The filter on %(name)s does not fit %(model)s: %(error)s"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/domain_tools.py:0
+msgid "The filter on %(name)s must be a domain, in square brackets."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid ""
+"The filter on %(widget)s could not be read.\n"
+"\n"
+"%(error)s"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "The filter on %(widget)s must be a domain, in square brackets."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "The filters must be a list."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+#: code:addons/kx_dashboard_designer/static/src/dashboard/condition_editor.js:0
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid "The first date is after the second."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid ""
+"The icon must be a Font Awesome name such as fa-shopping-cart, and nothing "
+"else."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid "The layout could not be saved."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid "The layout has changed"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "The layout must be a list of widget positions."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "The layout revision must be a number."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_board__menu_outside_policy
+msgid ""
+"The menu sits under a parent the current policy would not allow. It was "
+"created by an earlier version and is kept; only a dashboard administrator "
+"can move or remove it."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_filter__model_name
+msgid ""
+"The model this filter is about. It is offered to widgets over that model and"
+" ignored by the rest. Leave it empty and the filter applies to every widget "
+"on the dashboard whose model has the fields it names."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_widget__model_domain
+msgid ""
+"The models the dashboard model policy allows and the current user may read."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_widget__period
+msgid "The period this widget keeps whatever the dashboard is showing."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/fields/widget_preview.js:0
+msgid "The preview could not be drawn."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "There are too many dashboards called %(name)s."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/widget_card.xml:0
+msgid ""
+"These amounts are in more than one currency and were added together as plain"
+" numbers."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__this_month
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__this_month
+msgid "This Month"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__this_quarter
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__this_quarter
+msgid "This Quarter"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__this_week
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__this_week
+msgid "This Week"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__this_year
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__this_year
+msgid "This Year"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid "This dashboard already holds the most widgets it can."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+msgid "This dashboard could not be opened."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+msgid "This dashboard has"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "This dashboard is not shared with you."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid ""
+"This dashboard no longer exists. It may have been deleted - choose another "
+"one from the list of dashboards."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid ""
+"This dashboard's menu sits where the current policy would not put it. Only a"
+" dashboard administrator can change it."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.constraint,message:kx_dashboard_designer.constraint_dashboard_filter_field_mapping_model_uniq
+msgid "This filterable field already has a field on that model."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid ""
+"This list has no columns yet. Add at least one column on the Columns tab "
+"below."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "This widget could not be read (error reference %(reference)s)."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid ""
+"This widget could not be read.\n"
+"\n"
+"%(error)s"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "This widget does not open its records."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid ""
+"This widget took longer than %(seconds)s seconds and was stopped. Narrow its"
+" period or filter."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__decimals__3
+msgid "Three"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__kind__tile
+msgid "Tile"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/condition_editor.js:0
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__date_to
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__date_to
+msgid "To"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__today
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__today
+msgid "Today"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__tomorrow
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__tomorrow
+msgid "Tomorrow"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_widget_view_form
+msgid ""
+"Twelve columns across. You will normally set\n"
+"                                these by dragging the widget on the dashboard\n"
+"                                rather than typing them here."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__decimals__2
+msgid "Two"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_filter_field__field_type
+msgid "Type"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/condition_editor.js:0
+msgid "Type something to look for."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__parent_menu_id
+msgid "Under Menu"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__unit
+msgid "Unit"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid "Unsaved layout"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_widget_view_form
+msgid ""
+"Up to four levels. Clicking a bar or slice shows\n"
+"                                the next level for that bar only - Year, then\n"
+"                                Quarter, then Month of the same date; or Stage,\n"
+"                                then Salesperson - with a breadcrumb on the card\n"
+"                                to go back up. A click on the last level opens\n"
+"                                the records. The \"Others\" bar opens its records\n"
+"                                instead of drilling."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+msgid "Updated"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "Use Show in menu and Remove from menu to publish a dashboard."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model,name:kx_dashboard_designer.model_res_users
+msgid "User"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#. odoo-python
+#: code:addons/kx_dashboard_designer/controllers/dashboard_export.py:0
+#: code:addons/kx_dashboard_designer/static/src/dashboard/filters.xml:0
+msgid "Value"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__audience_summary
+msgid "Visible To"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "Visible to: %(who)s"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/format.js:0
+msgid "W%(week)s %(year)s"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__group_interval__week
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget_drill__group_interval__week
+msgid "Week"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__week_to_date
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__week_to_date
+msgid "Week to Date"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_widget_view_form
+msgid "What it reads"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_widget_view_form
+msgid "What it shows"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_filter_field__name
+msgid "What readers pick in Add condition, such as Salesperson."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+msgid "What this dashboard is for."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_widget__higher_is_better
+msgid "Whether a rise is good news (green) or bad news (red)."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_widget__column_ids
+msgid "Which columns a List widget shows."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_widget__date_field_id
+msgid ""
+"Which date the dashboard's period applies to. Without one, this widget "
+"ignores the period entirely."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_board__user_id
+msgid ""
+"Who is responsible for this dashboard. The owner, the editors and dashboard "
+"administrators may change it; only the owner and administrators may delete "
+"it."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+msgid "Who may change it"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.module.category,description:kx_dashboard_designer.module_category_dashboard_designer
+msgid ""
+"Who may design dashboards, and who may\n"
+"                administer all of them."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+msgid "Who may open it"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_board__menu_visibility_warning
+msgid "Who would see this dashboard's menu but cannot open it."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_model_policy__note
+msgid "Why"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_model_policy_view_list
+msgid "Why dashboards may read it"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,help:kx_dashboard_designer.field_dashboard_model_policy__note
+msgid "Why this exception exists, for whoever reviews it next."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget_column__widget_id
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget_drill__widget_id
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_widget_view_form
+msgid "Widget"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__widget_count
+msgid "Widget Count"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/widget_card.xml:0
+msgid "Widget options"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.actions.act_window,name:kx_dashboard_designer.dashboard_widget_action
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_board__widget_ids
+#: model:ir.ui.menu,name:kx_dashboard_designer.menu_dashboard_widgets
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_list
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_widget_view_list
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_widget_view_search
+msgid "Widgets"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields,field_description:kx_dashboard_designer.field_dashboard_widget__width
+msgid "Width"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_widget_view_form
+msgid ""
+"Without a date field this widget ignores the dashboard's\n"
+"                                period entirely, and always shows everything."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__group_interval__year
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget_drill__group_interval__year
+msgid "Year"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__year_to_date
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__year_to_date
+msgid "Year to Date"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+#: code:addons/kx_dashboard_designer/static/src/dashboard/filters.xml:0
+msgid "Yes"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_board__period__yesterday
+#: model:ir.model.fields.selection,name:kx_dashboard_designer.selection__dashboard_widget__period__yesterday
+msgid "Yesterday"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "You already keep %(max)s filters on this dashboard. Delete one first."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "You can only filter on records you can see."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/domain_tools.py:0
+msgid ""
+"You cannot read %(model)s yourself, so you cannot build a widget on it."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid ""
+"You cannot use that action yourself, so you cannot choose it for a widget."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "You do not have access to %(model)s."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.js:0
+msgid "You moved widgets without saving. Leave and discard the changes?"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "a column is not valid."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "a condition names a filterable field that is not in the file."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "a drill-down level is not valid."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/condition_editor.js:0
+msgid "after"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/condition_editor.js:0
+msgid "before"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/condition_editor.js:0
+msgid "between"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "columns must be a list."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "conditions must be a list."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/condition_editor.js:0
+msgid "contains"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "custom range not set"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/controllers/dashboard_export.py:0
+msgid "dashboards"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "drill_levels must be a list of at most %(max)s levels."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_widget_view_form
+msgid "e.g. Orders this quarter"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/filters.xml:0
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+msgid "e.g. Region"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+msgid "e.g. Sales"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+msgid "e.g. Salesperson"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_widget_view_form
+msgid "fa-shopping-cart"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "filter %(name)s left out (%(reason)s)"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "filter_fields is not a list."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "filterable field %(name)s left out (%(reason)s)"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "filterable field %(name)s: %(model)s.%(field)s is not here, left out."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "from %(start)s"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_import_wizard.py:0
+msgid "id"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/condition_editor.js:0
+msgid "is"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/condition_editor.js:0
+msgid "is not"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/condition_editor.js:0
+msgid "is set"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+msgid ""
+"it slows down; it\n"
+"                    holds at most"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/widget_card.js:0
+msgid "new"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "no"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/widget_card.js:0
+msgid "no change"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "not a widget"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/widget_card.js:0
+#: code:addons/kx_dashboard_designer/static/src/dashboard/widget_card.xml:0
+msgid "on the period before"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#: model_terms:ir.ui.view,arch_db:kx_dashboard_designer.dashboard_board_view_form
+msgid "sale.order - or leave empty"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "target_value must be a number."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_board.py:0
+msgid "this dashboard"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+msgid "to put everything back."
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_widget.py:0
+msgid "until %(end)s"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-javascript
+#: code:addons/kx_dashboard_designer/static/src/dashboard/dashboard_board.xml:0
+msgid ""
+"widgets.\n"
+"                    Every widget is read again for every reader on every refresh, so\n"
+"                    beyond"
+msgstr ""
+
+#. module: kx_dashboard_designer
+#. odoo-python
+#: code:addons/kx_dashboard_designer/models/dashboard_filter.py:0
+msgid "yes"
+msgstr ""

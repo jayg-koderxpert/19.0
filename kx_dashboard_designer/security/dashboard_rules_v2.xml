@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Who may open, change and delete a dashboard - and everything hanging
+        off it - enforced by the ORM, so it holds for search_read over RPC as
+        much as for the screen.
+
+        In words:
+        * read: the owner, an editor, a named user, a member of a named group,
+          or anyone when both "Shared With" lists are empty;
+        * change: designers who own or edit the dashboard;
+        * delete: designers who own it;
+        * everything: dashboard administrators.
+        The company rule applies on top of all of them. Widgets, list columns
+        and filters follow their dashboard through board_id.
+
+        Not noupdate: nobody is expected to edit these, and an upgrade must be
+        able to correct them. The noupdate 1.0.0 rules these replace are
+        deleted by migrations/19.0.1.1.0/post-migrate.py; see
+        dashboard_rules.xml.
+
+        The rule field is `groups`, not `group_ids`: 19.0 renamed the group
+        field on ir.ui.menu and res.users but left ir.rule's alone.
+    -->
+    <data>
+
+        <record id="rule_dashboard_board_read_v2" model="ir.rule">
+            <field name="name">Dashboard: its audience, owner and editors may open it</field>
+            <field name="model_id" ref="model_dashboard_board"/>
+            <field name="groups" eval="[Command.link(ref('base.group_user'))]"/>
+            <field name="domain_force">['|', '|', '|', '|', ('user_id', '=', user.id), ('editor_ids', 'in', [user.id]), ('audience_user_ids', 'in', [user.id]), ('group_ids', 'in', user.all_group_ids.ids), '&amp;', ('audience_user_ids', '=', False), ('group_ids', '=', False)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_dashboard_board_edit_v2" model="ir.rule">
+            <field name="name">Dashboard: designers change the ones they own or edit</field>
+            <field name="model_id" ref="model_dashboard_board"/>
+            <field name="groups" eval="[Command.link(ref('kx_dashboard_designer.group_dashboard_designer'))]"/>
+            <field name="domain_force">['|', ('user_id', '=', user.id), ('editor_ids', 'in', [user.id])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_dashboard_board_unlink_v2" model="ir.rule">
+            <field name="name">Dashboard: designers delete the ones they own</field>
+            <field name="model_id" ref="model_dashboard_board"/>
+            <field name="groups" eval="[Command.link(ref('kx_dashboard_designer.group_dashboard_designer'))]"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_dashboard_board_admin_v2" model="ir.rule">
+            <field name="name">Dashboard: administrators, every dashboard</field>
+            <field name="model_id" ref="model_dashboard_board"/>
+            <field name="groups" eval="[Command.link(ref('kx_dashboard_designer.group_dashboard_admin'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_dashboard_widget_company_v2" model="ir.rule">
+            <field name="name">Dashboard widget: follows its dashboard's company</field>
+            <field name="model_id" ref="model_dashboard_widget"/>
+            <field name="domain_force">['|', ('board_id.company_id', '=', False), ('board_id.company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_dashboard_widget_read_v2" model="ir.rule">
+            <field name="name">Dashboard widget: readable with its dashboard</field>
+            <field name="model_id" ref="model_dashboard_widget"/>
+            <field name="groups" eval="[Command.link(ref('base.group_user'))]"/>
+            <field name="domain_force">['|', '|', '|', '|', ('board_id.user_id', '=', user.id), ('board_id.editor_ids', 'in', [user.id]), ('board_id.audience_user_ids', 'in', [user.id]), ('board_id.group_ids', 'in', user.all_group_ids.ids), '&amp;', ('board_id.audience_user_ids', '=', False), ('board_id.group_ids', '=', False)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_dashboard_widget_edit_v2" model="ir.rule">
+            <field name="name">Dashboard widget: designers change it with the dashboard they own or edit</field>
+            <field name="model_id" ref="model_dashboard_widget"/>
+            <field name="groups" eval="[Command.link(ref('kx_dashboard_designer.group_dashboard_designer'))]"/>
+            <field name="domain_force">['|', ('board_id.user_id', '=', user.id), ('board_id.editor_ids', 'in', [user.id])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_dashboard_widget_admin_v2" model="ir.rule">
+            <field name="name">Dashboard widget: administrators, every widget</field>
+            <field name="model_id" ref="model_dashboard_widget"/>
+            <field name="groups" eval="[Command.link(ref('kx_dashboard_designer.group_dashboard_admin'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_dashboard_widget_column_company_v2" model="ir.rule">
+            <field name="name">Dashboard list column: follows its dashboard's company</field>
+            <field name="model_id" ref="model_dashboard_widget_column"/>
+            <field name="domain_force">['|', ('widget_id.board_id.company_id', '=', False), ('widget_id.board_id.company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_dashboard_widget_column_read_v2" model="ir.rule">
+            <field name="name">Dashboard list column: readable with its dashboard</field>
+            <field name="model_id" ref="model_dashboard_widget_column"/>
+            <field name="groups" eval="[Command.link(ref('base.group_user'))]"/>
+            <field name="domain_force">['|', '|', '|', '|', ('widget_id.board_id.user_id', '=', user.id), ('widget_id.board_id.editor_ids', 'in', [user.id]), ('widget_id.board_id.audience_user_ids', 'in', [user.id]), ('widget_id.board_id.group_ids', 'in', user.all_group_ids.ids), '&amp;', ('widget_id.board_id.audience_user_ids', '=', False), ('widget_id.board_id.group_ids', '=', False)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_dashboard_widget_column_edit_v2" model="ir.rule">
+            <field name="name">Dashboard list column: designers change it with the dashboard they own or edit</field>
+            <field name="model_id" ref="model_dashboard_widget_column"/>
+            <field name="groups" eval="[Command.link(ref('kx_dashboard_designer.group_dashboard_designer'))]"/>
+            <field name="domain_force">['|', ('widget_id.board_id.user_id', '=', user.id), ('widget_id.board_id.editor_ids', 'in', [user.id])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_dashboard_widget_column_admin_v2" model="ir.rule">
+            <field name="name">Dashboard list column: administrators, every column</field>
+            <field name="model_id" ref="model_dashboard_widget_column"/>
+            <field name="groups" eval="[Command.link(ref('kx_dashboard_designer.group_dashboard_admin'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_dashboard_filter_company_v2" model="ir.rule">
+            <field name="name">Dashboard filter: follows its dashboard's company</field>
+            <field name="model_id" ref="model_dashboard_filter"/>
+            <field name="domain_force">['|', ('board_id.company_id', '=', False), ('board_id.company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_dashboard_filter_read_v2" model="ir.rule">
+            <field name="name">Dashboard filter: shared ones and your own, on a dashboard you can open</field>
+            <field name="model_id" ref="model_dashboard_filter"/>
+            <field name="groups" eval="[Command.link(ref('base.group_user'))]"/>
+            <field name="domain_force">['&amp;', '|', ('user_id', '=', False), ('user_id', '=', user.id), '|', '|', '|', '|', ('board_id.user_id', '=', user.id), ('board_id.editor_ids', 'in', [user.id]), ('board_id.audience_user_ids', 'in', [user.id]), ('board_id.group_ids', 'in', user.all_group_ids.ids), '&amp;', ('board_id.audience_user_ids', '=', False), ('board_id.group_ids', '=', False)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_dashboard_filter_own_v2" model="ir.rule">
+            <field name="name">Dashboard filter: change only your own, on a dashboard you can open</field>
+            <field name="model_id" ref="model_dashboard_filter"/>
+            <field name="groups" eval="[Command.link(ref('base.group_user'))]"/>
+            <field name="domain_force">['&amp;', ('user_id', '=', user.id), '|', '|', '|', '|', ('board_id.user_id', '=', user.id), ('board_id.editor_ids', 'in', [user.id]), ('board_id.audience_user_ids', 'in', [user.id]), ('board_id.group_ids', 'in', user.all_group_ids.ids), '&amp;', ('board_id.audience_user_ids', '=', False), ('board_id.group_ids', '=', False)]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_dashboard_filter_designer_v2" model="ir.rule">
+            <field name="name">Dashboard filter: designers change the shared ones of dashboards they own or edit</field>
+            <field name="model_id" ref="model_dashboard_filter"/>
+            <field name="groups" eval="[Command.link(ref('kx_dashboard_designer.group_dashboard_designer'))]"/>
+            <field name="domain_force">['&amp;', ('user_id', '=', False), '|', ('board_id.user_id', '=', user.id), ('board_id.editor_ids', 'in', [user.id])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_dashboard_filter_admin_v2" model="ir.rule">
+            <field name="name">Dashboard filter: administrators, every filter</field>
+            <field name="model_id" ref="model_dashboard_filter"/>
+            <field name="groups" eval="[Command.link(ref('kx_dashboard_designer.group_dashboard_admin'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <!--
+            Step C children: filterable fields, their mappings and drill-down
+            levels follow their dashboard exactly as widgets and columns do.
+        -->
+        <record id="rule_dashboard_filter_field_company_v2" model="ir.rule">
+            <field name="name">Dashboard filterable field: follows its dashboard's company</field>
+            <field name="model_id" ref="model_dashboard_filter_field"/>
+            <field name="domain_force">['|', ('board_id.company_id', '=', False), ('board_id.company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_dashboard_filter_field_read_v2" model="ir.rule">
+            <field name="name">Dashboard filterable field: readable with its dashboard</field>
+            <field name="model_id" ref="model_dashboard_filter_field"/>
+            <field name="groups" eval="[Command.link(ref('base.group_user'))]"/>
+            <field name="domain_force">['|', '|', '|', '|', ('board_id.user_id', '=', user.id), ('board_id.editor_ids', 'in', [user.id]), ('board_id.audience_user_ids', 'in', [user.id]), ('board_id.group_ids', 'in', user.all_group_ids.ids), '&amp;', ('board_id.audience_user_ids', '=', False), ('board_id.group_ids', '=', False)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_dashboard_filter_field_edit_v2" model="ir.rule">
+            <field name="name">Dashboard filterable field: designers change it with the dashboard they own or edit</field>
+            <field name="model_id" ref="model_dashboard_filter_field"/>
+            <field name="groups" eval="[Command.link(ref('kx_dashboard_designer.group_dashboard_designer'))]"/>
+            <field name="domain_force">['|', ('board_id.user_id', '=', user.id), ('board_id.editor_ids', 'in', [user.id])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_dashboard_filter_field_admin_v2" model="ir.rule">
+            <field name="name">Dashboard filterable field: administrators, every filterable field</field>
+            <field name="model_id" ref="model_dashboard_filter_field"/>
+            <field name="groups" eval="[Command.link(ref('kx_dashboard_designer.group_dashboard_admin'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_dashboard_filter_field_mapping_company_v2" model="ir.rule">
+            <field name="name">Dashboard filterable field mapping: follows its dashboard's company</field>
+            <field name="model_id" ref="model_dashboard_filter_field_mapping"/>
+            <field name="domain_force">['|', ('filter_field_id.board_id.company_id', '=', False), ('filter_field_id.board_id.company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_dashboard_filter_field_mapping_read_v2" model="ir.rule">
+            <field name="name">Dashboard filterable field mapping: readable with its dashboard</field>
+            <field name="model_id" ref="model_dashboard_filter_field_mapping"/>
+            <field name="groups" eval="[Command.link(ref('base.group_user'))]"/>
+            <field name="domain_force">['|', '|', '|', '|', ('filter_field_id.board_id.user_id', '=', user.id), ('filter_field_id.board_id.editor_ids', 'in', [user.id]), ('filter_field_id.board_id.audience_user_ids', 'in', [user.id]), ('filter_field_id.board_id.group_ids', 'in', user.all_group_ids.ids), '&amp;', ('filter_field_id.board_id.audience_user_ids', '=', False), ('filter_field_id.board_id.group_ids', '=', False)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_dashboard_filter_field_mapping_edit_v2" model="ir.rule">
+            <field name="name">Dashboard filterable field mapping: designers change it with the dashboard they own or edit</field>
+            <field name="model_id" ref="model_dashboard_filter_field_mapping"/>
+            <field name="groups" eval="[Command.link(ref('kx_dashboard_designer.group_dashboard_designer'))]"/>
+            <field name="domain_force">['|', ('filter_field_id.board_id.user_id', '=', user.id), ('filter_field_id.board_id.editor_ids', 'in', [user.id])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_dashboard_filter_field_mapping_admin_v2" model="ir.rule">
+            <field name="name">Dashboard filterable field mapping: administrators, every mapping</field>
+            <field name="model_id" ref="model_dashboard_filter_field_mapping"/>
+            <field name="groups" eval="[Command.link(ref('kx_dashboard_designer.group_dashboard_admin'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_dashboard_widget_drill_company_v2" model="ir.rule">
+            <field name="name">Dashboard drill-down level: follows its dashboard's company</field>
+            <field name="model_id" ref="model_dashboard_widget_drill"/>
+            <field name="domain_force">['|', ('widget_id.board_id.company_id', '=', False), ('widget_id.board_id.company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_dashboard_widget_drill_read_v2" model="ir.rule">
+            <field name="name">Dashboard drill-down level: readable with its dashboard</field>
+            <field name="model_id" ref="model_dashboard_widget_drill"/>
+            <field name="groups" eval="[Command.link(ref('base.group_user'))]"/>
+            <field name="domain_force">['|', '|', '|', '|', ('widget_id.board_id.user_id', '=', user.id), ('widget_id.board_id.editor_ids', 'in', [user.id]), ('widget_id.board_id.audience_user_ids', 'in', [user.id]), ('widget_id.board_id.group_ids', 'in', user.all_group_ids.ids), '&amp;', ('widget_id.board_id.audience_user_ids', '=', False), ('widget_id.board_id.group_ids', '=', False)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_dashboard_widget_drill_edit_v2" model="ir.rule">
+            <field name="name">Dashboard drill-down level: designers change it with the dashboard they own or edit</field>
+            <field name="model_id" ref="model_dashboard_widget_drill"/>
+            <field name="groups" eval="[Command.link(ref('kx_dashboard_designer.group_dashboard_designer'))]"/>
+            <field name="domain_force">['|', ('widget_id.board_id.user_id', '=', user.id), ('widget_id.board_id.editor_ids', 'in', [user.id])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_dashboard_widget_drill_admin_v2" model="ir.rule">
+            <field name="name">Dashboard drill-down level: administrators, every level</field>
+            <field name="model_id" ref="model_dashboard_widget_drill"/>
+            <field name="groups" eval="[Command.link(ref('kx_dashboard_designer.group_dashboard_admin'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <!--
+            The import screen keeps the file and its preview on a transient
+            record: each importer sees their own, as with every other wizard
+            a person fills in.
+        -->
+        <record id="rule_dashboard_import_wizard_own_v2" model="ir.rule">
+            <field name="name">Dashboard import: each importer their own</field>
+            <field name="model_id" ref="model_dashboard_import_wizard"/>
+            <field name="groups" eval="[Command.link(ref('kx_dashboard_designer.group_dashboard_designer'))]"/>
+            <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "name": "Contacts overview (1.0.0 export)",
+  "note": "Exported by kx_dashboard_designer 19.0.1.0.0",
+  "period": "this_year",
+  "refresh_interval": "300",
+  "menu_name": "Contacts overview",
+  "menu_sequence": 3,
+  "widgets": [
+    {
+      "name": "Contacts", "kind": "tile", "model": "res.partner",
+      "domain": "[('is_company', '=', False)]", "measure": "count",
+      "measure_field": false, "group_field": false, "group_interval": "month",
+      "sub_group_field": false, "date_field": "create_date", "period": "",
+      "compare": false, "limit": 12, "colour": "teal", "icon": "fa-users",
+      "click_through": true, "column": 0, "row": 0, "width": 3, "height": 4,
+      "columns": []
+    },
+    {
+      "name": "Contacts by type", "kind": "bar", "model": "res.partner",
+      "domain": "[]", "measure": "count", "measure_field": false,
+      "group_field": "type", "group_interval": "month", "sub_group_field": false,
+      "date_field": false, "period": "", "compare": false, "limit": 12,
+      "colour": "indigo", "icon": "", "click_through": true,
+      "column": 3, "row": 0, "width": 6, "height": 6, "columns": []
+    },
+    {
+      "name": "Latest contacts", "kind": "list", "model": "res.partner",
+      "domain": "[]", "measure": "count", "measure_field": false,
+      "group_field": false, "group_interval": "month", "sub_group_field": false,
+      "date_field": false, "period": "", "compare": false, "limit": 10,
+      "colour": "slate", "icon": "", "click_through": true,
+      "column": 9, "row": 0, "width": 3, "height": 6,
+      "columns": [
+        {"field": "name", "label": "Name", "sequence": 10},
+        {"field": "email", "label": "", "sequence": 20}
+      ]
+    }
+  ],
+  "filters": [
+    {"name": "Companies", "model": "res.partner",
+     "domain": "[('is_company', '=', True)]", "sequence": 10}
+  ]
+}

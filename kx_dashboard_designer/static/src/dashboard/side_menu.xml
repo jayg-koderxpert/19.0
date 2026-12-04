@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<!--
+    The side menu: a frosted pill carrying everything Odoo's top bar does -
+    the apps, this app's menus, the systray and the user menu. Folds down to
+    icons; the fold is remembered per browser.
+-->
+<t t-name="kx_dashboard_designer.DashboardSideMenu">
+    <aside class="o_kx_sidenav" t-att-class="{ 'o_kx_sidenav_collapsed': collapsed }">
+        <nav class="o_kx_sidenav_glass" aria-label="Main menu">
+
+            <div class="o_kx_sidenav_top">
+                <button type="button" class="o_kx_sidenav_toggle o_kx_sidenav_fold"
+                        t-on-click="toggle"
+                        t-att-title="collapsed ? 'Expand menu' : 'Collapse menu'"
+                        t-att-aria-expanded="collapsed ? 'false' : 'true'">
+                    <SideMenuIcon name="foldIcon"/>
+                </button>
+                <div class="o_kx_sidenav_brand" t-att-title="title">
+                    <t t-if="collapsed" t-esc="title[0]"/>
+                    <t t-else="" t-esc="title"/>
+                </div>
+                <!-- o_navbar_apps_menu: the class the top bar's apps button
+                     carries, so Odoo's own tour helpers find this one. -->
+                <div class="o_navbar_apps_menu o_kx_sidenav_apps_menu">
+                    <!-- Enterprise: its full-screen home menu, as the top bar opens. -->
+                    <button t-if="homeMenu" type="button" class="o_kx_sidenav_toggle o_kx_sidenav_apps"
+                            title="Apps" data-hotkey="h" t-on-click="openHomeMenu">
+                        <i class="oi oi-apps"/>
+                    </button>
+                    <Dropdown t-else="" position="dropdownPosition" menuClass="'o_kx_sidenav_menu'">
+                        <button type="button" class="o_kx_sidenav_toggle o_kx_sidenav_apps"
+                                title="Apps" data-hotkey="h">
+                            <i class="oi oi-apps"/>
+                        </button>
+                        <t t-set-slot="content">
+                            <DropdownItem t-foreach="apps" t-as="app" t-key="app.id"
+                                          class="{ o_app: true, focus: app === currentApp }"
+                                          onSelected="() => this.selectMenu(app)"
+                                          attrs="{ href: menuHref(app), 'data-menu-xmlid': app.xmlid }">
+                                <t t-esc="app.name"/>
+                            </DropdownItem>
+                        </t>
+                    </Dropdown>
+                </div>
+            </div>
+
+            <hr class="o_kx_sidenav_rule"/>
+
+            <SideUserMenu position="dropdownPosition"/>
+
+            <hr class="o_kx_sidenav_rule"/>
+
+            <div class="o_kx_sidenav_heading">MENU</div>
+
+            <ul class="o_kx_sidenav_items list-unstyled">
+                <li t-foreach="entries" t-as="entry" t-key="entry.key">
+                    <Dropdown t-if="entry.children.length" position="dropdownPosition"
+                              menuClass="'o_kx_sidenav_menu'">
+                        <button type="button" class="o_kx_sidenav_item" t-att-title="entry.name">
+                            <SideMenuIcon name="entry.icon"/>
+                            <span class="o_kx_sidenav_label text-truncate" t-esc="entry.name"/>
+                            <i class="fa fa-angle-right o_kx_sidenav_more ms-auto"/>
+                        </button>
+                        <t t-set-slot="content">
+                            <t t-foreach="entry.children" t-as="child" t-key="child.id">
+                                <div t-if="child.header" class="dropdown-header" t-esc="child.name"/>
+                                <DropdownItem t-else=""
+                                              onSelected="() => this.selectMenu(child.menu)"
+                                              attrs="{ href: menuHref(child.menu), 'data-menu-xmlid': child.menu.xmlid }">
+                                    <t t-esc="child.name"/>
+                                </DropdownItem>
+                            </t>
+                        </t>
+                    </Dropdown>
+                    <a t-else="" class="o_kx_sidenav_item"
+                       t-att-class="{ 'o_kx_active': isActive(entry) }"
+                       t-att-aria-current="isActive(entry) ? 'page' : false"
+                       t-att-href="menuHref(entry.menu)"
+                       t-att-title="entry.name"
+                       t-on-click.prevent="() => this.selectMenu(entry.menu)">
+                        <span class="o_kx_sidenav_icon_wrap">
+                            <SideMenuIcon name="entry.icon"/>
+                            <!-- The dashboard's theme colour, visible even folded to icons. -->
+                            <span t-if="entry.board" class="o_kx_dot" t-att-style="dotStyle(entry)" aria-hidden="true"/>
+                        </span>
+                        <span class="o_kx_sidenav_label text-truncate" t-esc="entry.name"/>
+                    </a>
+                </li>
+            </ul>
+
+            <hr class="o_kx_sidenav_rule"/>
+
+            <!-- The top bar's systray: chat, activities, company switcher...
+                 led by Odoo's search (menus, records, commands). -->
+            <div class="o_kx_sidenav_tray">
+                <button type="button" class="o_kx_sidenav_search" t-on-click="openSearch"
+                        title="Search (Ctrl+K)" aria-label="Search">
+                    <SideMenuIcon name="'search'"/>
+                </button>
+                <t t-foreach="trayItems" t-as="item" t-key="item.key">
+                    <ErrorHandler onError="(error) => this.handleItemError(error, item)">
+                        <t t-component="item.Component" t-props="item.props"/>
+                    </ErrorHandler>
+                </t>
+            </div>
+
+            <button type="button" class="o_kx_sidenav_item o_kx_sidenav_logout" title="Log Out"
+                    t-on-click="logOut">
+                <SideMenuIcon name="'logout'"/>
+                <span class="o_kx_sidenav_label">Log Out</span>
+            </button>
+        </nav>
+    </aside>
+</t>
+
+<t t-name="kx_dashboard_designer.SideUserMenu">
+    <div class="o_kx_sidenav_user">
+        <Dropdown position="props.position" menuClass="'o_kx_sidenav_menu'">
+            <button type="button" class="o_kx_sidenav_account" t-att-title="userName">
+                <span class="o_kx_sidenav_avatar_wrap">
+                    <img class="o_kx_sidenav_avatar" t-att-src="source" alt=""/>
+                    <span class="o_kx_sidenav_presence"/>
+                </span>
+                <span class="o_kx_sidenav_label o_kx_sidenav_account_text">
+                    <span class="o_kx_sidenav_account_name text-truncate" t-esc="userName"/>
+                    <span class="o_kx_sidenav_account_hint text-truncate">
+                        <t t-if="env.debug"><i class="fa fa-database me-1"/><t t-esc="dbName"/></t>
+                        <t t-else="">My Account</t>
+                    </span>
+                </span>
+            </button>
+            <t t-set-slot="content">
+                <t t-foreach="getElements()" t-as="element" t-key="element_index">
+                    <t t-if="!element.hide">
+                        <t t-if="element.type === 'component'" t-component="element.contentComponent"/>
+                        <DropdownItem
+                            t-if="element.type == 'item' || element.type == 'switch'"
+                            attrs="{ href: element.href, 'data-menu': element.id }"
+                            onSelected="element.callback">
+                            <div class="d-flex justify-content-between p-0 w-100">
+                                <t t-out="element.description"/>
+                                <CheckBox t-if="element.type == 'switch'"
+                                          value="element.isChecked"
+                                          className="'form-switch ms-2'"
+                                          onChange="element.callback"/>
+                            </div>
+                        </DropdownItem>
+                        <div t-if="element.type == 'separator'" role="separator" class="dropdown-divider"/>
+                    </t>
+                </t>
+            </t>
+        </Dropdown>
+    </div>
+</t>
+
+<t t-name="kx_dashboard_designer.SideMenuIcon">
+    <svg class="o_kx_icon" viewBox="0 0 24 24" width="24" height="24" fill="none"
+         stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+         stroke-linejoin="round" aria-hidden="true">
+        <t t-foreach="shapes" t-as="shape" t-key="shape_index">
+            <path t-if="shape.path" t-att-d="shape.path"/>
+            <rect t-elif="shape.rect" t-att-x="shape.rect.x" t-att-y="shape.rect.y"
+                  t-att-width="shape.rect.width" t-att-height="shape.rect.height"
+                  t-att-rx="shape.rect.rx"/>
+            <circle t-elif="shape.circle" t-att-cx="shape.circle.cx"
+                    t-att-cy="shape.circle.cy" t-att-r="shape.circle.r"/>
+        </t>
+    </svg>
+</t>
+
+<!--
+    Appearance: the dashboard on screen by default, or every dashboard. Native
+    radio groups, so the arrow keys move within each group.
+-->
+<t t-name="kx_dashboard_designer.AppearancePanel">
+    <div class="o_kx_appearance">
+        <div class="o_kx_appearance_backdrop" t-on-click="props.close"/>
+        <section class="o_kx_appearance_panel o_kx_glass" t-ref="panel"
+                 role="dialog" aria-modal="true" aria-labelledby="o_kx_appearance_title">
+
+            <header class="o_kx_appearance_head">
+                <h2 id="o_kx_appearance_title" class="text-truncate">
+                    Appearance: <t t-esc="title"/>
+                </h2>
+                <button type="button" class="o_kx_round" t-on-click="props.close"
+                        aria-label="Close" title="Close (Esc)">
+                    <i class="fa fa-times"/>
+                </button>
+            </header>
+
+            <!-- Which settings the controls below change. -->
+            <fieldset t-if="hasBoard" class="o_kx_appearance_group">
+                <legend>Applies to</legend>
+                <div class="o_kx_segmented o_kx_segmented_2">
+                    <label class="o_kx_choice">
+                        <input type="radio" class="o_kx_choice_input" name="o_kx_scope" value="board"
+                               t-att-checked="ui.scope === 'board'"
+                               t-on-change="() => this.setScope('board')"/>
+                        <span class="o_kx_choice_face">This dashboard only</span>
+                    </label>
+                    <label class="o_kx_choice">
+                        <input type="radio" class="o_kx_choice_input" name="o_kx_scope" value="all"
+                               t-att-checked="ui.scope === 'all'"
+                               t-on-change="() => this.setScope('all')"/>
+                        <span class="o_kx_choice_face">All dashboards</span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <!-- "All dashboards": shown here, saved only once confirmed. -->
+            <div t-if="ui.scope === 'all' and stagedFields.length" class="o_kx_glass o_kx_appearance_confirm" role="alert">
+                <p class="mb-2">
+                    Use this <t t-esc="stagedFields.join(', ')"/> for every dashboard?
+                    <t t-if="stagedOverriding">
+                        <t t-esc="stagedOverriding"/> dashboard<t t-if="stagedOverriding !== 1">s</t>
+                        with their own will follow it instead.
+                    </t>
+                </p>
+                <div class="d-flex gap-2">
+                    <button type="button" class="o_kx_pill o_kx_on" t-on-click="applyToAll">Apply to all dashboards</button>
+                    <button type="button" class="o_kx_pill" t-on-click="discardStaged">Cancel</button>
+                </div>
+            </div>
+
+            <!-- A close-up of the colours on screen. -->
+            <div class="o_kx_appearance_preview o_kx_glass" aria-hidden="true">
+                <div class="o_kx_preview_label">Preview</div>
+                <div class="o_kx_preview_value">17.7k</div>
+                <div class="o_kx_preview_muted">Sum of total, this year</div>
+                <div class="o_kx_preview_bars">
+                    <span class="o_kx_preview_bar_1"/>
+                    <span class="o_kx_preview_bar_2"/>
+                    <span class="o_kx_preview_bar_3"/>
+                    <span class="o_kx_preview_bar_4"/>
+                    <span class="o_kx_preview_bar_5"/>
+                </div>
+                <span class="o_kx_pill o_kx_on o_kx_preview_pill">Active filter</span>
+            </div>
+
+            <fieldset class="o_kx_appearance_group">
+                <legend>
+                    Style
+                    <t t-call="kx_dashboard_designer.AppearanceOrigin"><t t-set="field" t-value="'style'"/></t>
+                </legend>
+                <div class="o_kx_style_buttons">
+                    <button type="button" class="o_kx_pill o_kx_glass_toggle o_kx_style_glass"
+                            t-att-class="{ 'o_kx_on': style === 'glass' }"
+                            t-att-aria-pressed="style === 'glass' ? 'true' : 'false'"
+                            t-on-click="toggleGlass">
+                        <SideMenuIcon name="'glass'"/>
+                        Glass theme
+                    </button>
+                    <button type="button" class="o_kx_pill o_kx_glass_toggle o_kx_style_kx"
+                            t-att-class="{ 'o_kx_on': style === 'kx' }"
+                            t-att-aria-pressed="style === 'kx' ? 'true' : 'false'"
+                            t-on-click="toggleKx">
+                        <SideMenuIcon name="'kx'"/>
+                        KX theme
+                    </button>
+                </div>
+                <p t-if="style === 'glass'" class="o_kx_appearance_hint">
+                    Clear glass on deep navy, with its own colours. Turn it off to use
+                    the theme colour and mode below again.
+                </p>
+                <p t-elif="style === 'kx'" class="o_kx_appearance_hint">
+                    White cards on soft grey, a dark header with a magenta glow, with its
+                    own colours. Turn it off to use the theme colour and mode below again.
+                </p>
+            </fieldset>
+
+            <fieldset class="o_kx_appearance_group">
+                <legend>
+                    Menu position
+                    <t t-call="kx_dashboard_designer.AppearanceOrigin"><t t-set="field" t-value="'navPosition'"/></t>
+                </legend>
+                <div class="o_kx_segmented">
+                    <label t-foreach="layout.positions" t-as="position" t-key="position.key"
+                           class="o_kx_choice">
+                        <input type="radio" class="o_kx_choice_input" name="o_kx_nav"
+                               t-att-value="position.key"
+                               t-att-checked="settings.navPosition === position.key"
+                               t-on-change="() => this.change({ navPosition: position.key })"/>
+                        <span class="o_kx_choice_face">
+                            <SideMenuIcon name="'nav_' + position.key"/>
+                            <t t-esc="position.label"/>
+                        </span>
+                    </label>
+                </div>
+                <p t-if="appearance.isMobile" class="o_kx_appearance_hint">
+                    On a screen this narrow the menu is a bar along the bottom.
+                </p>
+            </fieldset>
+
+            <fieldset class="o_kx_appearance_group" t-att-disabled="!!style"
+                      t-att-class="{ 'o_kx_appearance_off': !!style }">
+                <legend>
+                    Theme colour
+                    <t t-call="kx_dashboard_designer.AppearanceOrigin"><t t-set="field" t-value="'themeColor'"/></t>
+                </legend>
+                <div class="o_kx_colour_row">
+                    <label class="o_kx_colour_swatch" title="Pick a colour">
+                        <input type="color" t-att-value="colour"
+                               t-on-input="onPickerInput" t-on-change="onPickerChange"
+                               aria-label="Theme colour"/>
+                    </label>
+                    <input type="text" class="o_kx_colour_hex" maxlength="7"
+                           spellcheck="false" autocomplete="off"
+                           aria-label="Theme colour as hex"
+                           t-att-aria-invalid="ui.invalid ? 'true' : 'false'"
+                           t-att-value="hexValue"
+                           t-on-input="onHexInput" t-on-change="onHexChange"/>
+                </div>
+                <p t-if="ui.invalid" class="o_kx_appearance_hint o_kx_colour_error" role="status">
+                    Not a colour: use # and six hex digits, like #2f6bff.
+                </p>
+                <label class="o_kx_hue">
+                    <span>Hue</span>
+                    <input type="range" min="0" max="359" step="1"
+                           t-att-value="hue"
+                           t-on-input="onHueInput" t-on-change="onHueChange"
+                           aria-label="Hue"/>
+                </label>
+            </fieldset>
+
+            <fieldset class="o_kx_appearance_group" t-att-disabled="!!style"
+                      t-att-class="{ 'o_kx_appearance_off': !!style }">
+                <legend>
+                    Mode
+                    <t t-call="kx_dashboard_designer.AppearanceOrigin"><t t-set="field" t-value="'mode'"/></t>
+                </legend>
+                <div class="o_kx_segmented">
+                    <label t-foreach="modes" t-as="mode" t-key="mode.key" class="o_kx_choice">
+                        <input type="radio" class="o_kx_choice_input" name="o_kx_mode"
+                               t-att-value="mode.key"
+                               t-att-checked="settings.mode === mode.key"
+                               t-on-change="() => this.change({ mode: mode.key })"/>
+                        <span class="o_kx_choice_face" t-esc="mode.label"/>
+                    </label>
+                </div>
+            </fieldset>
+
+            <fieldset class="o_kx_appearance_group">
+                <legend>Side menu <span class="o_kx_origin">all dashboards</span></legend>
+                <label class="o_kx_switch">
+                    <input type="checkbox" role="switch"
+                           t-att-checked="appearance.defaults.navCollapsed"
+                           t-att-disabled="!isVertical"
+                           t-on-change="(ev) => this.layout.setCollapsed(ev.target.checked)"/>
+                    <span>Icons only</span>
+                </label>
+                <p t-if="!isVertical" class="o_kx_appearance_hint">
+                    Applies when the menu is on the left or right.
+                </p>
+            </fieldset>
+
+            <footer class="o_kx_appearance_foot">
+                <t t-if="ui.confirmReset">
+                    <span class="o_kx_appearance_hint me-auto" role="alert">
+                        Reset every dashboard and the defaults?
+                    </span>
+                    <button type="button" class="o_kx_pill o_kx_on" t-on-click="resetEverything">Reset</button>
+                    <button type="button" class="o_kx_pill" t-on-click="() => this.ui.confirmReset = false">Cancel</button>
+                </t>
+                <t t-else="">
+                    <button t-if="hasBoard" type="button" class="o_kx_pill"
+                            t-att-disabled="!hasOwnSettings"
+                            t-on-click="resetThisDashboard">
+                        Reset this dashboard
+                    </button>
+                    <button type="button" class="o_kx_pill" t-on-click="() => this.ui.confirmReset = true">
+                        Reset everything
+                    </button>
+                </t>
+            </footer>
+        </section>
+    </div>
+</t>
+
+<!-- Beside a setting: this dashboard's own value, or the default it follows. -->
+<t t-name="kx_dashboard_designer.AppearanceOrigin">
+    <t t-if="ui.scope === 'all'"><span class="o_kx_origin">all dashboards</span></t>
+    <t t-elif="isOwn(field)"><span class="o_kx_origin o_kx_origin_own">this dashboard</span></t>
+    <t t-else=""><span class="o_kx_origin">default</span></t>
+</t>
+
+</templates>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Alerts and scheduled reports (1.1.15) are personal: an alert belongs
+        to the person it notifies; a schedule to whoever set it up, and its
+        recipients may see it. Dashboard administrators see and manage all.
+        The figures themselves are always read as the person who gets them.
+    -->
+    <data>
+        <record id="rule_dashboard_alert_own" model="ir.rule">
+            <field name="name">Dashboard alert: the person it notifies</field>
+            <field name="model_id" ref="model_dashboard_alert"/>
+            <field name="groups" eval="[Command.link(ref('base.group_user'))]"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+        </record>
+        <record id="rule_dashboard_alert_admin" model="ir.rule">
+            <field name="name">Dashboard alert: administrators, all</field>
+            <field name="model_id" ref="model_dashboard_alert"/>
+            <field name="groups" eval="[Command.link(ref('group_dashboard_admin'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <record id="rule_dashboard_schedule_read" model="ir.rule">
+            <field name="name">Dashboard schedule: its author and its recipients may see it</field>
+            <field name="model_id" ref="model_dashboard_schedule"/>
+            <field name="groups" eval="[Command.link(ref('base.group_user'))]"/>
+            <field name="domain_force">['|', ('create_uid', '=', user.id), ('user_ids', 'in', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_dashboard_schedule_change" model="ir.rule">
+            <field name="name">Dashboard schedule: its author may change it</field>
+            <field name="model_id" ref="model_dashboard_schedule"/>
+            <field name="groups" eval="[Command.link(ref('base.group_user'))]"/>
+            <field name="domain_force">[('create_uid', '=', user.id)]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_dashboard_schedule_admin" model="ir.rule">
+            <field name="name">Dashboard schedule: administrators, all</field>
+            <field name="model_id" ref="model_dashboard_schedule"/>
+            <field name="groups" eval="[Command.link(ref('group_dashboard_admin'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+    </data>
+</odoo>
