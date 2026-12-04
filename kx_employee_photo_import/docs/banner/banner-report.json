@@ -1,0 +1,45 @@
+{
+ "gap_before_ms": 3900,
+ "gap_after_ms": 800,
+ "trimmed_frames": [
+  85,
+  86,
+  100
+ ],
+ "total_ms": 34400,
+ "frames": 462,
+ "seconds": 25.1,
+ "edited_frames": 283,
+ "spliced_frames": 179,
+ "mb": 7.0,
+ "colours": 256,
+ "lossy": 26,
+ "worst_frame": 144,
+ "worst_max_error": 30,
+ "worst_mean_error": 2.93557,
+ "max_error_histogram": {
+  "0": 179,
+  "18": 1,
+  "20": 1,
+  "21": 4,
+  "22": 26,
+  "24": 38,
+  "25": 171,
+  "26": 34,
+  "27": 2,
+  "30": 6
+ },
+ "cross_epoch_patches": 43,
+ "logo_source": "logo.png (single block - used as is)",
+ "feature_titles": [
+  "ZIP of named photos",
+  "Four ways to match",
+  "Check before Apply",
+  "Chosen photos kept",
+  "Restore previous photos",
+  "Spreadsheet plus ZIP",
+  "Photos checked by content",
+  "Guarded web and folder",
+  "A record of every run"
+ ]
+}

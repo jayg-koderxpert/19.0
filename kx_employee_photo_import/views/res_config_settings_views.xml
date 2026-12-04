@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_employee_photo_import" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.employee.photo.import</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='employees_setting_container']" position="after">
+                <block title="Employee Photo Import" name="employee_photo_import_setting_container">
+                    <setting id="employee_photo_web_setting" string="Photos from Web Addresses"
+                             help="HR administrators may list https web addresses in a photo spreadsheet. Addresses inside your own network are always refused.">
+                        <field name="employee_photo_allow_web"/>
+                        <div class="content-group mt-2" invisible="not employee_photo_allow_web">
+                            <div class="row">
+                                <label for="employee_photo_allowed_hosts" class="col-lg-5 o_light_label"/>
+                                <field name="employee_photo_allowed_hosts" placeholder="any public host"/>
+                            </div>
+                            <div class="row">
+                                <label for="employee_photo_max_web" class="col-lg-5 o_light_label"/>
+                                <field name="employee_photo_max_web" class="w-25"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="employee_photo_size_setting" string="Maximum Photo Size"
+                             help="Larger photos are refused, whatever their source (1 to 20 MB).">
+                        <field name="employee_photo_max_mb" class="w-25"/><span> MB</span>
+                    </setting>
+                    <setting id="employee_photo_folder_setting" string="Server Photo Folder"
+                             help="Set by the server operator in the server configuration file only (option employee_photo_import_folder). When set, HR administrators may name files inside it in a photo spreadsheet.">
+                        <field name="employee_photo_folder" readonly="1"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

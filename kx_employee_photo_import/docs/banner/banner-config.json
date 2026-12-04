@@ -1,0 +1,51 @@
+{
+ "_comment": "Inputs for build_banner.py. Every module is this file with different paths and content; the script is shared.",
+ "module": "kx_employee_photo_import",
+ "display_name": "Employee Photo Import",
+ "_display_name_source": "__manifest__.py 'name'",
+ "reference_gif": "/home/nikunj/Documents/workspace/.claude/skills/kx-banner-logo-kit/assets/banner-reference.gif",
+ "geometry": "banner-geometry.json",
+ "report": "banner-report.json",
+ "logo_png": "logo.png",
+ "output_gif": "banner-full.gif",
+ "backup_gif": "banner.gif.bak",
+ "_features_source": "listing-content.json features[].title / [].icon",
+ "features": [
+  {
+   "title": "ZIP of named photos",
+   "glyph": "../../static/description/images/art/feature-01-zip.svg"
+  },
+  {
+   "title": "Four ways to match",
+   "glyph": "../../static/description/images/art/feature-02-match.svg"
+  },
+  {
+   "title": "Check before Apply",
+   "glyph": "../../static/description/images/art/feature-03-check.svg"
+  },
+  {
+   "title": "Chosen photos kept",
+   "glyph": "../../static/description/images/art/feature-04-keep.svg"
+  },
+  {
+   "title": "Restore previous photos",
+   "glyph": "../../static/description/images/art/feature-05-undo.svg"
+  },
+  {
+   "title": "Spreadsheet plus ZIP",
+   "glyph": "../../static/description/images/art/feature-06-sheet.svg"
+  },
+  {
+   "title": "Photos checked by content",
+   "glyph": "../../static/description/images/art/feature-07-verify.svg"
+  },
+  {
+   "title": "Guarded web and folder",
+   "glyph": "../../static/description/images/art/feature-08-guarded.svg"
+  },
+  {
+   "title": "A record of every run",
+   "glyph": "../../static/description/images/art/feature-09-audit.svg"
+  }
+ ]
+}

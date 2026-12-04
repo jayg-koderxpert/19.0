@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hr_employee_photo_import_view_list" model="ir.ui.view">
+        <field name="name">hr.employee.photo.import.list</field>
+        <field name="model">hr.employee.photo.import</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'restored'">
+                <field name="name"/>
+                <field name="create_date" string="Date"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="source"/>
+                <field name="match_key"/>
+                <field name="line_count" string="Photos" optional="show"/>
+                <field name="ready_count" optional="show"/>
+                <field name="problem_count" decoration-danger="problem_count > 0" optional="show"/>
+                <field name="applied_count" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'checked'"
+                       decoration-success="state == 'applied'"
+                       decoration-muted="state == 'restored'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_employee_photo_import_view_search" model="ir.ui.view">
+        <field name="name">hr.employee.photo.import.search</field>
+        <field name="model">hr.employee.photo.import</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="line_ids" string="Employee" filter_domain="[('line_ids.employee_id', 'ilike', self)]"/>
+                <filter name="filter_mine" string="My Imports" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="filter_checked" string="Checked" domain="[('state', '=', 'checked')]"/>
+                <filter name="filter_applied" string="Applied" domain="[('state', '=', 'applied')]"/>
+                <separator/>
+                <filter name="filter_problems" string="With Problems" domain="[('problem_count', '>', 0)]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_source" string="Photo Source" context="{'group_by': 'source'}"/>
+                    <filter name="group_user" string="Created By" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="hr_employee_photo_import_view_form" model="ir.ui.view">
+        <field name="name">hr.employee.photo.import.form</field>
+        <field name="model">hr.employee.photo.import</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_check" type="object" string="Check" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_apply" type="object" string="Apply" class="btn-primary"
+                            invisible="state != 'checked' or ready_count == 0"
+                            confirm="Write the photos of all Ready lines to the employees? You can undo it later with Restore Previous Photos."/>
+                    <button name="action_check" type="object" string="Check Again"
+                            invisible="state != 'checked'"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
+                            invisible="state != 'checked'"/>
+                    <button name="action_restore" type="object" string="Restore Previous Photos"
+                            invisible="state != 'applied'"
+                            confirm="Put back the photo each employee had before this import? Photos changed since the import are left as they are."/>
+                    <button name="action_download_template" type="object" string="Download Template"
+                            invisible="state not in ('draft', 'checked') or source == 'zip'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,checked,applied"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_photo_cards" type="object" class="oe_stat_button" icon="fa-th"
+                                invisible="line_count == 0">
+                            <field name="line_count" widget="statinfo" string="Photo Cards"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <field name="allowed_sources" invisible="1"/>
+                    <group>
+                        <group string="What to Import">
+                            <field name="source" widget="filterable_selection"
+                                   options="{'whitelist_fname': 'allowed_sources'}"
+                                   readonly="state != 'draft'"/>
+                            <field name="zip_file" filename="zip_filename"
+                                   invisible="source not in ('zip', 'sheet_zip')"
+                                   readonly="state != 'draft'"/>
+                            <field name="zip_filename" invisible="1"/>
+                            <field name="sheet_file" filename="sheet_filename"
+                                   invisible="source == 'zip'"
+                                   readonly="state != 'draft'"/>
+                            <field name="sheet_filename" invisible="1"/>
+                        </group>
+                        <group string="How to Match">
+                            <field name="match_key" readonly="state != 'draft'"/>
+                            <field name="only_missing" readonly="state != 'draft'"/>
+                            <field name="include_archived" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info mb-2" role="status" invisible="state != 'draft' or source != 'zip'">
+                        Name each photo after the employee detail chosen in <b>Match Employees By</b>,
+                        e.g. <code>041000123.jpg</code> or <code>Ana Lopez.png</code>. Folders inside the ZIP are fine.
+                    </div>
+                    <div class="alert alert-info mb-2" role="status" invisible="state != 'draft' or source == 'zip'">
+                        Row 1 is a header. Column 1: the employee detail chosen in <b>Match Employees By</b>.
+                        Column 2: the photo. <b>Download Template</b> gives a ready-made file.
+                    </div>
+                    <div class="alert alert-warning mb-2" role="status" invisible="state != 'draft' or source != 'sheet_url'">
+                        Only <code>https</code> addresses of public hosts are downloaded (and only the allowed hosts,
+                        if your system administrator set a list). Addresses inside your own network are refused.
+                    </div>
+                    <div class="alert alert-warning mb-2" role="status" invisible="state != 'draft' or source != 'sheet_folder'">
+                        Column 2 names a file inside the photo folder your server operator set up,
+                        e.g. <code>badge-day-2026/041000123.jpg</code>. Nothing outside that folder can be read.
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 mb-3" invisible="state == 'draft'">
+                        <span class="badge rounded-pill text-bg-success fs-6">
+                            <field name="ready_count" class="d-inline"/> ready
+                        </span>
+                        <span class="badge rounded-pill text-bg-danger fs-6">
+                            <field name="problem_count" class="d-inline"/> problems
+                        </span>
+                        <span class="badge rounded-pill text-bg-warning fs-6">
+                            <field name="skipped_count" class="d-inline"/> already with a photo
+                        </span>
+                        <span class="badge rounded-pill text-bg-primary fs-6" invisible="state not in ('applied', 'restored')">
+                            <field name="applied_count" class="d-inline"/> applied
+                        </span>
+                        <span class="badge rounded-pill text-bg-secondary fs-6" invisible="state != 'restored'">
+                            <field name="restored_count" class="d-inline"/> restored
+                        </span>
+                    </div>
+                    <notebook>
+                        <page string="Photos" name="lines">
+                            <field name="line_ids" readonly="1">
+                                <list create="0" delete="0"
+                                      decoration-success="status in ('ready', 'applied')"
+                                      decoration-danger="status in ('no_match', 'several', 'duplicate', 'invalid')"
+                                      decoration-muted="status in ('has_photo', 'restored')">
+                                    <field name="preview" widget="image" options="{'size': [40, 40]}" string=" "/>
+                                    <field name="source_ref"/>
+                                    <field name="row_number" column_invisible="parent.source == 'zip'"/>
+                                    <field name="key_value"/>
+                                    <field name="employee_id"/>
+                                    <field name="status" widget="badge"
+                                           decoration-success="status in ('ready', 'applied')"
+                                           decoration-danger="status in ('no_match', 'several', 'duplicate', 'invalid')"
+                                           decoration-info="status == 'restored'"
+                                           decoration-warning="status == 'has_photo'"/>
+                                    <field name="message"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Problems" name="problems" invisible="problem_count == 0">
+                            <field name="problem_line_ids" readonly="1">
+                                <list create="0" delete="0"
+                                      decoration-success="status in ('ready', 'applied')"
+                                      decoration-danger="status in ('no_match', 'several', 'duplicate', 'invalid')"
+                                      decoration-muted="status in ('has_photo', 'restored')">
+                                    <field name="preview" widget="image" options="{'size': [40, 40]}" string=" "/>
+                                    <field name="source_ref"/>
+                                    <field name="row_number" column_invisible="parent.source == 'zip'"/>
+                                    <field name="key_value"/>
+                                    <field name="employee_id"/>
+                                    <field name="status" widget="badge"
+                                           decoration-success="status in ('ready', 'applied')"
+                                           decoration-danger="status in ('no_match', 'several', 'duplicate', 'invalid')"
+                                           decoration-info="status == 'restored'"
+                                           decoration-warning="status == 'has_photo'"/>
+                                    <field name="message"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="History" name="history">
+                            <group>
+                                <group>
+                                    <field name="user_id" widget="many2one_avatar_user"/>
+                                    <field name="create_date" string="Created On"/>
+                                    <field name="company_id" groups="base.group_multi_company"/>
+                                </group>
+                                <group>
+                                    <field name="checked_by_id" widget="many2one_avatar_user" invisible="not checked_by_id"/>
+                                    <field name="checked_on" invisible="not checked_on"/>
+                                    <field name="applied_by_id" widget="many2one_avatar_user" invisible="not applied_by_id"/>
+                                    <field name="applied_on" invisible="not applied_on"/>
+                                    <field name="restored_by_id" widget="many2one_avatar_user" invisible="not restored_by_id"/>
+                                    <field name="restored_on" invisible="not restored_on"/>
+                                </group>
+                            </group>
+                            <p class="text-muted" invisible="state not in ('applied', 'restored')">
+                                Deleting an applied or restored import removes this record and the possibility
+                                to undo it; only HR administrators can do it.
+                            </p>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_employee_photo_import_action" model="ir.actions.act_window">
+        <field name="name">Photo Imports</field>
+        <field name="res_model">hr.employee.photo.import</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="hr_employee_photo_import_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Put photos on your employees in one go</p>
+            <p>Upload a ZIP of photos named after badge IDs, work emails or names (or a spreadsheet),
+               check which photo goes to which employee, then apply. Every import can be undone.</p>
+        </field>
+    </record>
+
+</odoo>

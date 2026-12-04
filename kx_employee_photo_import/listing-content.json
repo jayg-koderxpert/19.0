@@ -1,0 +1,204 @@
+{
+  "app_name": "Employee Photo Import",
+  "hero": {
+    "chip": "Photo",
+    "title": "Import for Employees",
+    "art": "/kx_employee_photo_import/static/description/images/art/hero.svg"
+  },
+  "overview": {
+    "text": "puts photos on the right employees in one run. Upload a ZIP of pictures named after the badge ID, identification number, work email or name, or a spreadsheet that lists them, check the preview of who gets which photo, then apply it, and undo the whole run if the wrong folder was used.",
+    "media": "/kx_employee_photo_import/static/description/images/overview.gif"
+  },
+  "why": {
+    "headline": "Why it matters for HR teams",
+    "body": "Badge-photo day, a move to Odoo or a photographer's folder of four hundred pictures usually means opening every employee form one by one. A generic import can only match on database IDs and writes blind. Employee Photo Import matches the details HR already has, shows every photo next to its employee before anything is written and keeps the previous photos for an undo.",
+    "art": "/kx_employee_photo_import/static/description/images/art/why.svg",
+    "cards": [
+      {
+        "icon": "/kx_employee_photo_import/static/description/images/art/why-01-right-face.svg",
+        "title": "The right face",
+        "body": "A photo is used only when exactly one employee matches; twins, duplicates and archived staff are flagged."
+      },
+      {
+        "icon": "/kx_employee_photo_import/static/description/images/art/why-02-preview.svg",
+        "title": "See it before it happens",
+        "body": "Every photo is listed with its thumbnail, employee and status; nothing is written until you click Apply."
+      },
+      {
+        "icon": "/kx_employee_photo_import/static/description/images/art/why-03-undo.svg",
+        "title": "One click to undo",
+        "body": "Restore Previous Photos puts the old pictures back and leaves alone photos changed since."
+      }
+    ]
+  },
+  "features": [
+    {
+      "icon": "/kx_employee_photo_import/static/description/images/art/feature-01-zip.svg",
+      "title": "ZIP of named photos",
+      "body": "Name each picture after the employee, e.g. 041000123.jpg or Ana Lopez.png; folders inside the ZIP are fine."
+    },
+    {
+      "icon": "/kx_employee_photo_import/static/description/images/art/feature-02-match.svg",
+      "title": "Four ways to match",
+      "body": "Badge ID, Identification No, Work Email or Employee Name, one key per import, exactly one match."
+    },
+    {
+      "icon": "/kx_employee_photo_import/static/description/images/art/feature-03-check.svg",
+      "title": "Check before Apply",
+      "body": "One line per photo with thumbnail, employee, status and a plain reason; problems on their own tab."
+    },
+    {
+      "icon": "/kx_employee_photo_import/static/description/images/art/feature-04-keep.svg",
+      "title": "Chosen photos kept",
+      "body": "By default only employees without a photo get one; the generated initials avatar counts as none."
+    },
+    {
+      "icon": "/kx_employee_photo_import/static/description/images/art/feature-05-undo.svg",
+      "title": "Restore previous photos",
+      "body": "Each run keeps the old photos, so the whole run can be undone later."
+    },
+    {
+      "icon": "/kx_employee_photo_import/static/description/images/art/feature-06-sheet.svg",
+      "title": "Spreadsheet plus ZIP",
+      "body": "An .xlsx, .xls or .csv lists the key and the file name in the ZIP; Download Template gives the layout."
+    },
+    {
+      "icon": "/kx_employee_photo_import/static/description/images/art/feature-07-verify.svg",
+      "title": "Photos checked by content",
+      "body": "JPEG, PNG and WebP only, with size and resolution limits; SVG files and ZIP bombs are refused."
+    },
+    {
+      "icon": "/kx_employee_photo_import/static/description/images/art/feature-08-guarded.svg",
+      "title": "Guarded web and folder",
+      "body": "Off by default, HR administrators only: public https addresses, or a folder set by the server operator."
+    },
+    {
+      "icon": "/kx_employee_photo_import/static/description/images/art/feature-09-audit.svg",
+      "title": "A record of every run",
+      "body": "Who checked and applied it, counters, chatter, and a log note on each employee who got a photo."
+    }
+  ],
+  "walkthrough": {
+    "chip": "How this module works",
+    "slides": [
+      {
+        "screen": "/kx_employee_photo_import/static/description/images/screens/officer-01-employee-action.png",
+        "title": "Start where HR already works",
+        "body": "HR officers find Import Photos in the Actions menu of the employee list, and Photo Imports in the Employees top bar. Users without HR rights see neither."
+      },
+      {
+        "screen": "/kx_employee_photo_import/static/description/images/screens/officer-02-new-import.png",
+        "title": "Choose the source and the key",
+        "body": "An HR officer can use a ZIP of photos or a spreadsheet with a ZIP. Match by Badge ID, Identification No, Work Email or Employee Name; by default employees who already have a photo keep it."
+      },
+      {
+        "screen": "/kx_employee_photo_import/static/description/images/screens/officer-03-checked.png",
+        "title": "Check shows every photo",
+        "body": "badge_day_2026.zip after Check: 4 ready, 7 problems and 1 employee who already has a photo. Each line shows the thumbnail, the key, the matched employee and the reason. Nothing is written yet."
+      },
+      {
+        "screen": "/kx_employee_photo_import/static/description/images/screens/officer-04-problems.png",
+        "title": "Problems in plain words",
+        "body": "The Problems tab lists only the lines that will not be used: an archived employee, unknown badge IDs, two photos for Gustav Nyberg, a GIF and a text file."
+      },
+      {
+        "screen": "/kx_employee_photo_import/static/description/images/screens/officer-05-photo-cards.png",
+        "title": "Photo cards for a visual check",
+        "body": "The Photo Cards button shows every picture next to the employee it will go to, so a wrong face stands out before Apply."
+      },
+      {
+        "screen": "/kx_employee_photo_import/static/description/images/screens/officer-06-log-note.png",
+        "title": "Applied, with a note",
+        "body": "After Apply, Joy Mensah has her new photo and a log note naming the import PHOTO/2026/0001, so anyone can see where it came from."
+      },
+      {
+        "screen": "/kx_employee_photo_import/static/description/images/screens/hradmin-07-restored.png",
+        "title": "Undo a whole run",
+        "body": "PHOTO/2026/0004 matched by name was applied by mistake, then undone with Restore Previous Photos. The two Sam Riveras were never touched: several employees have that name."
+      },
+      {
+        "screen": "/kx_employee_photo_import/static/description/images/screens/officer2-spreadsheet-zip.png",
+        "title": "A spreadsheet with a ZIP",
+        "body": "A photographer's list matched by Work Email: each line keeps its row number, and a file missing from the ZIP is reported on its own line."
+      },
+      {
+        "screen": "/kx_employee_photo_import/static/description/images/screens/hradmin-08-all-imports.png",
+        "title": "Every import, kept",
+        "body": "HR administrators see every import of their companies with source, key, counts and status. HR officers see only their own."
+      },
+      {
+        "screen": "/kx_employee_photo_import/static/description/images/screens/sysadmin-09-settings.png",
+        "title": "Risky sources stay off",
+        "body": "Only a system administrator can allow web addresses, limit them to named hosts and set the photo size limit. The server folder can only be set in the server configuration file."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "icon": "/kx_employee_photo_import/static/description/images/art/benefit-01-faces.svg",
+      "title": "A face on every record",
+      "body": "Hundreds of employee photos in one run instead of one form at a time."
+    },
+    {
+      "icon": "/kx_employee_photo_import/static/description/images/art/benefit-02-right-person.svg",
+      "title": "No wrong faces",
+      "body": "Ambiguous names and duplicate files are stopped before Apply, never guessed."
+    },
+    {
+      "icon": "/kx_employee_photo_import/static/description/images/art/benefit-03-reversible.svg",
+      "title": "Mistakes are reversible",
+      "body": "A wrong folder costs one click on Restore Previous Photos, not an afternoon."
+    },
+    {
+      "icon": "/kx_employee_photo_import/static/description/images/art/benefit-04-safe.svg",
+      "title": "Safe for your server",
+      "body": "No file path or internal address is ever read unless an administrator allowed it."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which Odoo apps does this module need?",
+      "a": "Only Employees. It works on Community and Enterprise."
+    },
+    {
+      "q": "Which Odoo versions are supported?",
+      "a": "Odoo 19.0."
+    },
+    {
+      "q": "Does it work on Odoo Online, Odoo.sh and On-Premise?",
+      "a": "It is a standard module with no external service, so it runs wherever third-party modules can be installed: Odoo.sh and On-Premise."
+    },
+    {
+      "q": "How do I name the photos in the ZIP?",
+      "a": "After the employee detail chosen in Match Employees By, for example 041000123.jpg for a badge ID or Ana Lopez.png for a name. Folders inside the ZIP are fine."
+    },
+    {
+      "q": "Does it create employees?",
+      "a": "No. It puts photos on employees who already exist. Create employees with Odoo's own import first."
+    },
+    {
+      "q": "What if two employees have the same name?",
+      "a": "That photo is not used and the line says why. Match by Badge ID or Work Email instead."
+    },
+    {
+      "q": "Will it overwrite photos people chose themselves?",
+      "a": "Not by default: Only Employees Without a Photo is ticked, and the initials avatar Odoo generates counts as no photo. Untick it to replace photos; the old ones are kept for Restore Previous Photos."
+    },
+    {
+      "q": "Can I undo an import?",
+      "a": "Yes. Restore Previous Photos puts every previous photo back, except where someone changed the photo after the import; those lines are left alone and reported."
+    },
+    {
+      "q": "Which files are accepted?",
+      "a": "Photos in JPEG, PNG or WebP, 5 MB each by default. Spreadsheets in .xlsx, .xls or .csv. Up to 2,000 photos per import."
+    },
+    {
+      "q": "Who can import photos?",
+      "a": "HR Officers and HR Administrators. Officers see only their own imports and can use ZIP uploads; no new access group is added."
+    },
+    {
+      "q": "Can photos come from web addresses or a server folder?",
+      "a": "Yes, for HR Administrators, once allowed: web addresses by a system administrator (https, public hosts only), the folder by the server operator in the configuration file."
+    }
+  ]
+}
