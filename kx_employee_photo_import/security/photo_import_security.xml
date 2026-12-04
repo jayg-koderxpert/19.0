@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- HR officers work on the photo imports they created. The uploaded ZIP and
+         spreadsheet, the previews and the previous photos are attachments of
+         these records, so these rules also decide who may download them. -->
+    <record id="photo_import_rule_officer_own" model="ir.rule">
+        <field name="name">Employee photo import: officers see their own</field>
+        <field name="model_id" ref="model_hr_employee_photo_import"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+    </record>
+
+    <record id="photo_import_rule_admin_all" model="ir.rule">
+        <field name="name">Employee photo import: HR administrators see all</field>
+        <field name="model_id" ref="model_hr_employee_photo_import"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('hr.group_hr_manager'))]"/>
+    </record>
+
+    <record id="photo_import_rule_company" model="ir.rule">
+        <field name="name">Employee photo import: allowed companies</field>
+        <field name="model_id" ref="model_hr_employee_photo_import"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="photo_import_line_rule_officer_own" model="ir.rule">
+        <field name="name">Employee photo import line: officers see their own</field>
+        <field name="model_id" ref="model_hr_employee_photo_import_line"/>
+        <field name="domain_force">[('import_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+    </record>
+
+    <record id="photo_import_line_rule_admin_all" model="ir.rule">
+        <field name="name">Employee photo import line: HR administrators see all</field>
+        <field name="model_id" ref="model_hr_employee_photo_import_line"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('hr.group_hr_manager'))]"/>
+    </record>
+
+    <record id="photo_import_line_rule_company" model="ir.rule">
+        <field name="name">Employee photo import line: allowed companies</field>
+        <field name="model_id" ref="model_hr_employee_photo_import_line"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+</odoo>

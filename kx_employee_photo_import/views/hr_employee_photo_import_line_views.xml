@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hr_employee_photo_import_line_view_list" model="ir.ui.view">
+        <field name="name">hr.employee.photo.import.line.list</field>
+        <field name="model">hr.employee.photo.import.line</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" edit="0"
+                  decoration-success="status in ('ready', 'applied')"
+                  decoration-danger="status in ('no_match', 'several', 'duplicate', 'invalid')"
+                  decoration-muted="status in ('has_photo', 'restored')">
+                <field name="preview" widget="image" options="{'size': [40, 40]}" string=" "/>
+                <field name="source_ref"/>
+                <field name="row_number" optional="show"/>
+                <field name="key_value"/>
+                <field name="employee_id"/>
+                <field name="status" widget="badge"
+                       decoration-success="status in ('ready', 'applied')"
+                       decoration-danger="status in ('no_match', 'several', 'duplicate', 'invalid')"
+                       decoration-info="status == 'restored'"
+                       decoration-warning="status == 'has_photo'"/>
+                <field name="message"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_employee_photo_import_line_view_kanban" model="ir.ui.view">
+        <field name="name">hr.employee.photo.import.line.kanban</field>
+        <field name="model">hr.employee.photo.import.line</field>
+        <field name="arch" type="xml">
+            <kanban create="0" delete="0" class="o_kanban_mobile">
+                <field name="preview"/>
+                <templates>
+                    <t t-name="card" class="flex-row">
+                        <aside class="o_kanban_aside_full me-2">
+                            <field name="preview" widget="image" alt="Photo"
+                                   options="{'size': [96, 96], 'img_class': 'object-fit-cover rounded'}"/>
+                        </aside>
+                        <main class="ms-1">
+                            <field name="employee_id" class="fw-bold fs-5"/>
+                            <span t-if="!record.employee_id.raw_value" class="fw-bold fs-5 text-muted">No employee</span>
+                            <field name="source_ref" class="text-muted small text-break"/>
+                            <div>
+                                <field name="status" widget="badge"
+                                       decoration-success="status in ('ready', 'applied')"
+                                       decoration-danger="status in ('no_match', 'several', 'duplicate', 'invalid')"
+                                       decoration-info="status == 'restored'"
+                                       decoration-warning="status == 'has_photo'"/>
+                            </div>
+                            <field name="message" class="small"/>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="hr_employee_photo_import_line_view_form" model="ir.ui.view">
+        <field name="name">hr.employee.photo.import.line.form</field>
+        <field name="model">hr.employee.photo.import.line</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <field name="preview" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h2><field name="source_ref"/></h2>
+                        <field name="status" widget="badge"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="import_id"/>
+                            <field name="row_number" invisible="not row_number"/>
+                            <field name="key_value"/>
+                        </group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="message"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_employee_photo_import_line_view_search" model="ir.ui.view">
+        <field name="name">hr.employee.photo.import.line.search</field>
+        <field name="model">hr.employee.photo.import.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="key_value"/>
+                <field name="source_ref"/>
+                <filter name="filter_ready" string="Ready" domain="[('status', '=', 'ready')]"/>
+                <filter name="filter_problems" string="Problems"
+                        domain="[('status', 'in', ('no_match', 'several', 'duplicate', 'invalid'))]"/>
+                <filter name="filter_has_photo" string="Already Had a Photo" domain="[('status', '=', 'has_photo')]"/>
+                <filter name="filter_applied" string="Applied" domain="[('status', '=', 'applied')]"/>
+                <group>
+                    <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="hr_employee_photo_import_line_action" model="ir.actions.act_window">
+        <field name="name">Photos</field>
+        <field name="res_model">hr.employee.photo.import.line</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="hr_employee_photo_import_line_view_search"/>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No photos yet</p>
+            <p>Click Check on a photo import to read its photos.</p>
+        </field>
+    </record>
+
+</odoo>

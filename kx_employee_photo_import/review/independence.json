@@ -1,0 +1,561 @@
+{
+  "schema": "kx-independence/1",
+  "target_series": "19.0",
+  "verdict": "CLEAR",
+  "vendor": {
+    "root": "/home/nikunj/Documents/workspace/All Modules/Mdarj-b5492e9a4f6cc4a0e31d7b09ce76f1e9bd1bb99f/17 new just code/odoo_import_employee_image",
+    "module_dir": "odoo_import_employee_image",
+    "manifest_file": "__manifest__.py",
+    "name": "Import Employee Images from Excel (from Path and URL)",
+    "author": "Probuse Consulting Service Pvt. Ltd.",
+    "license": "Other proprietary",
+    "version": "6.2.1",
+    "depends": [
+      "hr"
+    ],
+    "odoo_series": "6.2",
+    "odoo_series_evidence": "manifest version key '6.2.1'",
+    "odoo_series_confidence": "declared",
+    "source_files": 7,
+    "source_lines": 250,
+    "models": [
+      "import.employee.template"
+    ],
+    "inherits": [],
+    "field_count": 2,
+    "method_count": 1,
+    "version_hits": [
+      {
+        "rule": "py_api_one_multi",
+        "file": "wizard/import_employee_image_xls.py",
+        "lines": [
+          29
+        ],
+        "count": 1,
+        "removed_in": "13.0",
+        "severity": "error",
+        "note": "@api.one / @api.multi were removed in 13.0"
+      }
+    ],
+    "security_counts": {
+      "sudo": 1,
+      "t_raw": 0,
+      "raw_sql_format": 0,
+      "hardcoded_secret": 0,
+      "bare_except": 5
+    }
+  },
+  "kx": {
+    "root": "/home/nikunj/Documents/workspace/kx_custom_v19/v19_hr_migrated/kx_employee_photo_import",
+    "module_dir": "kx_employee_photo_import",
+    "manifest_file": "__manifest__.py",
+    "name": "Employee Photo Import",
+    "author": "KoderXpert Technologies Private Limited",
+    "license": "OPL-1",
+    "version": "19.0.1.0.0",
+    "depends": [
+      "hr"
+    ],
+    "odoo_series": "19.0",
+    "odoo_series_evidence": "manifest version key '19.0.1.0.0'",
+    "odoo_series_confidence": "declared",
+    "source_files": 29,
+    "source_lines": 3410,
+    "models": [
+      "hr.employee.photo.import",
+      "hr.employee.photo.import.line"
+    ],
+    "inherits": [
+      "mail.thread",
+      "res.config.settings"
+    ],
+    "field_count": 47,
+    "method_count": 153,
+    "version_hits": [],
+    "security_counts": {
+      "sudo": 5,
+      "t_raw": 0,
+      "raw_sql_format": 0,
+      "hardcoded_secret": 0,
+      "bare_except": 0
+    }
+  },
+  "version_skew": {
+    "vendor_series": "6.2",
+    "kx_series": "19.0",
+    "skew": true,
+    "vendor_evidence": "manifest version key '6.2.1'",
+    "vendor_era_hits": [
+      {
+        "rule": "py_api_one_multi",
+        "file": "wizard/import_employee_image_xls.py",
+        "lines": [
+          29
+        ],
+        "count": 1,
+        "removed_in": "13.0",
+        "severity": "error",
+        "note": "@api.one / @api.multi were removed in 13.0"
+      }
+    ],
+    "kx_era_errors": [],
+    "kx_era_verify": []
+  },
+  "identifier_overlap": {
+    "models": [],
+    "fields": [],
+    "methods": [],
+    "classes": [],
+    "xml_ids": [],
+    "templates": [],
+    "xml_fields": [],
+    "csv_ids": [],
+    "selectors": [],
+    "field_defs": []
+  },
+  "inherited_models_shared": [],
+  "file_path_overlap": [],
+  "string_overlap": [],
+  "string_overlap_count": 0,
+  "comment_overlap": [],
+  "comment_overlap_count": 0,
+  "csv_label_overlap": [],
+  "asset_hash_overlap": [],
+  "near_duplicates": {
+    "verbatim": [
+      {
+        "kind": "verbatim",
+        "kx_file": "views/hr_employee_photo_import_views.xml",
+        "vendor_file": "wizard/import_employee_image_xls_view.xml",
+        "containment": 0.213,
+        "jaccard": 0.024,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            27,
+            30
+          ],
+          [
+            50,
+            53
+          ],
+          [
+            74,
+            74
+          ],
+          [
+            100,
+            100
+          ],
+          [
+            178,
+            178
+          ],
+          [
+            182,
+            183
+          ],
+          [
+            190,
+            190
+          ],
+          [
+            201,
+            201
+          ],
+          [
+            205,
+            206
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            14
+          ],
+          [
+            18,
+            21
+          ],
+          [
+            25,
+            26
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/hr_employee_views.xml",
+        "vendor_file": "wizard/import_employee_image_xls_view.xml",
+        "containment": 0.185,
+        "jaccard": 0.075,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            26,
+            29
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/hr_employee_photo_import_line_views.xml",
+        "vendor_file": "wizard/import_employee_image_xls_view.xml",
+        "containment": 0.176,
+        "jaccard": 0.04,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            27,
+            30
+          ],
+          [
+            59,
+            61
+          ],
+          [
+            69,
+            69
+          ],
+          [
+            74,
+            77
+          ],
+          [
+            81,
+            81
+          ],
+          [
+            85,
+            88
+          ],
+          [
+            106,
+            106
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            14
+          ],
+          [
+            21,
+            21
+          ],
+          [
+            25,
+            26
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/res_config_settings_views.xml",
+        "vendor_file": "wizard/import_employee_image_xls_view.xml",
+        "containment": 0.102,
+        "jaccard": 0.043,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            25,
+            25
+          ]
+        ]
+      }
+    ],
+    "structural": [
+      {
+        "kind": "structural",
+        "kx_file": "views/hr_employee_photo_import_views.xml",
+        "vendor_file": "wizard/import_employee_image_xls_view.xml",
+        "containment": 0.566,
+        "jaccard": 0.086,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            18
+          ],
+          [
+            27,
+            33
+          ],
+          [
+            50,
+            58
+          ],
+          [
+            74,
+            74
+          ],
+          [
+            100,
+            100
+          ],
+          [
+            121,
+            133
+          ],
+          [
+            137,
+            137
+          ],
+          [
+            143,
+            147
+          ],
+          [
+            152,
+            153
+          ],
+          [
+            163,
+            167
+          ],
+          [
+            172,
+            173
+          ],
+          [
+            177,
+            184
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            14
+          ],
+          [
+            18,
+            21
+          ],
+          [
+            25,
+            30
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "views/hr_employee_photo_import_line_views.xml",
+        "vendor_file": "wizard/import_employee_image_xls_view.xml",
+        "containment": 0.47,
+        "jaccard": 0.121,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            21,
+            22
+          ],
+          [
+            27,
+            32
+          ],
+          [
+            39,
+            39
+          ],
+          [
+            50,
+            50
+          ],
+          [
+            58,
+            77
+          ],
+          [
+            81,
+            81
+          ],
+          [
+            85,
+            92
+          ],
+          [
+            105,
+            109
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            14
+          ],
+          [
+            18,
+            21
+          ],
+          [
+            25,
+            30
+          ]
+        ]
+      }
+    ]
+  },
+  "convergence_control": {
+    "structural_similarity_to_vendor": 0.344,
+    "baselines": [
+      {
+        "addon": "maintenance",
+        "similarity": 0.212
+      },
+      {
+        "addon": "fleet",
+        "similarity": 0.196
+      },
+      {
+        "addon": "lunch",
+        "similarity": 0.146
+      },
+      {
+        "addon": "sale_margin",
+        "similarity": 0.292
+      }
+    ],
+    "baseline_max": 0.292,
+    "lift": 1.18,
+    "missing_baselines": [],
+    "common_vocabulary_size": 2319
+  },
+  "kx_identifier_leaks": [],
+  "gates": [
+    {
+      "id": "G1",
+      "title": "Module technical name is kx_<feature>",
+      "status": "PASS",
+      "detail": "directory is 'kx_employee_photo_import'"
+    },
+    {
+      "id": "G2",
+      "title": "No kx/ks fragment inside identifiers or file names",
+      "status": "PASS",
+      "detail": "0 leaked identifier(s)"
+    },
+    {
+      "id": "G3",
+      "title": "No non-standard identifier shared with the vendor",
+      "status": "PASS",
+      "detail": "none"
+    },
+    {
+      "id": "G4",
+      "title": "No non-skeleton file path shared with the vendor",
+      "status": "PASS",
+      "detail": "0 shared path(s)"
+    },
+    {
+      "id": "G5",
+      "title": "No user-facing string survives verbatim",
+      "status": "PASS",
+      "detail": "0 shared string(s)"
+    },
+    {
+      "id": "G6",
+      "title": "No comment survives verbatim",
+      "status": "PASS",
+      "detail": "0 shared comment(s)"
+    },
+    {
+      "id": "G7",
+      "title": "No asset shares a content hash with the vendor",
+      "status": "PASS",
+      "detail": "0 identical asset(s)"
+    },
+    {
+      "id": "G8",
+      "title": "No file pair above the verbatim near-duplicate band",
+      "status": "PASS",
+      "detail": "0 pair(s) >= 0.25, 4 flagged for review (unrelated-addon control: 2 - see references/plagiarism.md 12.1, this gate still has no usable control and a G8-only BLOCKED is unproven)"
+    },
+    {
+      "id": "G9",
+      "title": "Structural similarity is no higher than to unrelated addons",
+      "status": "PASS",
+      "detail": "vendor 0.344 vs control max 0.292 (lift 1.18, limit 1.60)"
+    },
+    {
+      "id": "G10",
+      "title": "No vendor-era Odoo syntax survives in the kx module",
+      "status": "PASS",
+      "detail": "0 error-severity hit(s); 0 to verify against 19.0 source"
+    },
+    {
+      "id": "G11",
+      "title": "kx manifest targets 19.0 with license and author set",
+      "status": "PASS",
+      "detail": "version='19.0.1.0.0' license='OPL-1' author='KoderXpert Technologies Private Limited'"
+    }
+  ],
+  "thresholds": {
+    "k_gram": 9,
+    "window": 4,
+    "verbatim_investigate": 0.1,
+    "verbatim_high": 0.25,
+    "structural_investigate": 0.35,
+    "structural_high": 0.6,
+    "lift_high": 1.6
+  }
+}

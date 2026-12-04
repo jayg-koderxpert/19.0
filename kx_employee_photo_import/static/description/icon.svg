@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  kx_employee_photo_import - original app icon.
+  A fan of portrait photos dropping onto employee cards in one go:
+  bulk photos, each matched to one person.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>Employee Photo Import</title>
+  <rect x="4" y="4" width="120" height="120" rx="27" ry="27" fill="#2f4a8a"/>
+  <!-- photo behind -->
+  <rect x="18" y="26" width="50" height="60" rx="6" ry="6" fill="#c9d6f2" transform="rotate(-10 43 56)"/>
+  <!-- front photo with a portrait -->
+  <rect x="34" y="20" width="54" height="66" rx="7" ry="7" fill="#ffffff"/>
+  <rect x="40" y="26" width="42" height="42" rx="4" ry="4" fill="#dfe7f7"/>
+  <circle cx="61" cy="42" r="9" fill="#2f4a8a"/>
+  <path d="M45 68 C45 57 52 52 61 52 C70 52 77 57 77 68 Z" fill="#2f4a8a"/>
+  <rect x="42" y="74" width="38" height="5" rx="2.5" fill="#2f4a8a"/>
+  <!-- the import badge -->
+  <circle cx="90" cy="90" r="24" fill="#f2a33a" stroke="#2f4a8a" stroke-width="5"/>
+  <path d="M90 76 V95 M81 87 L90 96 L99 87" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M79 98 V103 H101 V98" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

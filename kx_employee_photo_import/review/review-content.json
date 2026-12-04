@@ -1,0 +1,363 @@
+{
+ "module": {
+  "kx": "kx_employee_photo_import",
+  "vendor": "odoo_import_employee_image",
+  "reviewer": "Claude (HR batch 2 stage-3 agent) for Nikunj L, KoderXpert",
+  "date": "2026-10-22",
+  "vendor_series_resolved": "legacy (12.0/13.0-era code kept installable up to 17.0)",
+  "vendor_series_confidence": "resolved by the reviewer: the manifest version 6.2.1 is the vendor's own release number, not an Odoo series (section 2)"
+ },
+ "summary": "The vendor module (Probuse, \"Import Employee Images from Excel (from Path and URL)\", manifest version 6.2.1, Other proprietary, 49 EUR, from the \"17 new just code\" pool) is one pop-up of about 120 lines of Python: an .xls/.xlsx upload read by fixed column position with xlrd and a create/update switch. Create makes one employee per row; update finds employees by identification number or else by name and writes the photo to every match. The photo cell is fetched as a web address when it merely contains \"http\", otherwise opened as a file path on the server, with no limit, type check or report; failures are swallowed and a failed fetch can blank the existing photo. kx_employee_photo_import is a 19.0 rebuild from a written specification and deliberately narrower in one way: it never creates employees. It keeps every photo import as a record (Draft > Checked > Applied > Restored) with a preview line per photo (thumbnail, matched employee, status, reason), takes a ZIP of photos named by key or a spreadsheet + ZIP, matches by Badge ID, Identification No, Work Email or Employee Name with an exactly-one-match rule, leaves chosen photos alone by default, writes only on Apply, logs a note on each employee, and can restore the previous photos. Photos are verified by content; web addresses and a server folder exist only as switched-off, HR-administrator-only sources with SSRF and path-confinement controls. The modules share no model, field, XML id, method, file path, string, comment or asset (G3-G7 PASS), no file pair reaches the near-duplicate band (G8 PASS, top pair 0.213), structural lift is 1.18 against a 1.60 limit (G9 PASS) and no vendor-era syntax survives (G10 PASS). Scanner verdict CLEAR; reviewer conclusion CLEAR.",
+ "process": {
+  "source_opened": "2026-10-14 (stage 1, separate agent)",
+  "source_opened_note": "read once for extraction into dev_docs/kx_employee_photo_import/spec.md, SECURITY_NOTES.md and ENHANCEMENT_IDEAS.md (prose only; spec.md section 0 records that no code, labels, identifiers, menu names, help texts or column layouts were transcribed)",
+  "source_closed": "2026-10-14",
+  "source_closed_note": "closed after the three documents were written. Stage 2 (build, tests, docs, 2026-10-22) ran as a different agent from the three documents only and did not open, list or grep the vendor directory (MIGRATION_RUN_LOG.md stage-2 entry, TESTING_LOG header). The vendor directory was reopened only by this stage-3 agent, after the build was frozen, for the scan and to describe vendor behaviour - no module code was changed afterwards",
+  "spec_files": [
+   "dev_docs/kx_employee_photo_import/spec.md",
+   "dev_docs/kx_employee_photo_import/SECURITY_NOTES.md",
+   "dev_docs/kx_employee_photo_import/ENHANCEMENT_IDEAS.md"
+  ],
+  "notes": "Vendor series: the scan reads the manifest version \"6.2.1\" as the series \"6.2\"; it is the vendor's own release number. Evidence of the era (spec.md section 0): a commented-out @api.multi marked for 13.0 (the scan's one era hit, wizard/import_employee_image_xls.py:29), the 13.0+ image_1920 field, and xlrd-only reading although .xlsx is claimed (xlrd 2.x reads .xls only). Conclusion: a 12.0/13.0-era module carried forward to 17.0 without functional change. Baselines for the convergence control: Odoo 19 core maintenance, fleet, lunch and sale_margin - unrelated to HR photos, not base, not a kx_ module, not from the same vendor."
+ },
+ "version_migration": [
+  {
+   "area": "Spreadsheet reading",
+   "before": "xlrd.open_workbook on the upload (xlrd 2.x reads .xls only)",
+   "after": "openpyxl for .xlsx, xlrd for .xls, csv module for .csv (utils/spreadsheet.py read_rows, line 94); declared in external_dependencies",
+   "reason": "xlrd 2.x in the Odoo 19 environment no longer opens .xlsx (spec.md section 9). base_import's reader was not used because it drops blank rows and so loses the real row numbers every line message cites (TESTING_LOG section 5)"
+  },
+  {
+   "area": "Identification number",
+   "before": "searched directly on hr.employee",
+   "after": "searched through hr.employee, which reaches the current hr.version (identification_id moved there in 19.0); _employee_domain (models/hr_employee_photo_import.py line 440)",
+   "reason": "Odoo 19 moved identity fields to hr.version (spec.md section 9)"
+  },
+  {
+   "area": "Generated avatar",
+   "before": "n/a (image_1920 empty when no photo)",
+   "after": "an SVG initials avatar in image_1920 counts as \"no photo\" (_employee_has_photo, models/hr_employee_photo_import.py line 498)",
+   "reason": "Odoo 19 auto-generates an SVG avatar for new employees (spec.md section 9)"
+  },
+  {
+   "area": "Image pipeline",
+   "before": "any bytes written to the photo field",
+   "after": "WebP decoded on demand and stored as JPEG/PNG; JPEG end-of-image marker required (utils/photo_checks.py _prepare_webp line 98, _jpeg_is_complete 116, _webp_to_storable 124)",
+   "reason": "Odoo 19 pre-loads only some Pillow plugins and sets LOAD_TRUNCATED_IMAGES globally; core does not resize WebP (TESTING_LOG section 4 rows 2-3)"
+  },
+  {
+   "area": "Views, groups, constraints",
+   "before": "form pop-up with oe_highlight/btn-default, menu under the HR root, access for hr.group_hr_manager",
+   "after": "<list>/<kanban>/<form> with <chatter/>, inline invisible/readonly expressions, group_ids on the action binding (views/hr_employee_views.xml line 12), access for hr.group_hr_user plus record rules",
+   "reason": "19.0 view grammar and res.groups privilege shape"
+  },
+  {
+   "area": "Settings",
+   "before": "none",
+   "after": "res.config.settings fields backed by ir.config_parameter keys, read with one read-only sudo() (_get_policy, models/hr_employee_photo_import.py line 110); server folder from odoo.tools.config",
+   "reason": "HR users may not read system parameters in 19.0; the folder key must not be editable from the database (SECURITY_NOTES \"Justified sudo()\", Part 2 section B)"
+  }
+ ],
+ "version_migration_notes": {},
+ "parity": [
+  {
+   "capability": "Photos from a spreadsheet",
+   "vendor": "xls/xlsx, three fixed columns (name, identification no, path or URL)",
+   "kx": "Spreadsheet + ZIP (.xlsx, .xls, .csv): key column + file name in the uploaded ZIP; header row skipped, blank rows skipped, real row numbers kept",
+   "status": "replaced",
+   "note": "models/hr_employee_photo_import.py _read_sheet (line 328), _read_candidates (338); utils/spreadsheet.py read_rows (94)"
+  },
+  {
+   "capability": "Update existing employees' photos",
+   "vendor": "match by identification number, else by name; photo written to every match",
+   "kx": "one key per run (Badge ID, Identification No, Work Email, Employee Name); a photo is used only with exactly one match; duplicates and archived-only matches reported",
+   "status": "improved",
+   "note": "models/hr_employee_photo_import.py _employee_domain (440), _match_lines (445)"
+  },
+  {
+   "capability": "Create employees with a photo",
+   "vendor": "create mode makes one employee per row",
+   "kx": "not carried over: core import and kx_employee_import create employees (spec.md section 11)",
+   "status": "dropped",
+   "note": "no create path in models/hr_employee_photo_import.py"
+  },
+  {
+   "capability": "Photo from a web address",
+   "vendor": "any cell containing \"http\" fetched with a generic opener, no limits",
+   "kx": "Spreadsheet with web addresses: off by default, HR administrators only once a system administrator enables it; https:443 only, public IPs only, pinned connection, re-validated redirects, size and time caps, optional host allow-list",
+   "status": "improved",
+   "note": "utils/web_fetch.py parse_address (48), is_public_ip (89), PinnedHTTPSConnection (140), fetch_photo (210); models/hr_employee_photo_import.py _permitted_sources (132)"
+  },
+  {
+   "capability": "Photo from a server file path",
+   "vendor": "any other cell opened as a path on the server",
+   "kx": "arbitrary paths removed; optional drop folder defined only in the server configuration file, real-path confinement, HR administrators only",
+   "status": "replaced",
+   "note": "utils/photo_folder.py configured_folder (25), _is_safe_relative_name (37), read_from_folder (47)"
+  },
+  {
+   "capability": "Result",
+   "vendor": "employee list filtered to the touched records",
+   "kx": "after Apply the employees who got a photo open in a kanban; the run keeps counters and its line list",
+   "status": "parity",
+   "note": "models/hr_employee_photo_import.py action_apply (523)"
+  },
+  {
+   "capability": "Who may import",
+   "vendor": "access line for HR managers, menu shown to HR officers (officers get an access error)",
+   "kx": "HR officers (upload sources, own runs) and HR administrators (all runs; risky sources when enabled); checked in Python on create/write/Check/Apply",
+   "status": "improved",
+   "note": "security/ir.model.access.csv; security/photo_import_security.xml; models/hr_employee_photo_import.py _check_source_permitted (145), create (213), write (223)"
+  },
+  {
+   "capability": "Sample files",
+   "vendor": "two static .xls samples (plus office lock files) shipped in the module",
+   "kx": "not carried over as files; Download Template builds a two-column sheet headed after the chosen key and source, key column as text",
+   "status": "dropped",
+   "note": "models/hr_employee_photo_import.py action_download_template (621); utils/spreadsheet.py build_template (118)"
+  },
+  {
+   "capability": "ZIP of photos named by key",
+   "vendor": "none",
+   "kx": "default source; file name without extension is the key; folders and OS clutter ignored; read in memory",
+   "status": "new",
+   "note": "utils/photo_archive.py PhotoArchive (32), _is_clutter (47), find (63)"
+  },
+  {
+   "capability": "Preview before writing",
+   "vendor": "none (writes immediately)",
+   "kx": "Check builds one line per photo with thumbnail, employee, status and message; Problems tab; Photo Cards kanban",
+   "status": "new",
+   "note": "models/hr_employee_photo_import.py action_check (296), _create_lines (408), action_open_photo_cards (632)"
+  },
+  {
+   "capability": "Undo",
+   "vendor": "none",
+   "kx": "Restore Previous Photos; photos changed after the run are left alone and listed",
+   "status": "new",
+   "note": "models/hr_employee_photo_import.py action_restore (582), _checksum (512)"
+  }
+ ],
+ "enhancements": [
+  {
+   "title": "Exactly-one-match rule",
+   "detail": "A key matching several employees, or several photos for one employee, is reported and not applied; an archived-only match gets a hint to include archived employees.",
+   "evidence": "models/hr_employee_photo_import.py _match_lines (line 445); tests/test_import_runs.py test_zip_statuses_cover_every_edge_case, test_other_match_keys"
+  },
+  {
+   "title": "Chosen photos left alone",
+   "detail": "Only Employees Without a Photo (default) treats the generated SVG avatar as no photo and is re-checked at Apply time.",
+   "evidence": "models/hr_employee_photo_import.py _employee_has_photo (498), action_apply (523); tests test_photo_added_between_check_and_apply_is_not_overwritten"
+  },
+  {
+   "title": "Photos verified by content",
+   "detail": "JPEG, PNG, WebP sniffed from bytes; byte cap (1-20 MB, default 5) and 25 Mpx header check before decoding; truncated JPEG and SVG refused.",
+   "evidence": "utils/photo_checks.py check_photo (line 46), MAX_PIXELS (25), is_markup_image (40); tests/test_photo_checks.py"
+  },
+  {
+   "title": "Safe web fetching",
+   "detail": "https on 443 only, every resolved and connected address public (incl. mapped/NAT64/6to4), connection pinned to the vetted IP with SNI, up to 3 redirects each re-checked, streamed byte cap, timeouts, honest User-Agent, proxies ignored, generic messages.",
+   "evidence": "utils/web_fetch.py lines 32-231; tests/test_web_fetch.py (11 tests)"
+  },
+  {
+   "title": "Plain-language reasons on every line",
+   "detail": "Nothing is swallowed: each refused photo says why, the run chatter records Check, Apply and Restore counts.",
+   "evidence": "models/hr_employee_photo_import.py _rejection_message (247), _archive_refusal (273), _sheet_refusal (282), message_post (311, 569, 610)"
+  }
+ ],
+ "new_features": [
+  {
+   "title": "ZIP of photos named by key",
+   "detail": "The usual hand-over from a photographer or badge system, with no spreadsheet; ZIP bombs, nested and encrypted archives refused.",
+   "evidence": "utils/photo_archive.py (MAX_ENTRIES 11, MAX_TOTAL_SIZE 13, MAX_RATIO 15, read 80); tests/test_archive_and_folder.py"
+  },
+  {
+   "title": "Kept photo import record with Check / Apply / Restore",
+   "detail": "Sequence PHOTO/YYYY/NNNN, Draft > Checked > Applied > Restored, who checked/applied/restored and when, chatter.",
+   "evidence": "models/hr_employee_photo_import.py fields 100-103, action_check (296), action_apply (523), action_restore (582), action_reset_draft (613)"
+  },
+  {
+   "title": "Log note on each employee",
+   "detail": "\"Photo replaced by the photo import <reference>\" on every employee written.",
+   "evidence": "models/hr_employee_photo_import.py line 566"
+  },
+  {
+   "title": "Import Photos from the employee list",
+   "detail": "Actions menu entry on the employee list and kanban for HR officers.",
+   "evidence": "views/hr_employee_views.xml lines 4-13"
+  },
+  {
+   "title": "Template download",
+   "detail": "Two columns headed after the chosen key and source, one example row, key column formatted as text so leading zeros survive.",
+   "evidence": "models/hr_employee_photo_import.py _template_headings (182), action_download_template (621); utils/spreadsheet.py build_template (118)"
+  },
+  {
+   "title": "Private runs and files",
+   "detail": "Officers see only their own runs; the uploaded ZIP, spreadsheet, previews and previous photos are attachments governed by those rules (HTTP download test).",
+   "evidence": "security/photo_import_security.xml lines 7-46; tests/test_tours.py test_uploaded_files_and_photos_cannot_be_downloaded_by_colleagues (line 70)"
+  },
+  {
+   "title": "Settings for the risky sources",
+   "detail": "Photos from Web Addresses switch, Allowed Web Hosts, Web Addresses per Import, Maximum Photo Size; Server Photo Folder shown read-only.",
+   "evidence": "models/res_config_settings.py (lines 17-55); views/res_config_settings_views.xml"
+  }
+ ],
+ "residual_similarity": [
+  {
+   "item": "G8 investigate band (not a FAIL) - four KX view files vs the vendor wizard view, containment 0.102-0.213",
+   "why_unavoidable": "Below the 0.25 near-duplicate band. The shared shingles are the XML declaration, the <odoo> root, a view record's name/model/arch lines and the window-action fields (name, res_model, view_mode) that every Odoo XML file carries. The scanner's own unrelated-addon control flagged 2 pairs of the same kind against the four core baselines. The KX views are 117-217 lines with list, kanban, search and form views, notebooks and counters; the vendor's is a 34-line pop-up with two fields."
+  },
+  {
+   "item": "G9 - structural similarity 0.344 vs control max 0.292 (lift 1.18 < 1.60, PASS)",
+   "why_unavoidable": "Both are Odoo modules over hr.employee with views and an access file; the vendor is 250 lines, almost all Odoo boilerplate."
+  },
+  {
+   "item": "Carried over by design (spec.md section 10)",
+   "why_unavoidable": "A spreadsheet with a key column and a photo column, header row skipped; optional web and server-side sources; opening the touched employees at the end. These are behaviours, re-specified in prose and rebuilt around safety; no wording, identifier or layout was taken."
+  }
+ ],
+ "security_deltas": [
+  {
+   "issue": "S1: any non-URL cell opened as a path on the server (arbitrary local file read, existence oracle)",
+   "kx": "paths removed; optional operator-defined drop folder, real-path confinement, one message for every failure, HR administrators only"
+  },
+  {
+   "issue": "S2: SSRF - \"http\" anywhere in the cell, generic opener with file/ftp/data schemes, internal addresses and redirects followed",
+   "kx": "strict https:443 parsing, public addresses only for every resolution and the connected peer, pinned connection, redirects re-validated, off by default"
+  },
+  {
+   "issue": "S3: no timeout or size cap",
+   "kx": "connect/read timeouts, streamed byte cap with Content-Length pre-check, per-run address cap (1-500, default 100)"
+  },
+  {
+   "issue": "S4: any bytes written as the photo",
+   "kx": "content sniffing, JPEG/PNG/WebP only, pixel cap, SVG refused"
+  },
+  {
+   "issue": "S5: a failed download blanks the existing photo; errors swallowed",
+   "kx": "only Ready lines are written; previous photo kept; Restore Previous Photos"
+  },
+  {
+   "issue": "S6: update by name writes every namesake; numeric IDs read as 1023.0",
+   "kx": "exactly-one-match rule; whole-number cells normalised; template key column as text"
+  },
+  {
+   "issue": "S7: menu for officers, access for managers only; no rule on who may use web/server sources",
+   "kx": "officers: upload sources; administrators: risky sources only when separately enabled; enforced in Python on create/write/Check/Apply"
+  },
+  {
+   "issue": "S8: silent failures",
+   "kx": "status and message per line, Problems tab, run chatter"
+  },
+  {
+   "issue": "S9: no row limit, one transaction",
+   "kx": "2,000 lines per run; Check and Apply separated; line creation batched"
+  },
+  {
+   "issue": "S10: spoofed browser User-Agent",
+   "kx": "fixed honest User-Agent naming Odoo (utils/web_fetch.py line 34)"
+  },
+  {
+   "issue": "S11: create mode duplicates employees and crashes on a blank name",
+   "kx": "not applicable: the module does not create employees"
+  },
+  {
+   "issue": "S12/S13: undeclared reader dependency; editor backups and office lock files in the package",
+   "kx": "openpyxl/xlrd/xlsxwriter declared in external_dependencies; no backup or lock files in the KX package"
+  },
+  {
+   "issue": "sudo() in the KX build",
+   "kx": "exactly one, read-only: _get_policy reads the four named ir.config_parameter keys (models/hr_employee_photo_import.py line 114); employee search, photo write, notes and run/line records all run as the user"
+  }
+ ],
+ "screenshots": [
+  {
+   "key": "officer-01-employee-action",
+   "caption": "Employee list > Actions > Import Photos (HR officer); Photo Imports in the top bar",
+   "after": "../static/description/images/screens/officer-01-employee-action.png",
+   "before": null,
+   "before_missing_reason": "the vendor module has no Odoo series of its own (manifest version 6.2.1, a commented-out @api.multi removed in 13.0, xlrd-only reading) and there is no 17.0 server with it on this machine; it would not install on 19.0. No vendor marketing image was substituted.",
+   "note": "Captured 2026-10-22 (stage 3, canvas listing, the listing skill's way: 1440x1002 viewport at device scale 2, whole browser content area, cover-cropped to 1030x717) from kx_employee_photo_import_test_capture, a byte copy (database + filestore) of the stage-2 test database prepared by dev_docs/kx_employee_photo_import/scripts/prepare_capture_db.py (fictional company logos, no stale counters, reference sequence restarted after the seeded runs), served on 8436 without cron threads, TZ Europe/London; copy dropped afterwards. Every portrait is drawn by make_sample_files.py, no real person. SHA-256 in static/description/images/screens/manifest.json."
+  },
+  {
+   "key": "officer-02-new-import",
+   "caption": "New import as an officer: only the two upload sources are offered; match key and options",
+   "after": "../static/description/images/screens/officer-02-new-import.png",
+   "before": null,
+   "before_missing_reason": "the vendor module has no Odoo series of its own (manifest version 6.2.1, a commented-out @api.multi removed in 13.0, xlrd-only reading) and there is no 17.0 server with it on this machine; it would not install on 19.0. No vendor marketing image was substituted.",
+   "note": "Captured 2026-10-22 (stage 3, canvas listing, the listing skill's way: 1440x1002 viewport at device scale 2, whole browser content area, cover-cropped to 1030x717) from kx_employee_photo_import_test_capture, a byte copy (database + filestore) of the stage-2 test database prepared by dev_docs/kx_employee_photo_import/scripts/prepare_capture_db.py (fictional company logos, no stale counters, reference sequence restarted after the seeded runs), served on 8436 without cron threads, TZ Europe/London; copy dropped afterwards. Every portrait is drawn by make_sample_files.py, no real person. SHA-256 in static/description/images/screens/manifest.json."
+  },
+  {
+   "key": "officer-03-checked",
+   "caption": "After Check: 4 ready, 7 problems, 1 already with a photo; one line per photo, nothing written",
+   "after": "../static/description/images/screens/officer-03-checked.png",
+   "before": null,
+   "before_missing_reason": "the vendor module has no Odoo series of its own (manifest version 6.2.1, a commented-out @api.multi removed in 13.0, xlrd-only reading) and there is no 17.0 server with it on this machine; it would not install on 19.0. No vendor marketing image was substituted.",
+   "note": "Captured 2026-10-22 (stage 3, canvas listing, the listing skill's way: 1440x1002 viewport at device scale 2, whole browser content area, cover-cropped to 1030x717) from kx_employee_photo_import_test_capture, a byte copy (database + filestore) of the stage-2 test database prepared by dev_docs/kx_employee_photo_import/scripts/prepare_capture_db.py (fictional company logos, no stale counters, reference sequence restarted after the seeded runs), served on 8436 without cron threads, TZ Europe/London; copy dropped afterwards. Every portrait is drawn by make_sample_files.py, no real person. SHA-256 in static/description/images/screens/manifest.json."
+  },
+  {
+   "key": "officer-04-problems",
+   "caption": "Problems tab: archived-only match, unknown badges, duplicate photos, GIF and text file refused",
+   "after": "../static/description/images/screens/officer-04-problems.png",
+   "before": null,
+   "before_missing_reason": "the vendor module has no Odoo series of its own (manifest version 6.2.1, a commented-out @api.multi removed in 13.0, xlrd-only reading) and there is no 17.0 server with it on this machine; it would not install on 19.0. No vendor marketing image was substituted.",
+   "note": "Captured 2026-10-22 (stage 3, canvas listing, the listing skill's way: 1440x1002 viewport at device scale 2, whole browser content area, cover-cropped to 1030x717) from kx_employee_photo_import_test_capture, a byte copy (database + filestore) of the stage-2 test database prepared by dev_docs/kx_employee_photo_import/scripts/prepare_capture_db.py (fictional company logos, no stale counters, reference sequence restarted after the seeded runs), served on 8436 without cron threads, TZ Europe/London; copy dropped afterwards. Every portrait is drawn by make_sample_files.py, no real person. SHA-256 in static/description/images/screens/manifest.json."
+  },
+  {
+   "key": "officer-05-photo-cards",
+   "caption": "Photo Cards: each picture next to the employee it would go to",
+   "after": "../static/description/images/screens/officer-05-photo-cards.png",
+   "before": null,
+   "before_missing_reason": "the vendor module has no Odoo series of its own (manifest version 6.2.1, a commented-out @api.multi removed in 13.0, xlrd-only reading) and there is no 17.0 server with it on this machine; it would not install on 19.0. No vendor marketing image was substituted.",
+   "note": "Captured 2026-10-22 (stage 3, canvas listing, the listing skill's way: 1440x1002 viewport at device scale 2, whole browser content area, cover-cropped to 1030x717) from kx_employee_photo_import_test_capture, a byte copy (database + filestore) of the stage-2 test database prepared by dev_docs/kx_employee_photo_import/scripts/prepare_capture_db.py (fictional company logos, no stale counters, reference sequence restarted after the seeded runs), served on 8436 without cron threads, TZ Europe/London; copy dropped afterwards. Every portrait is drawn by make_sample_files.py, no real person. SHA-256 in static/description/images/screens/manifest.json."
+  },
+  {
+   "key": "officer-06-log-note",
+   "caption": "Employee after Apply: new photo and the log note naming the import",
+   "after": "../static/description/images/screens/officer-06-log-note.png",
+   "before": null,
+   "before_missing_reason": "the vendor module has no Odoo series of its own (manifest version 6.2.1, a commented-out @api.multi removed in 13.0, xlrd-only reading) and there is no 17.0 server with it on this machine; it would not install on 19.0. No vendor marketing image was substituted.",
+   "note": "Captured 2026-10-22 (stage 3, canvas listing, the listing skill's way: 1440x1002 viewport at device scale 2, whole browser content area, cover-cropped to 1030x717) from kx_employee_photo_import_test_capture, a byte copy (database + filestore) of the stage-2 test database prepared by dev_docs/kx_employee_photo_import/scripts/prepare_capture_db.py (fictional company logos, no stale counters, reference sequence restarted after the seeded runs), served on 8436 without cron threads, TZ Europe/London; copy dropped afterwards. Every portrait is drawn by make_sample_files.py, no real person. SHA-256 in static/description/images/screens/manifest.json."
+  },
+  {
+   "key": "hradmin-07-restored",
+   "caption": "Run undone with Restore Previous Photos; same-name line never applied",
+   "after": "../static/description/images/screens/hradmin-07-restored.png",
+   "before": null,
+   "before_missing_reason": "the vendor module has no Odoo series of its own (manifest version 6.2.1, a commented-out @api.multi removed in 13.0, xlrd-only reading) and there is no 17.0 server with it on this machine; it would not install on 19.0. No vendor marketing image was substituted.",
+   "note": "Captured 2026-10-22 (stage 3, canvas listing, the listing skill's way: 1440x1002 viewport at device scale 2, whole browser content area, cover-cropped to 1030x717) from kx_employee_photo_import_test_capture, a byte copy (database + filestore) of the stage-2 test database prepared by dev_docs/kx_employee_photo_import/scripts/prepare_capture_db.py (fictional company logos, no stale counters, reference sequence restarted after the seeded runs), served on 8436 without cron threads, TZ Europe/London; copy dropped afterwards. Every portrait is drawn by make_sample_files.py, no real person. SHA-256 in static/description/images/screens/manifest.json."
+  },
+  {
+   "key": "officer2-spreadsheet-zip",
+   "caption": "Spreadsheet + ZIP matched by Work Email, row numbers, a file missing from the ZIP",
+   "after": "../static/description/images/screens/officer2-spreadsheet-zip.png",
+   "before": null,
+   "before_missing_reason": "the vendor module has no Odoo series of its own (manifest version 6.2.1, a commented-out @api.multi removed in 13.0, xlrd-only reading) and there is no 17.0 server with it on this machine; it would not install on 19.0. No vendor marketing image was substituted.",
+   "note": "Captured 2026-10-22 (stage 3, canvas listing, the listing skill's way: 1440x1002 viewport at device scale 2, whole browser content area, cover-cropped to 1030x717) from kx_employee_photo_import_test_capture, a byte copy (database + filestore) of the stage-2 test database prepared by dev_docs/kx_employee_photo_import/scripts/prepare_capture_db.py (fictional company logos, no stale counters, reference sequence restarted after the seeded runs), served on 8436 without cron threads, TZ Europe/London; copy dropped afterwards. Every portrait is drawn by make_sample_files.py, no real person. SHA-256 in static/description/images/screens/manifest.json."
+  },
+  {
+   "key": "hradmin-08-all-imports",
+   "caption": "All imports of the company for an HR administrator",
+   "after": "../static/description/images/screens/hradmin-08-all-imports.png",
+   "before": null,
+   "before_missing_reason": "the vendor module has no Odoo series of its own (manifest version 6.2.1, a commented-out @api.multi removed in 13.0, xlrd-only reading) and there is no 17.0 server with it on this machine; it would not install on 19.0. No vendor marketing image was substituted.",
+   "note": "Captured 2026-10-22 (stage 3, canvas listing, the listing skill's way: 1440x1002 viewport at device scale 2, whole browser content area, cover-cropped to 1030x717) from kx_employee_photo_import_test_capture, a byte copy (database + filestore) of the stage-2 test database prepared by dev_docs/kx_employee_photo_import/scripts/prepare_capture_db.py (fictional company logos, no stale counters, reference sequence restarted after the seeded runs), served on 8436 without cron threads, TZ Europe/London; copy dropped afterwards. Every portrait is drawn by make_sample_files.py, no real person. SHA-256 in static/description/images/screens/manifest.json."
+  },
+  {
+   "key": "sysadmin-09-settings",
+   "caption": "Settings block: web addresses off by default, allowed hosts, limits, server folder read-only",
+   "after": "../static/description/images/screens/sysadmin-09-settings.png",
+   "before": null,
+   "before_missing_reason": "the vendor module has no Odoo series of its own (manifest version 6.2.1, a commented-out @api.multi removed in 13.0, xlrd-only reading) and there is no 17.0 server with it on this machine; it would not install on 19.0. No vendor marketing image was substituted.",
+   "note": "Captured 2026-10-22 (stage 3, canvas listing, the listing skill's way: 1440x1002 viewport at device scale 2, whole browser content area, cover-cropped to 1030x717) from kx_employee_photo_import_test_capture, a byte copy (database + filestore) of the stage-2 test database prepared by dev_docs/kx_employee_photo_import/scripts/prepare_capture_db.py (fictional company logos, no stale counters, reference sequence restarted after the seeded runs), served on 8436 without cron threads, TZ Europe/London; copy dropped afterwards. Every portrait is drawn by make_sample_files.py, no real person. SHA-256 in static/description/images/screens/manifest.json."
+  },
+  {
+   "key": "overview",
+   "caption": "Overview GIF: one import from Photo Imports > New to the four employees who got photos",
+   "after": "../static/description/images/overview.gif",
+   "before": null,
+   "before_missing_reason": "the vendor module has no Odoo series of its own (manifest version 6.2.1, a commented-out @api.multi removed in 13.0, xlrd-only reading) and there is no 17.0 server with it on this machine; it would not install on 19.0. No vendor marketing image was substituted.",
+   "note": "Captured 2026-10-22 (stage 3, canvas listing, the listing skill's way: 1440x1002 viewport at device scale 2, whole browser content area, cover-cropped to 1030x717) from kx_employee_photo_import_test_capture, a byte copy (database + filestore) of the stage-2 test database prepared by dev_docs/kx_employee_photo_import/scripts/prepare_capture_db.py (fictional company logos, no stale counters, reference sequence restarted after the seeded runs), served on 8436 without cron threads, TZ Europe/London; copy dropped afterwards. Every portrait is drawn by make_sample_files.py, no real person. SHA-256 in static/description/images/screens/manifest.json. Built with the listing skill's make_gif.py, 900x626, 9 frames."
+  }
+ ]
+}

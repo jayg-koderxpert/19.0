@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- "Import Photos" in the Actions menu of the employee list and kanban. -->
+    <record id="hr_employee_photo_import_action_from_employees" model="ir.actions.act_window">
+        <field name="name">Import Photos</field>
+        <field name="res_model">hr.employee.photo.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{}</field>
+        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_view_types">list,kanban</field>
+        <field name="group_ids" eval="[(4, ref('hr.group_hr_user'))]"/>
+    </record>
+</odoo>

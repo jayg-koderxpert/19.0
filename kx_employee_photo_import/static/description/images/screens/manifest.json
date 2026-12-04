@@ -1,0 +1,96 @@
+{
+ "database": "kx_employee_photo_import_test_capture (copy of kx_employee_photo_import_test incl. filestore, prepared by dev_docs/kx_employee_photo_import/scripts/prepare_capture_db.py, dropped after capture)",
+ "server": "http://localhost:8436 (gevent 8437), Odoo 19.0 with the Enterprise addons path, --workers=0, no cron threads",
+ "captured": "2026-10-22, TZ=Europe/London, viewport 1440x1002 at device scale 2, system Google Chrome via dev_docs/kx_employee_photo_import/scripts/capture_shots.py; whole browser content area, cover-cropped (skill cover_crop, lossless) to exactly 1030x717 RGB PNG; overview.gif = listing skill scripts/make_gif.py, 900x626",
+ "order": "file order of shots.json; the stills only look at the seeded imports (nothing is changed; the settings shot ticks a box and does not save), and the overview GIF runs last: it creates PHOTO/2026/0005 from badge_day_2026.zip, checks it and applies it",
+ "frames": [
+  {
+   "file": "images/screens/officer-01-employee-action.png",
+   "login": "photo_officer",
+   "url": "/odoo/action-hr.open_view_employee_list_my?view_type=list",
+   "shows": "Employees > Employees (list) as Ines Duarte (HR Officer): Actions > Import Photos starts a photo import where HR already works; 'Photo Imports' sits in the top bar",
+   "bytes": 119433,
+   "sha256": "e10157910bbd9d4fcf8f73d3119f2b76a9b8ea2f6e541f72d1975eb49ad5fb3d"
+  },
+  {
+   "file": "images/screens/officer-02-new-import.png",
+   "login": "photo_officer",
+   "url": "/odoo/action-kx_employee_photo_import.hr_employee_photo_import_action/new",
+   "shows": "New photo import as an HR officer: Photo Source offers only 'ZIP of photos' and 'Spreadsheet + ZIP' (web addresses and the server folder are for HR administrators, once enabled); Match Employees By, Only Employees Without a Photo, Include Archived Employees; the blue help note on naming photos (the new form is discarded after the shot, so nothing is saved)",
+   "bytes": 93856,
+   "sha256": "0e09eccaf130cce957e7fec0c3b7312a5553a1e1aa875aa52987fe0d51d28372"
+  },
+  {
+   "file": "images/screens/officer-03-checked.png",
+   "login": "photo_officer",
+   "url": "/odoo/action-kx_employee_photo_import.hr_employee_photo_import_action/2",
+   "shows": "PHOTO/2026/0002 (badge_day_2026.zip) after Check: '4 ready / 7 problems / 1 already with a photo', one line per photo with thumbnail, key, matched employee, coloured status and the reason (Has a Photo, archived-only No Match, Duplicate...). Nothing written yet; Apply / Check Again / Reset to Draft",
+   "bytes": 176893,
+   "sha256": "56b8dea656e0b9084045786fda620671a098f09ced1689536a21086b14c0308c"
+  },
+  {
+   "file": "images/screens/officer-04-problems.png",
+   "login": "photo_officer",
+   "url": "/odoo/action-kx_employee_photo_import.hr_employee_photo_import_action/2",
+   "shows": "The Problems tab: only the 7 red lines, each with its plain-language reason (no match, archived employee, duplicate photos for Gustav Nyberg, GIF refused, text file refused)",
+   "bytes": 180051,
+   "sha256": "814c44bfca7ce1620944d2d8fbbe69f55a949f5ba96cd416be8d33147bcb0229"
+  },
+  {
+   "file": "images/screens/officer-05-photo-cards.png",
+   "login": "photo_officer",
+   "url": "/odoo/action-kx_employee_photo_import.hr_employee_photo_import_action/2",
+   "shows": "Photo Cards smart button: every photo as a card with the matched employee, file name and status, for a visual check before Apply",
+   "bytes": 182883,
+   "sha256": "f645baad77e71b71c74fdbaf4e60df3b4e5ce24117446b90abfea2f11c0a29e3"
+  },
+  {
+   "file": "images/screens/officer2-spreadsheet-zip.png",
+   "login": "photo_officer2",
+   "url": "/odoo/action-kx_employee_photo_import.hr_employee_photo_import_action/3",
+   "shows": "PHOTO/2026/0003 as Tomas Berg (another HR officer, his own run): Spreadsheet + ZIP matched by Work Email (photographer_list.xlsx + photographer_shoot.zip), each line with its sheet row, 4 ready and 1 invalid photo",
+   "bytes": 158706,
+   "sha256": "adeec00f49a08762a0200a764f21d908cc63555bbb170c4f5a4c9a7f78218b6f"
+  },
+  {
+   "file": "images/screens/officer-06-log-note.png",
+   "login": "photo_officer",
+   "url": "/odoo/action-hr.open_view_employee_list_my/12",
+   "shows": "Joy Mensah's employee form after PHOTO/2026/0001 was applied: the new photo, and a log note 'Photo replaced by the photo import PHOTO/2026/0001.'",
+   "bytes": 135080,
+   "sha256": "4a722b5de8397c73e396593c73956a68d1a4128c6b8beead8ee15d1a857c9317"
+  },
+  {
+   "file": "images/screens/hradmin-07-restored.png",
+   "login": "photo_hradmin",
+   "url": "/odoo/action-kx_employee_photo_import.hr_employee_photo_import_action/4",
+   "shows": "PHOTO/2026/0004 (Ruth Okafor, HR administrator): applied by mistake by name, then undone with Restore Previous Photos; status Restored, '1 restored', the chatter keeps the history",
+   "bytes": 151221,
+   "sha256": "981d7542d66cb4cff57d8ddcf9a854e1a95738b18745a611eb9d5461f1f4a830"
+  },
+  {
+   "file": "images/screens/hradmin-08-all-imports.png",
+   "login": "photo_hradmin",
+   "url": "/odoo/action-kx_employee_photo_import.hr_employee_photo_import_action",
+   "shows": "Employees > Photo Imports as an HR administrator: every import of the company (officers see only their own) with source, match key, counts and status",
+   "bytes": 85826,
+   "sha256": "e131863e8ef764b4b51e5f0caea204cac1e36427566957dd14f512680d5f844c"
+  },
+  {
+   "file": "images/screens/sysadmin-09-settings.png",
+   "login": "photo_sysadmin",
+   "url": "/odoo/action-hr.hr_config_settings_action",
+   "shows": "Employees > Configuration > Settings, block Employee Photo Import (system administrator): Photos from Web Addresses (ticked for the shot, then Discard: never saved) with Allowed Web Hosts photos.harbourline.example and Web Addresses per Import 100, Maximum Photo Size 5 MB, Server Photo Folder 'Not set' (read-only; only the server configuration file can set it)",
+   "bytes": 135563,
+   "sha256": "18abd128e620e63eddea8469c3fb1efd8d90f5ac82545b1dbfdb21ca79eb185e"
+  },
+  {
+   "file": "images/overview.gif",
+   "login": "photo_officer",
+   "url": "/odoo/action-kx_employee_photo_import.hr_employee_photo_import_action",
+   "shows": "Primary workflow, one loop: Photo Imports > New, upload badge_day_2026.zip, Check (4 ready / 7 problems / 1 already with a photo), the Problems tab, the photo cards, Apply, and the kanban of the four employees who just got their photos",
+   "bytes": 399240,
+   "sha256": "53d6fbb1851876da17835c4bdd791163811db6bbb286b829c1d82151b6ffa008"
+  }
+ ]
+}

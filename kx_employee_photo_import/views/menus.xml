@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_hr_employee_photo_import"
+              name="Photo Imports"
+              parent="hr.menu_hr_root"
+              action="hr_employee_photo_import_action"
+              groups="hr.group_hr_user"
+              sequence="90"/>
+</odoo>

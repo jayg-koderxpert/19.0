@@ -1,0 +1,1240 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* kx_employee_photo_import
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-22 11:52+0000\n"
+"PO-Revision-Date: 2026-10-22 11:52+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid ""
+"%(count)s photos in this import are for the same employee; none of them is "
+"used."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/res_config_settings.py:0
+msgid "%(folder)s (not found on the server)"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "%(kind)s pictures are not accepted. Use JPEG, PNG or WebP."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,help:kx_employee_photo_import.field_hr_employee_photo_import__sheet_file
+msgid ""
+".xlsx, .xls or .csv. Row 1 is a header; column 1 the employee key, column 2 "
+"the photo."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.res_config_settings_view_form_employee_photo_import
+msgid "<span> MB</span>"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "A template is only needed for the spreadsheet sources."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid ""
+"Address not allowed. Only https addresses of public hosts (and of the "
+"allowed hosts, if a list is set) are used."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__allowed_sources
+msgid "Allowed Sources"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_res_config_settings__employee_photo_allowed_hosts
+msgid "Allowed Web Hosts"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_line_view_search
+msgid "Already Had a Photo"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "Already has a photo; left as it is."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,help:kx_employee_photo_import.field_hr_employee_photo_import__include_archived
+msgid "Also match employees who are archived."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__applied_count
+#: model:ir.model.fields.selection,name:kx_employee_photo_import.selection__hr_employee_photo_import__state__applied
+#: model:ir.model.fields.selection,name:kx_employee_photo_import.selection__hr_employee_photo_import_line__status__applied
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_line_view_search
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_search
+msgid "Applied"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__applied_by_id
+msgid "Applied By"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import_line__applied_checksum
+msgid "Applied Checksum"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__applied_on
+msgid "Applied On"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "Applied: %(count)s photos written to employees."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_form
+msgid "Apply"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid ""
+"Archives inside the ZIP are not opened. Put the photos in the ZIP itself."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+#: model:ir.model.fields.selection,name:kx_employee_photo_import.selection__hr_employee_photo_import__match_key__barcode
+msgid "Badge ID"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_form
+msgid "Check"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_form
+msgid "Check Again"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "Check the photo import before applying it."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields.selection,name:kx_employee_photo_import.selection__hr_employee_photo_import__state__checked
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_search
+msgid "Checked"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__checked_by_id
+msgid "Checked By"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__checked_on
+msgid "Checked On"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid ""
+"Checked: %(ready)s ready, %(problems)s with a problem, %(skipped)s already "
+"with a photo."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.actions.act_window,help:kx_employee_photo_import.hr_employee_photo_import_line_action
+msgid "Click Check on a photo import to read its photos."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "Column 2 (the photo) is empty."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_form
+msgid ""
+"Column 2 names a file inside the photo folder your server operator set up,\n"
+"                        e.g. <code>badge-day-2026/041000123.jpg</code>. Nothing outside that folder can be read."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,help:kx_employee_photo_import.field_res_config_settings__employee_photo_allowed_hosts
+msgid ""
+"Comma-separated host names, e.g. photos.example.com, cdn.example.net. Their "
+"sub-domains are allowed too. Empty: any public host."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__company_id
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import_line__company_id
+msgid "Company"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model,name:kx_employee_photo_import.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__user_id
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_search
+msgid "Created By"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_form
+msgid "Created On"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__create_uid
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__create_date
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_list
+msgid "Date"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_form
+msgid ""
+"Deleting an applied or restored import removes this record and the possibility\n"
+"                                to undo it; only HR administrators can do it."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__display_name
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import_line__display_name
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_form
+msgid "Download Template"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields.selection,name:kx_employee_photo_import.selection__hr_employee_photo_import__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields.selection,name:kx_employee_photo_import.selection__hr_employee_photo_import_line__status__duplicate
+msgid "Duplicate"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import_line__employee_id
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_search
+msgid "Employee"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+#: model:ir.model.fields.selection,name:kx_employee_photo_import.selection__hr_employee_photo_import__match_key__name
+msgid "Employee Name"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model,name:kx_employee_photo_import.model_hr_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.res_config_settings_view_form_employee_photo_import
+msgid "Employee Photo Import"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model,name:kx_employee_photo_import.model_hr_employee_photo_import_line
+msgid "Employee Photo Import Line"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "Employee photos"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "Employees updated by %(reference)s"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,help:kx_employee_photo_import.field_hr_employee_photo_import__skipped_count
+msgid "Employees who already have a photo."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,help:kx_employee_photo_import.field_hr_employee_photo_import_line__source_ref
+msgid "File name inside the ZIP, web address or server folder file name."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "File not found in the photo folder."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import_line__source_ref
+msgid "From"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "Got a photo after the check; left as it is."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.res_config_settings_view_form_employee_photo_import
+msgid ""
+"HR administrators may list https web addresses in a photo spreadsheet. "
+"Addresses inside your own network are always refused."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import_line__had_previous_photo
+msgid "Had a Photo Before"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields.selection,name:kx_employee_photo_import.selection__hr_employee_photo_import_line__status__has_photo
+msgid "Has a Photo"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_form
+msgid "History"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_form
+msgid "How to Match"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__id
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import_line__id
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+#: model:ir.model.fields.selection,name:kx_employee_photo_import.selection__hr_employee_photo_import__match_key__identification_id
+msgid "Identification No"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,help:kx_employee_photo_import.field_hr_employee_photo_import__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,help:kx_employee_photo_import.field_hr_employee_photo_import__message_has_error
+#: model:ir.model.fields,help:kx_employee_photo_import.field_hr_employee_photo_import__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.actions.act_window,name:kx_employee_photo_import.hr_employee_photo_import_action_from_employees
+msgid "Import Photos"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import_line__import_state
+msgid "Import Status"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__include_archived
+msgid "Include Archived Employees"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields.selection,name:kx_employee_photo_import.selection__hr_employee_photo_import_line__status__invalid
+msgid "Invalid Photo"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import_line__key_value
+msgid "Key"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.res_config_settings_view_form_employee_photo_import
+msgid "Larger photos are refused, whatever their source (1 to 20 MB)."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__write_uid
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__write_date
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,help:kx_employee_photo_import.field_hr_employee_photo_import__only_missing
+msgid ""
+"Leave employees who already have a real photo alone. Odoo's generated "
+"initials picture counts as no photo."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "Left as they are, because their photo changed after the import:"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,help:kx_employee_photo_import.field_res_config_settings__employee_photo_allow_web
+msgid ""
+"Let HR administrators import photos from https web addresses listed in a "
+"spreadsheet."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__line_ids
+msgid "Lines"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__match_key
+msgid "Match Employees By"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.res_config_settings_view_form_employee_photo_import
+msgid "Maximum Photo Size"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_res_config_settings__employee_photo_max_mb
+msgid "Maximum Photo Size (MB)"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import_line__message
+msgid "Message"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_search
+msgid "My Imports"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_form
+msgid ""
+"Name each photo after the employee detail chosen in <b>Match Employees By</b>,\n"
+"                        e.g. <code>041000123.jpg</code> or <code>Ana Lopez.png</code>. Folders inside the ZIP are fine."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "New"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import_line__photo
+msgid "New Photo"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields.selection,name:kx_employee_photo_import.selection__hr_employee_photo_import_line__status__no_match
+msgid "No Match"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_line_view_kanban
+msgid "No employee"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "No employee has this %(key)s."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "No employee key."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "No file with this name in the ZIP."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "No line is ready to apply."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "No photo was found in the uploaded file."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.actions.act_window,help:kx_employee_photo_import.hr_employee_photo_import_line_action
+msgid "No photos yet"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "Not a supported image. Use JPEG, PNG or WebP."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/res_config_settings.py:0
+msgid "Not set"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,help:kx_employee_photo_import.field_hr_employee_photo_import__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,help:kx_employee_photo_import.field_hr_employee_photo_import__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid ""
+"One photo import handles at most %(limit)s photos. Split the file into "
+"several imports."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_form
+msgid ""
+"Only <code>https</code> addresses of public hosts are downloaded (and only the allowed hosts,\n"
+"                        if your system administrator set a list). Addresses inside your own network are refused."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__only_missing
+msgid "Only Employees Without a Photo"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid ""
+"Only HR administrators can delete an applied or restored photo import: "
+"deleting it removes the record of what was changed and the possibility to "
+"undo it."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "Only a checked photo import can go back to draft."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "Only a draft or checked photo import can be checked."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "Only an applied photo import can be restored."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid ""
+"Only an archived employee has this %(key)s. Tick “Include Archived "
+"Employees” to use it."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_line_view_kanban
+msgid "Photo"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_form
+msgid "Photo Cards"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import_line__import_id
+msgid "Photo Import"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.actions.act_window,name:kx_employee_photo_import.hr_employee_photo_import_action
+#: model:ir.ui.menu,name:kx_employee_photo_import.menu_hr_employee_photo_import
+msgid "Photo Imports"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__source
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_search
+msgid "Photo Source"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "Photo file in the ZIP"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "Photo file in the server folder"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "Photo replaced by the photo import %(reference)s."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "Photo web address (https)"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.actions.act_window,name:kx_employee_photo_import.hr_employee_photo_import_line_action
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__line_count
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_form
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_list
+msgid "Photos"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__zip_file
+msgid "Photos (ZIP)"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_res_config_settings__employee_photo_allow_web
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.res_config_settings_view_form_employee_photo_import
+msgid "Photos from Web Addresses"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "Photos of %(reference)s"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import_line__preview
+msgid "Preview"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import_line__previous_photo
+msgid "Previous Photo"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "Previous photo put back: the photo import %(reference)s was undone."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__problem_line_ids
+msgid "Problem Lines"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__problem_count
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_line_view_search
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_form
+msgid "Problems"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_form
+msgid ""
+"Put back the photo each employee had before this import? Photos changed "
+"since the import are left as they are."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.actions.act_window,help:kx_employee_photo_import.hr_employee_photo_import_action
+msgid "Put photos on your employees in one go"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__ready_count
+#: model:ir.model.fields.selection,name:kx_employee_photo_import.selection__hr_employee_photo_import_line__status__ready
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_line_view_search
+msgid "Ready"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__name
+msgid "Reference"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_form
+msgid "Reset to Draft"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_form
+msgid "Restore Previous Photos"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__restored_count
+#: model:ir.model.fields.selection,name:kx_employee_photo_import.selection__hr_employee_photo_import__state__restored
+#: model:ir.model.fields.selection,name:kx_employee_photo_import.selection__hr_employee_photo_import_line__status__restored
+msgid "Restored"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__restored_by_id
+msgid "Restored By"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__restored_on
+msgid "Restored On"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "Restored: %(count)s previous photos put back."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import_line__row_number
+msgid "Row"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_form
+msgid ""
+"Row 1 is a header. Column 1: the employee detail chosen in <b>Match Employees By</b>.\n"
+"                        Column 2: the photo. <b>Download Template</b> gives a ready-made file."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import_line__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_res_config_settings__employee_photo_folder
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.res_config_settings_view_form_employee_photo_import
+msgid "Server Photo Folder"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.res_config_settings_view_form_employee_photo_import
+msgid ""
+"Set by the server operator in the server configuration file only (option "
+"employee_photo_import_folder). When set, HR administrators may name files "
+"inside it in a photo spreadsheet."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields.selection,name:kx_employee_photo_import.selection__hr_employee_photo_import_line__status__several
+msgid "Several Matches"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "Several employees have this %(key)s."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid ""
+"Several employees have this name. Match by Badge ID or Work Email instead."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid ""
+"Several files in the ZIP have this name. Write the folder too, e.g. "
+"team-a/photo.jpg."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__skipped_count
+msgid "Skipped"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__sheet_file
+msgid "Spreadsheet"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields.selection,name:kx_employee_photo_import.selection__hr_employee_photo_import__source__sheet_zip
+msgid "Spreadsheet + ZIP"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__sheet_filename
+msgid "Spreadsheet File Name"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,help:kx_employee_photo_import.field_hr_employee_photo_import_line__row_number
+msgid "Spreadsheet row (0 for a ZIP alone)."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields.selection,name:kx_employee_photo_import.selection__hr_employee_photo_import__source__sheet_folder
+msgid "Spreadsheet with server folder file names"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields.selection,name:kx_employee_photo_import.selection__hr_employee_photo_import__source__sheet_url
+msgid "Spreadsheet with web addresses"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__state
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import_line__status
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_line_view_search
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_search
+msgid "Status"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__template_file
+msgid "Template"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid ""
+"The ZIP holds more than %(limit)s files. Split it into several imports."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid ""
+"The ZIP would unpack to more than 500 MB. Split it into several imports."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "The creator of a photo import cannot be changed."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,help:kx_employee_photo_import.field_hr_employee_photo_import_line__key_value
+msgid "The employee detail read from the file name or from column 1."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,help:kx_employee_photo_import.field_hr_employee_photo_import__match_key
+msgid ""
+"The employee detail the file names (ZIP) or column 1 (spreadsheet) contain."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "The file is empty."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/res_config_settings.py:0
+msgid "The maximum photo size must be between %(low)s and %(high)s MB."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/res_config_settings.py:0
+msgid ""
+"The number of web addresses per import must be between %(low)s and %(high)s."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "The photo could not be downloaded."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid ""
+"The photo could not be downloaded: the address redirects too many times."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "The photo could not be used."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "The photo could not be written to this employee."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid ""
+"The photo folder set in the server configuration is not available. Ask your "
+"server operator."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid ""
+"The photo has more than 25 megapixels. Make it smaller and check again."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "The photo is larger than %(limit)s MB."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "The photo was changed after this import; left as it is."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid ""
+"The spreadsheet could not be read. Save it again as .xlsx or .csv and retry."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid ""
+"The spreadsheet has more than %(limit)s rows. Split it into several imports."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "The spreadsheet has no rows below the header."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "The spreadsheet is empty."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid ""
+"The spreadsheet lists %(count)s web addresses; one import may fetch at most "
+"%(limit)s. Split it into several imports."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "The spreadsheet must be an .xlsx, .xls or .csv file."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "The uploaded file is not a valid ZIP archive."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "This file could not be read from the ZIP."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "This file is compressed in an unusual way and was not read."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "This file is password-protected inside the ZIP."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid ""
+"This photo import was already checked. Reset it to draft to change its "
+"options or files."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.actions.act_window,help:kx_employee_photo_import.hr_employee_photo_import_action
+msgid ""
+"Upload a ZIP of photos named after badge IDs, work emails or names (or a spreadsheet),\n"
+"               check which photo goes to which employee, then apply. Every import can be undone."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "Upload the %(file)s first."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_res_config_settings__employee_photo_max_web
+msgid "Web Addresses per Import"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,help:kx_employee_photo_import.field_hr_employee_photo_import__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_form
+msgid "What to Import"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,help:kx_employee_photo_import.field_hr_employee_photo_import__source
+msgid ""
+"Where the photos come from. Web addresses and the server folder are "
+"available to HR administrators only, once enabled."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_search
+msgid "With Problems"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+#: model:ir.model.fields.selection,name:kx_employee_photo_import.selection__hr_employee_photo_import__match_key__work_email
+msgid "Work Email"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_form
+msgid ""
+"Write the photos of all Ready lines to the employees? You can undo it later "
+"with Restore Previous Photos."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "You can no longer change this employee."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "You can no longer change this employee; left as it is."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid ""
+"You may not use the photo source “%(name)s”. Upload a ZIP instead, or ask an"
+" HR administrator; web addresses and the server folder must also be enabled "
+"by a system administrator or the server operator."
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model:ir.model.fields,field_description:kx_employee_photo_import.field_hr_employee_photo_import__zip_filename
+msgid "ZIP File Name"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+#: model:ir.model.fields.selection,name:kx_employee_photo_import.selection__hr_employee_photo_import__source__zip
+msgid "ZIP of photos"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_form
+msgid "already with a photo"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.res_config_settings_view_form_employee_photo_import
+msgid "any public host"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_form
+msgid "applied"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_form
+msgid "problems"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_form
+msgid "ready"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#: model_terms:ir.ui.view,arch_db:kx_employee_photo_import.hr_employee_photo_import_view_form
+msgid "restored"
+msgstr ""
+
+#. module: kx_employee_photo_import
+#. odoo-python
+#: code:addons/kx_employee_photo_import/models/hr_employee_photo_import.py:0
+msgid "spreadsheet"
+msgstr ""

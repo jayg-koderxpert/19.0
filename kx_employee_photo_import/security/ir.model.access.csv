@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_employee_photo_import_officer,hr.employee.photo.import officer,model_hr_employee_photo_import,hr.group_hr_user,1,1,1,1
+access_hr_employee_photo_import_line_officer,hr.employee.photo.import.line officer,model_hr_employee_photo_import_line,hr.group_hr_user,1,1,1,1
