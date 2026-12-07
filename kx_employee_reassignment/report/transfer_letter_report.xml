@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_transfer_letter" model="ir.actions.report">
+        <field name="name">Transfer Letter</field>
+        <field name="model">hr.employee.transfer</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kx_employee_reassignment.transfer_letter</field>
+        <field name="report_file">kx_employee_reassignment.transfer_letter</field>
+        <field name="print_report_name">'Transfer Letter - %s' % (object.employee_name or object.name)</field>
+        <field name="binding_model_id" ref="model_hr_employee_transfer"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="transfer_letter_document">
+        <t t-set="company" t-value="doc.dest_company_id.sudo()"/>
+        <t t-call="web.external_layout">
+            <t t-set="arrived" t-value="doc.new_employee_id.sudo()"/>
+            <div class="page">
+                <p class="text-end">
+                    <span t-out="doc.decided_on or doc.effective_date" t-options="{'widget': 'date'}"/>
+                </p>
+                <h3 class="mt-4">
+                    <span>Transfer confirmation</span>
+                    <small class="text-muted ms-2" t-out="doc.name"/>
+                </h3>
+                <p class="mt-4">
+                    Dear <strong t-out="doc.employee_name"/>,
+                </p>
+                <p t-if="doc.transfer_type == 'company'">
+                    We confirm your transfer from <strong t-out="doc.company_id.sudo().name"/>
+                    to <strong t-out="doc.dest_company_id.sudo().name"/>, effective
+                    <strong t-out="doc.effective_date" t-options="{'widget': 'date'}"/>.
+                </p>
+                <p t-else="">
+                    We confirm the following change to your position at
+                    <strong t-out="doc.company_id.sudo().name"/>, effective
+                    <strong t-out="doc.effective_date" t-options="{'widget': 'date'}"/>.
+                </p>
+                <table class="table table-sm mt-3">
+                    <thead>
+                        <tr>
+                            <th class="w-25"/>
+                            <th>Until now</th>
+                            <th>From the effective date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Company</td>
+                            <td t-out="doc.company_id.sudo().name"/>
+                            <td t-out="doc.dest_company_id.sudo().name"/>
+                        </tr>
+                        <tr>
+                            <td>Department</td>
+                            <td t-out="doc.from_department or ''"/>
+                            <td t-out="doc.dest_department_id.sudo().display_name or arrived.department_id.display_name or (doc.transfer_type == 'internal' and doc.from_department) or ''"/>
+                        </tr>
+                        <tr>
+                            <td>Job Title</td>
+                            <td t-out="doc.from_job_title or doc.from_job or ''"/>
+                            <td t-out="doc.dest_job_title or doc.dest_job_id.sudo().name or arrived.job_title or (doc.transfer_type == 'internal' and (doc.from_job_title or doc.from_job)) or ''"/>
+                        </tr>
+                        <tr>
+                            <td>Manager</td>
+                            <td t-out="doc.from_manager or ''"/>
+                            <td t-out="doc.dest_manager_id.sudo().name or arrived.parent_id.name or (doc.transfer_type == 'internal' and doc.from_manager) or ''"/>
+                        </tr>
+                        <tr>
+                            <td>Work Address</td>
+                            <td t-out="doc.from_address or ''"/>
+                            <td t-out="doc.dest_address_id.sudo().display_name or arrived.address_id.display_name or (doc.transfer_type == 'internal' and doc.from_address) or ''"/>
+                        </tr>
+                        <tr>
+                            <td>Working Hours</td>
+                            <td t-out="doc.from_schedule or ''"/>
+                            <td t-out="doc.dest_calendar_id.sudo().display_name or arrived.resource_calendar_id.display_name or (doc.transfer_type == 'internal' and doc.from_schedule) or ''"/>
+                        </tr>
+                    </tbody>
+                </table>
+                <p t-if="doc.reason" class="mt-3">
+                    <strong>Reason:</strong> <span t-out="doc.reason"/>
+                </p>
+                <p class="mt-4">All other terms of your employment remain unchanged unless agreed separately.</p>
+                <div class="row mt-5 pt-5">
+                    <div class="col-6">
+                        <div class="border-top pt-2">
+                            <span>For the company</span><br/>
+                            <span t-out="doc.decided_by_id.sudo().name or ''"/>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="border-top pt-2">
+                            <span>Employee</span><br/>
+                            <span t-out="doc.employee_name"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="transfer_letter">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="kx_employee_reassignment.transfer_letter_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

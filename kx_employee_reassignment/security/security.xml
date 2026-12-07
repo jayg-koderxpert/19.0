@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- A transfer is visible to HR people allowed in the company the person leaves
+             or in the company they join. -->
+        <record id="employee_transfer_rule_companies" model="ir.rule">
+            <field name="name">Employee transfer: source or destination company allowed</field>
+            <field name="model_id" ref="model_hr_employee_transfer"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|', ('company_id', 'in', company_ids), ('dest_company_id', 'in', company_ids)]</field>
+        </record>
+    </data>
+</odoo>

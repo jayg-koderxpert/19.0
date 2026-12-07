@@ -1,0 +1,48 @@
+{
+ "_comment": "Inputs for build_banner.py. Every module is this file with different paths and content; the script is shared.",
+ "module": "kx_employee_reassignment",
+ "display_name": "Employee Transfers",
+ "_display_name_source": "__manifest__.py 'name'",
+ "reference_gif": "/home/nikunj/Documents/workspace/.claude/skills/kx-banner-logo-kit/assets/banner-reference.gif",
+ "geometry": "banner-geometry.json",
+ "report": "banner-report.json",
+ "logo_png": "logo.png",
+ "output_gif": "../../static/description/banner.gif",
+ "backup_gif": "banner.gif.bak",
+ "_features_source": "listing-content.json features[].title / [].icon",
+ "features": [
+  {
+   "title": "Internal moves",
+   "glyph": "../../static/description/images/art/feature-01-internal.svg"
+  },
+  {
+   "title": "Company transfers",
+   "glyph": "../../static/description/images/art/feature-02-company.svg"
+  },
+  {
+   "title": "Full carry-over",
+   "glyph": "../../static/description/images/art/feature-03-carry.svg"
+  },
+  {
+   "title": "History kept",
+   "glyph": "../../static/description/images/art/feature-04-history.svg"
+  },
+  {
+   "title": "Destination approves",
+   "glyph": "../../static/description/images/art/feature-05-approve.svg"
+  },
+  {
+   "title": "Effective dates",
+   "glyph": "../../static/description/images/art/feature-06-dates.svg"
+  },
+  {
+   "title": "Checks first",
+   "glyph": "../../static/description/images/art/feature-07-checks.svg"
+  },
+  {
+   "title": "Letter & analysis",
+   "glyph": "../../static/description/images/art/feature-08-letter.svg"
+  }
+ ],
+ "_after_build": "Run with the kit script, not a copy: cd docs/banner && python3 <kit>/scripts/build_banner.py <abs path>/banner-config.json. It writes the 1620x1140 film to static/description/banner.gif; move it to docs/banner/banner-full.gif, then kx-banner-gif scripts/reshape_banner.py banner-full.gif <tmp>.gif and scripts/pad_banner.py <tmp>.gif ../../static/description/banner.gif --margin 24 (750x375 padded)."
+}

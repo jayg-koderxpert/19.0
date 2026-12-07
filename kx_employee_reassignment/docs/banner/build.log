@@ -1,0 +1,8 @@
+reference: 347 frames, 27.0s
+logo source: logo.png (single block - used as is)
+built 224 frames edited + 179 spliced verbatim from the reference (ref 168-346); 403 frames total, 29.1s, 2 FEATURES passes
+  rss after building frames: 2816MB
+    256 colours lossy=12  -> 7.39MB   [rss 3593MB]
+wrote /home/nikunj/Documents/workspace/kx_custom_v19/v19_hr_migrated/kx_employee_reassignment/docs/banner/../../static/description/banner.gif  7.39MB  colours=256 lossy=12
+masked frame-diff outside the content boxes: worst frame 85, max error 19, mean 2.5539
+  trimmed gap (ref f84-f101): 3900ms -> 800ms  [dropped [85, 86, 100]]

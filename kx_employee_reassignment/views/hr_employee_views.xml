@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_employee_view_form_transfer" model="ir.ui.view">
+        <field name="name">hr.employee.form.transfer</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='%(hr.plan_wizard_action)d']" position="after">
+                <button name="action_new_transfer" type="object" string="Transfer"
+                        groups="hr.group_hr_user" invisible="not active or not id"/>
+            </xpath>
+            <div name="button_box" position="inside">
+                <button name="action_open_transfers" type="object" class="oe_stat_button"
+                        icon="fa-exchange" groups="hr.group_hr_user" invisible="not transfer_count">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value"><field name="transfer_count"/></span>
+                        <span class="o_stat_text">Transfers</span>
+                    </div>
+                </button>
+            </div>
+            <div name="button_box" position="before">
+                <div class="alert alert-info mb-2" role="status" groups="hr.group_hr_user"
+                     invisible="not transferred_to_id and not transferred_from_id">
+                    <div invisible="not transferred_to_id">
+                        <i class="fa fa-sign-out me-1" title="Transferred to"/>
+                        <span>Transferred to</span>
+                        <field name="transferred_to_id" class="d-inline fw-bold mx-1" readonly="1"/>
+                        <button name="action_open_transfer_link" type="object" class="btn btn-link p-0"
+                                string="Open" context="{'transfer_side': 'to'}"/>
+                    </div>
+                    <div invisible="not transferred_from_id">
+                        <i class="fa fa-sign-in me-1" title="Transferred from"/>
+                        <span>Transferred from</span>
+                        <field name="transferred_from_id" class="d-inline fw-bold mx-1" readonly="1"/>
+                        <button name="action_open_transfer_link" type="object" class="btn btn-link p-0"
+                                string="Open" context="{'transfer_side': 'from'}"/>
+                    </div>
+                </div>
+            </div>
+        </field>
+    </record>
+</odoo>

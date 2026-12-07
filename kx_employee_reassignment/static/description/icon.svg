@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  kx_employee_reassignment - original app icon.
+  A person moving from one site to another along a dated arrow:
+  an approved transfer between posts, companies or branches.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>Employee Transfers</title>
+  <rect x="4" y="4" width="120" height="120" rx="27" ry="27" fill="#16695f"/>
+  <!-- site left behind -->
+  <path d="M18 100 V62 L36 52 L54 62 V100 Z" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="31" y="80" width="10" height="20" fill="#ffffff"/>
+  <!-- destination site -->
+  <path d="M74 100 V48 L92 38 L110 48 V100 Z" fill="#ffffff"/>
+  <rect x="82" y="56" width="8" height="8" fill="#16695f"/>
+  <rect x="96" y="56" width="8" height="8" fill="#16695f"/>
+  <rect x="82" y="71" width="8" height="8" fill="#16695f"/>
+  <rect x="96" y="71" width="8" height="8" fill="#16695f"/>
+  <rect x="88" y="86" width="10" height="14" fill="#16695f"/>
+  <!-- the move -->
+  <path d="M30 40 C40 18 66 14 80 26" fill="none" stroke="#f2a33a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M70 18 L84 29 L67 33 Z" fill="#f2a33a" stroke="#f2a33a" stroke-width="3" stroke-linejoin="round"/>
+  <line x1="14" y1="104" x2="114" y2="104" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+</svg>

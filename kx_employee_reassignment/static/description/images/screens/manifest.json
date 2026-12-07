@@ -1,0 +1,136 @@
+{
+ "database": "kx_employee_reassignment_test_capture (copy of kx_employee_reassignment_test, prepared by dev_docs/kx_employee_reassignment/scripts/prepare_capture_db.py; Enterprise hr_payroll installed on it only before the last shot; dropped after capture)",
+ "server": "http://localhost:8200 (gevent 8201), Odoo 19.0, odoo-bin --workers=0 --max-cron-threads=0",
+ "captured": "2026-10-16, TZ=Europe/London, viewport 1440x1002 at device scale 2, system Google Chrome via dev_docs/kx_employee_reassignment/scripts/capture_shots.py; whole browser content area, cover-cropped (skill cover_crop, lossless) to exactly 1030x717 RGB PNG; overview.gif = listing skill scripts/make_gif.py, 900x626",
+ "order": "file order of shots.json (the overview GIF creates and approves a transfer; the last shot needs Payroll)",
+ "frames": [
+  {
+   "file": "images/screens/admin-01-transfer-list.png",
+   "login": "tr_admin",
+   "url": "/odoo/action-kx_employee_reassignment.action_employee_transfer",
+   "shows": "Employees > Transfers as Henry Cole (HR Administrator): 9 internal moves and company transfers with kind badge, from/to company, destination department, effective date and status (Draft, Submitted, Approved, Done, Cancelled)",
+   "bytes": 158642,
+   "sha256": "291166fd10ff69751ae10f46520e7b81ec8058b8e2c5f0f3d9be0133196ec434"
+  },
+  {
+   "file": "images/screens/officer-01-draft-no-contract-terms.png",
+   "login": "tr_officer",
+   "url": "/odoo/action-kx_employee_reassignment.action_employee_transfer/52",
+   "shows": "Olivia Hart (HR Officer): Mark Ellis' internal move back in Draft after a refusal; Submit and Cancel Transfer only, no Approve, no Contract Terms; the chatter shows the refusal reason",
+   "bytes": 169339,
+   "sha256": "d4a96002e821b6331bc6b128692c26fc7780a7b3da7e81f4e2e87370459dcbe8"
+  },
+  {
+   "file": "images/screens/admin-06-refusal-dialog.png",
+   "login": "tr_admin",
+   "url": "/odoo/action-kx_employee_reassignment.action_employee_transfer/53",
+   "shows": "Paul Grant's submitted promotion: the Refuse Transfer dialog with the mandatory reason typed in (discarded afterwards, nothing saved); Henry's to-do in the chatter",
+   "bytes": 139321,
+   "sha256": "2bb7d130c3d8acc2c17636152ceb6a351f7d1fd1d386ea50f015927f857884f5"
+  },
+  {
+   "file": "images/screens/admin-11-self-approval-refused.png",
+   "login": "tr_admin",
+   "url": "/odoo/action-kx_employee_reassignment.action_employee_transfer/54",
+   "shows": "Henry Cole (HR Administrator) clicks Approve on his own transfer TRF/2026/0055: Odoo's Access Error dialog 'You cannot decide or carry out your own transfer (TRF/2026/0055).' over the form; the transfer stays Submitted",
+   "bytes": 139561,
+   "sha256": "882983cf8455273e5e87c59e498007ea27b7690f0b3b50ed454a671d4538fc7c"
+  },
+  {
+   "file": "images/screens/admin-03-internal-move-done.png",
+   "login": "tr_admin",
+   "url": "/odoo/action-kx_employee_reassignment.action_employee_transfer/43",
+   "shows": "Tom Reed's internal move TRF/2026/0044, Done: frozen From (Warehouse, Order Picker, manager Dana Whitfield) -> To (Packing, Packing Team Lead, Nina Patel); Result with the Resulting Version",
+   "bytes": 181412,
+   "sha256": "6b3287bee364c6d245e7fd4c7f3622e78f34ed7b493623509cade4a9e789fc5d"
+  },
+  {
+   "file": "images/screens/admin-04-employee-version-timeline.png",
+   "login": "tr_admin",
+   "url": "/odoo/employees/42",
+   "shows": "Tom Reed's employee form: version timeline (1 Nov 2024 and the version of the transfer), Packing / Packing Team Lead, manager Mark Ellis (set for Nina Patel's direct reports when she moved to Rotterdam) with the org chart, Transfers smart button, Transfer header button",
+   "bytes": 157666,
+   "sha256": "5633a1579a4355556953cc356493cd71a8dcb1811ed910bb4ac2b8dae34b9b3a"
+  },
+  {
+   "file": "images/screens/admin-05-scheduled-move.png",
+   "login": "tr_admin",
+   "url": "/odoo/action-kx_employee_reassignment.action_employee_transfer/44",
+   "shows": "Ivy Brooks' move to Packing on 28 Oct: Approved and waiting for the daily job; Contract Terms (Start a New Contract, New Wage 2,700) visible to HR Administrators; Print Letter, Cancel Transfer",
+   "bytes": 155235,
+   "sha256": "d7360bab5c6c6d7d5097756c769caec1a0f997a35fff255dfee6ec10c0fb146d"
+  },
+  {
+   "file": "images/screens/receiver-01-bristol-scope.png",
+   "login": "tr_receiver",
+   "url": "/odoo/action-kx_employee_reassignment.action_employee_transfer",
+   "shows": "Rita Banks (HR Administrator, Bristol Branch only): only the transfers to Bristol (Dana Whitfield Done, Paul Grant Cancelled, Sam Okafor Submitted); no Leeds-internal moves",
+   "bytes": 65102,
+   "sha256": "41e5ae214fb2567f9b9e202b14f0062758d150c7a43df624127581faaec64e06"
+  },
+  {
+   "file": "images/screens/admin-09-company-transfer-done.png",
+   "login": "tr_admin",
+   "url": "/odoo/action-kx_employee_reassignment.action_employee_transfer/48",
+   "shows": "Dana Whitfield, Leeds -> Bristol Branch, Done: From/To, Contract Terms (Start a New Contract), Carry Over (badge and PIN moved, user account linked), Result with Carried Out On, the New Employee Record field and stat button",
+   "bytes": 186618,
+   "sha256": "1416258012bfe49000914efd9e8a29cd01fb0ca8a51a78d7faf88f8606602ed4"
+  },
+  {
+   "file": "images/screens/receiver-03-new-employee-record.png",
+   "login": "tr_receiver",
+   "url": "/odoo/employees/51",
+   "shows": "Dana's new record in Bristol Branch as Rita sees it: 'Transferred from' band, photo, tags, Site Supervisor in Bristol Operations under Grace Hall, org chart",
+   "bytes": 151515,
+   "sha256": "df5eb7cd4421ad94f408b57500175dac3df8a8f3161320181c4a72166527b72f"
+  },
+  {
+   "file": "images/screens/admin-08-old-record-closed.png",
+   "login": "tr_admin",
+   "url": "/odoo/employees/41",
+   "shows": "Dana's old Leeds record: Archived ribbon, 'Transferred to' band, chatter with the departure on the day before (reason Transfer), badge and PIN cleared",
+   "bytes": 190634,
+   "sha256": "b2af30bc35a45cb799fea6f47d892a354a296af65c45d2a351cb4bb70cf29d8e"
+  },
+  {
+   "file": "images/screens/admin-10-transfer-letter.png",
+   "login": "tr_admin",
+   "url": "/report/html/kx_employee_reassignment.transfer_letter/48",
+   "shows": "Transfer letter of Dana Whitfield in the Bristol Branch layout with the company's (fictional) logo: Until now / From the effective date table, reason, signature lines",
+   "bytes": 107504,
+   "sha256": "02154d2601f0d6acf42e22c72a2fe92161aa18efa7519854a104a84e00df75a0"
+  },
+  {
+   "file": "images/overview.gif",
+   "login": "tr_officer then tr_receiver",
+   "url": "/odoo/employees/43",
+   "shows": "One company transfer from start to end: Olivia Hart (HR Officer, Leeds + Bristol) opens Ellie Shaw, clicks Transfer, fills Bristol Branch / Bristol Operations / Site Supervisor / Grace Hall / approver Rita Banks and the reason, and submits; Rita Banks (HR Administrator, Bristol only) opens it, clicks Approve - it is due today, so it is carried out at once (Done) - and opens the New Employee Record: Ellie in Bristol Branch with the 'Transferred from' band. CHANGES DATA.",
+   "bytes": 378976,
+   "sha256": "7096b0501294c11b232e1145b99f7b2412c372436d448384aa4612fc2dd4241c"
+  },
+  {
+   "file": "images/screens/admin-02-kanban-by-status.png",
+   "login": "tr_admin",
+   "url": "/odoo/action-kx_employee_reassignment.action_employee_transfer?view_type=kanban",
+   "shows": "Kanban grouped by status at 1440 px: the empty Refused column folded and the page at 80 % zoom so all six columns fit: Draft, Submitted, Approved, Done (Ellie Shaw from the GIF included), Refused (folded, 0), Cancelled, with kind badge, destination, effective date, approver avatars and open to-dos",
+   "bytes": 104503,
+   "sha256": "2bcd65c688a806b5672cb5aa10d151f61e9eae75986b0f942eeb3542e08f852d"
+  },
+  {
+   "file": "images/screens/admin-07-analysis.png",
+   "login": "tr_admin",
+   "url": "/odoo/action-kx_employee_reassignment.action_employee_transfer_analysis",
+   "shows": "Employees > Reporting > Transfers as Henry: approved and completed moves, rows Kind > To Company, columns Status (Approved / Done), counted; Ellie Shaw's transfer approved in the GIF included (page at 150 % zoom so the small pivot reads in the 1030x717 slide)",
+   "bytes": 85584,
+   "sha256": "43993e02c6b52a2ca6a947824613eff80e51d1a3f00c0cb64505bbf479590195"
+  },
+  {
+   "file": "images/screens/receiver-02-decide-company-transfer.png",
+   "login": "tr_receiver",
+   "url": "/odoo/action-kx_employee_reassignment.action_employee_transfer/50",
+   "shows": "With Payroll installed: Rita Banks (HR Administrator of Bristol, no Payroll rights) on Sam Okafor's submitted transfer from Leeds. Approve / Refuse; the To side (department, job, manager) is editable for her, but in Contract Terms New Contract Type and New Wage are read-only (only Payroll Officers set pay); Start a New Contract stays editable and the current terms carry over",
+   "bytes": 162005,
+   "sha256": "79863417eee615280a0333af0b624c0f7a27b8d1723938f8ce6524dfe284a22b"
+  }
+ ]
+}

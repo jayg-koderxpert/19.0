@@ -1,0 +1,41 @@
+{
+ "gap_before_ms": 3900,
+ "gap_after_ms": 800,
+ "trimmed_frames": [
+  85,
+  86,
+  100
+ ],
+ "total_ms": 29150,
+ "frames": 403,
+ "seconds": 19.9,
+ "edited_frames": 224,
+ "spliced_frames": 179,
+ "mb": 7.39,
+ "colours": 256,
+ "lossy": 12,
+ "worst_frame": 85,
+ "worst_max_error": 19,
+ "worst_mean_error": 2.55386,
+ "max_error_histogram": {
+  "0": 179,
+  "14": 1,
+  "15": 2,
+  "16": 28,
+  "17": 73,
+  "18": 61,
+  "19": 59
+ },
+ "cross_epoch_patches": 43,
+ "logo_source": "logo.png (single block - used as is)",
+ "feature_titles": [
+  "Internal moves",
+  "Company transfers",
+  "Full carry-over",
+  "History kept",
+  "Destination approves",
+  "Effective dates",
+  "Checks first",
+  "Letter & analysis"
+ ]
+}

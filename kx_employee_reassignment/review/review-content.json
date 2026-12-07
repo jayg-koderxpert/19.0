@@ -1,0 +1,312 @@
+{
+ "module": {
+  "kx": "kx_employee_reassignment",
+  "vendor": "hr_employee_transfer",
+  "reviewer": "Claude (HR batch, stage 3 agent) for Nikunj L, KoderXpert",
+  "date": "2026-10-14"
+ },
+ "summary": "The vendor module (Open HRMS / Cybrosys 'Branch Transfer', 17.0, LGPL-3) moves one employee to another company: an HR manager raises a transfer with a date and a note, confirms it, and a user allowed in the destination company 'receives' it, which copies five personal fields into a new employee there, ends every open 17.0 contract on today's date, archives the old employee and opens a blank contract form whose save completes the transfer. It does not handle moves inside a company, checks nothing on the server, adds a global employee rule restricted to the current company and gives HR managers write access to companies. KX keeps only the idea - a recorded transfer of a person to another post - and rebuilds it on Odoo 19's own building blocks: one transfer document (Draft, Submitted, Approved, Done, plus Refused / Cancelled / Back to Draft) whose kind is computed; internal moves become a dated employee version through core create_version; company and branch transfers close the old employee the day before with a country-free 'Transfer' departure and open a new employee in the destination carrying identity, private data, photo, tags, shared bank accounts, user, badge and PIN, with past versions left on the company where they happened; a frozen From side readable by a destination administrator who has no access to the source; server-side rights with no self-approval; future-dated transfers carried out by a daily job in per-transfer savepoints; approval warnings, a printable letter and an analysis view. The two modules share no model, field, method, class, comment, asset or CSV label. The scan flags two XML ids and two file paths that both follow Odoo's '<model noun>_view_<type>' / '<model noun>_views.xml' convention for a model about an 'employee transfer' (core hr_skills names hr.employee.skill views 'employee_skill_view_form' the same way), the model's own two-word description 'Employee Transfer', and file pairs whose overlap is the ir.rule and ir.ui.view XML skeleton. Scan verdict: BLOCKED on G3, G4, G5 and G8. Reviewer reading: REVIEW (justified) - each finding is Odoo's naming convention for this domain noun or Odoo record grammar that unrelated core files match as closely or more closely (section 8, review/g8_core_control.txt); G1, G2, G6, G7, G9 (lift 1.17) and G10 pass, and nothing was renamed or resplit to move a number.",
+ "process": {
+  "source_opened": "2026-10-14",
+  "source_opened_note": "read once by the stage 1 (extract) agent for dev_docs/kx_employee_reassignment/spec.md, SECURITY_NOTES.md and ENHANCEMENT_IDEAS.md (Phase 0 + 1 only)",
+  "source_closed": "2026-10-14",
+  "source_closed_note": "closed after the three documents were written. The stage 2 (build + test) agent was a separate session that never opened, listed or grepped the vendor directory (MIGRATION_RUN_LOG.md, stage 2 entry) and built from the three documents only. The vendor directory was reopened only by this stage 3 agent, for this scan and the parity rows below, after the build was frozen; no module code was changed after the scan (stage 3 touched only README.md, review/, docs/banner/ and static/description/).",
+  "spec_files": [
+   "dev_docs/kx_employee_reassignment/spec.md",
+   "dev_docs/kx_employee_reassignment/SECURITY_NOTES.md",
+   "dev_docs/kx_employee_reassignment/ENHANCEMENT_IDEAS.md"
+  ],
+  "notes": "The vendor manifest declares version '17.0.1.0.0', so the series is 17.0 from the manifest itself (scan: declared); its <tree> list root and tree,form view mode confirm the era. The vendor depends on the 17.0 contracts app (hr_contract), which no longer exists in 19.0, so it cannot be installed on this server. spec.md section 0 records that no code, label, identifier, menu name, help text or state name was transcribed; the module name was changed from the batch table's kx_employee_transfer (the vendor's technical name with a kx_ prefix) to kx_employee_reassignment before the build. The model name hr.employee.transfer, its file name and its view ids were chosen by the stage 2 agent from the spec's instruction to use the domain word 'transfer' in the hr. namespace."
+ },
+ "version_migration": [
+  {
+   "area": "Where contract data lives",
+   "before": "the 17.0 contracts model (hr.contract): open contracts ended, a contract form opened after the move",
+   "after": "contract dates, type and wage on hr.version; the internal move writes them on the dated version (models/employee_transfer.py:792-820), the company transfer ends the version's contract the day before through core's synced contract_date_end (models/employee_transfer.py:822-875)",
+   "reason": "hr.contract was removed in 19.0; contract terms are fields of the employee version"
+  },
+  {
+   "area": "Why a company move creates a second employee",
+   "before": "a new employee created by copying a handful of fields",
+   "after": "a new employee in the destination company; the old one closed and archived; past versions keep their company",
+   "reason": "in 19.0 hr.version.company_id is a stored compute from the employee, so writing the company on the employee would relabel every past version; core itself advises a new employee per company (spec.md section 8)"
+  },
+  {
+   "area": "Departure data",
+   "before": "old employee archived without a reason",
+   "after": "departure reason / date / description on the old employee's version, with a module 'Transfer' reason created without a country (data/hr_departure_reason_data.xml)",
+   "reason": "19.0 keeps departure fields on the version, and hr.departure.reason is filtered by country unless the country is empty"
+  },
+  {
+   "area": "Views",
+   "before": "<tree> root, view_mode tree,form",
+   "after": "<list>, list/kanban/form plus pivot/graph, <chatter/> (views/employee_transfer_views.xml)",
+   "reason": "18.0+ view grammar"
+  },
+  {
+   "area": "create override",
+   "before": "single-record create that builds the name from the employee",
+   "after": "@api.model_create_multi with the reference from an ir.sequence (models/employee_transfer.py:325-333, data/ir_sequence_data.xml)",
+   "reason": "batch create is the 19.0 API; a single-record override breaks imports"
+  },
+  {
+   "area": "Scheduled job",
+   "before": "none in the vendor",
+   "after": "ir.cron with interval only, no numbercall (data/ir_cron_data.xml)",
+   "reason": "numbercall / doall no longer exist in 18.0+ (listed here only because a reader may expect a 17.0 cron)"
+  }
+ ],
+ "parity": [
+  {
+   "capability": "Transfer an employee to another company or branch",
+   "vendor": "yes; confirm, then a user in the destination 'receives'",
+   "kx": "yes; Submit, then an HR Administrator allowed in the destination approves; carried out at once if due, else by the daily job",
+   "status": "improved",
+   "note": "section 5"
+  },
+  {
+   "capability": "Effective date",
+   "vendor": "a date on the form; the move happens whenever 'receive' is clicked and contracts end on today's date",
+   "kx": "the move happens on the effective date; the old contract and departure are dated the day before",
+   "status": "improved",
+   "note": "S6, E4"
+  },
+  {
+   "capability": "Data carried to the new employee",
+   "vendor": "five personal fields",
+   "kx": "identity, private data, photo, tags, bank accounts (shared contact, not copied), user, badge and PIN, work contact details",
+   "status": "improved",
+   "note": "S14, E5"
+  },
+  {
+   "capability": "Old employee closed",
+   "vendor": "archived; every open contract ended today",
+   "kx": "contract running the day before ended on that day, 'Transfer' departure recorded, badge/PIN/user cleared, direct reports given a replacement manager, archived, linked both ways",
+   "status": "improved",
+   "note": "S5-S7, E3, E7"
+  },
+  {
+   "capability": "Contract in the destination",
+   "vendor": "a blank contract form must be saved to finish the transfer",
+   "kx": "optional new contract on the new employee's first version with type and wage (wage required for another currency); no follow-up form needed",
+   "status": "improved",
+   "note": "S5"
+  },
+  {
+   "capability": "Cancel",
+   "vendor": "cancel from the confirmed state",
+   "kx": "Draft / Submitted / Approved -> Cancelled; officers their own, administrators any; Back to Draft",
+   "status": "improved",
+   "note": "S15"
+  },
+  {
+   "capability": "Responsible person",
+   "vendor": "first employee linked to the current user",
+   "kx": "named approver (an HR Administrator of the destination) with a to-do; decisions stamped with the deciding user",
+   "status": "improved",
+   "note": "S11, E9"
+  },
+  {
+   "capability": "Separate employee multi-company rule and company write access for HR managers",
+   "vendor": "yes",
+   "kx": "not built: core's employee rule is used and the module grants no rights on models it does not own",
+   "status": "dropped",
+   "note": "S1, S2"
+  },
+  {
+   "capability": "Link field on the 17.0 contract back to the transfer",
+   "vendor": "yes",
+   "kx": "not built: the transfer stores its results (version or new employee) and both employees point to it",
+   "status": "dropped",
+   "note": "hr.contract does not exist in 19.0"
+  },
+  {
+   "capability": "Arabic translation",
+   "vendor": "one .po file",
+   "kx": "not built: no translations shipped in 1.0",
+   "status": "dropped",
+   "note": "no customer asked for it"
+  },
+  {
+   "capability": "Internal moves (department, job, manager, location, hours, contract terms) as dated versions",
+   "vendor": "no",
+   "kx": "yes, through core create_version, named after the transfer",
+   "status": "new",
+   "note": "E2"
+  },
+  {
+   "capability": "Refusal with reason, approval warnings, letter, analysis, employee smart button and links",
+   "vendor": "no",
+   "kx": "yes",
+   "status": "new",
+   "note": "E8-E11"
+  }
+ ],
+ "enhancements": [
+  {
+   "title": "Rights checked on the server for every step",
+   "detail": "Submit, approve, refuse, carry out, cancel and reset each check the caller's group, company scope and that nobody decides their own transfer; workflow fields are written only by the buttons and a Done transfer is frozen (fixes S3, S4).",
+   "evidence": "models/employee_transfer.py:374-414 (_check_officer, _check_decider, _check_own_or_admin), 335-362 (write guard and unlink rule); tests/test_transfer_security.py (13 tests)"
+  },
+  {
+   "title": "One transaction, idempotent, never half-done",
+   "detail": "Carrying out a transfer runs in a savepoint; a failure leaves it Approved with the error posted; a Done transfer cannot be carried out again (fixes S5).",
+   "evidence": "models/employee_transfer.py:763-790 (_carry_out_safely, _carry_out); tests/test_company_transfer.py test_daily_job_isolates_failures, test_archived_destination_company_fails_cleanly"
+  },
+  {
+   "title": "Dates follow the transfer, not the click",
+   "detail": "The old contract and departure are dated the day before the effective date; only the contract running then is ended (fixes S6).",
+   "evidence": "models/employee_transfer.py:314-323 (_contract_before), 822-875 (_carry_out_company)"
+  },
+  {
+   "title": "Full carry-over with history kept",
+   "detail": "Identity, private data, photo, tags, shared bank accounts, user, badge and PIN move to the new employee; the old employee's versions keep their company (fixes S14, S7).",
+   "evidence": "models/employee_transfer.py:822-938; tests/test_company_transfer.py test_company_transfer_moves_the_person_and_keeps_history"
+  },
+  {
+   "title": "Checks before submit and before carrying out",
+   "detail": "Reason, approver, no rewriting history, one open transfer per person, nothing-to-change, company consistency of every destination value, user allowed in the destination, badge/PIN clash, contract starting after the date, wage for another currency (fixes S13).",
+   "evidence": "models/employee_transfer.py:422-545 (_find_problems, _check_ready); tests/test_internal_move.py, tests/test_company_transfer.py"
+  }
+ ],
+ "new_features": [
+  {
+   "title": "Internal moves as dated employee versions",
+   "detail": "Department, job, title, manager, work address, location, hours and contract terms change on a version dated the effective date (or the version already on that date), named after the transfer.",
+   "evidence": "models/employee_transfer.py:547-576, 792-820; tests/test_internal_move.py"
+  },
+  {
+   "title": "Frozen From side readable by the receiving administrator",
+   "detail": "The source values are snapshotted at submit, so a destination HR Administrator without access to the source company can decide, and the record stays correct after the move.",
+   "evidence": "models/employee_transfer.py:211-229 (_compute_snapshot, _snapshot_values); tests/test_company_transfer.py test_receiving_administrator_without_source_company"
+  },
+  {
+   "title": "Daily job for future-dated transfers",
+   "detail": "Approved transfers whose date has come are carried out each night, each in its own savepoint, failures posted on the transfer.",
+   "evidence": "models/employee_transfer.py:952-; data/ir_cron_data.xml"
+  },
+  {
+   "title": "Approval warnings",
+   "detail": "On approval HR is told when the person manages a department or leaves direct reports without a manager.",
+   "evidence": "models/employee_transfer.py:578-599 (_warnings)"
+  },
+  {
+   "title": "Transfer letter, analysis and employee links",
+   "detail": "PDF letter in the destination company's layout, pivot/graph analysis, kanban by status, Transfer button, Transfers smart button and 'Transferred from / to' band on the employee.",
+   "evidence": "report/transfer_letter.py, report/transfer_letter_report.xml, views/employee_transfer_views.xml:166-276, models/hr_employee.py, views/hr_employee_views.xml"
+  }
+ ],
+ "residual_similarity": [
+  {
+   "item": "G3: XML ids employee_transfer_view_form and employee_transfer_view_search",
+   "why_unavoidable": "Odoo's guideline names views '<model>_view_<type>'. The KX model is hr.employee.transfer and its ids drop the 'hr_' app prefix exactly as core hr_skills does for hr.employee.skill ('employee_skill_view_form', hr_skills/views/hr_views.xml:399) and hr.resume.line ('resume_line_view_form', line 40). The vendor's model is a different one (employee.transfer, no hr. namespace), so the two ids come from two different model names reduced to the same domain noun. Where the convention leaves a choice the modules differ: KX's list view is employee_transfer_view_list (vendor: _view_tree), its action is action_employee_transfer (vendor: employee_transfer_action), and KX adds kanban, pivot and graph views, a refusal dialog and an employee-form extension the vendor does not have. Nothing was renamed to pass the gate."
+  },
+  {
+   "item": "G4: models/employee_transfer.py and views/employee_transfer_views.xml",
+   "why_unavoidable": "Odoo's file guideline is models/<main model>.py and views/<main model>_views.xml; with the 'hr_' prefix dropped as above, any module whose main object is an employee transfer gets these two names. The contents share nothing beyond Odoo grammar: KX's model file is 958 lines with a six-state workflow, snapshots, checks, versions and a daily job; the vendor's is a four-state form with three buttons (scan: no shared field, method or class). The rest of the layout differs (KX: wizard/, report/, data/, models/hr_employee.py, views/menus.xml, views/hr_employee_views.xml, tests/; vendor: models/hr_contract.py, two security files, i18n/)."
+  },
+  {
+   "item": "G5: the string 'Employee Transfer'",
+   "why_unavoidable": "The plain name of the object, used by both as the model description (KX also as the sequence name). The KX module's store name is 'Employee Transfers' and its UI says 'Transfer' everywhere else; no other string of either module is shared (G5 counts 1)."
+  },
+  {
+   "item": "G8: security/security.xml against both vendor security files (containment 0.45 / 0.44)",
+   "why_unavoidable": "All three files are a single ir.rule record in <data noupdate=\"1\">; the overlap is the XML skeleton (record, name, model_id, domain_force). review/g8_core_control.txt scores the KX file against every Odoo 19 Community security file containing an ir.rule with the scanner's own tokeniser: 49 of 102 reach the high band and core's own hr/security/hr_security.xml (0.460) and hr_holidays/security/hr_holidays_security.xml (0.460) score higher than the vendor (0.453). The rules differ in substance: the vendor's restrict hr.contract and hr.employee to the user's current company and its children; KX's is a global rule on its own model allowing the source OR destination company among the user's allowed companies, and adds no rule on core models (SECURITY_NOTES S2, S12)."
+  },
+  {
+   "item": "G8: views/employee_transfer_views.xml pair (containment 0.27, jaccard 0.08) and the 'investigate' band pairs",
+   "why_unavoidable": "The matched lines are ir.ui.view record headers and form grammar (header/sheet/group/field, statusbar, invisible on state). review/g8_core_control.txt scores the KX file against all 1,297 Odoo 19 Community view files: 276 reach the high band and the best (product/views/product_attribute_value_views.xml, 0.578) is more than twice the vendor's 0.269. The remaining 'investigate' pairs match KX data, cron, sequence and menu files against the vendor's view or security file on the XML prolog alone; the scan's own unrelated-addon control already finds 7 such pairs. Field names, buttons, states and layout share nothing (G3 field/method overlap 0), and G9 puts overall structure at a lift of 1.17 over unrelated addons (limit 1.60)."
+  },
+  {
+   "item": "sudo count 3 (vendor) -> 46 (KX)",
+   "why_unavoidable": "Not shared code but a deliberate design, listed so the jump is explained: SECURITY_NOTES 'Elevated access' items 1-3. A receiving HR Administrator may lack the source company, so the frozen From snapshot, the duplicate/clash checks across companies and the source-side writes of a company transfer (end contract, departure, badge/PIN/user, direct reports, archive) read or write with elevated rights - always after _check_decider and _check_ready('apply') on an Approved transfer (models/employee_transfer.py:374-414, 540-545). Most occurrences are narrow reads (a user's company_ids, an employee's user or contract dates). tests/test_transfer_security.py test_officer_cannot_carry_out_through_rpc proves an officer cannot reach the elevated path."
+  }
+ ],
+ "security_deltas": [
+  {
+   "issue": "S1 - HR managers get create/write on res.company",
+   "kx": "no access rows on any model the module does not own (security/ir.model.access.csv)"
+  },
+  {
+   "issue": "S2 - a global employee rule restricted to the current company, noupdate",
+   "kx": "no rule on core models; core's employee multi-company rule applies"
+  },
+  {
+   "issue": "S3 - 'receive' checks nothing on the server; officers can trigger it over RPC",
+   "kx": "every transition checks group, company scope and self-transfer in Python (tests/test_transfer_security.py test_officer_cannot_carry_out_through_rpc, test_no_self_approval)"
+  },
+  {
+   "issue": "S4 - private data read and new employee created with sudo in any company",
+   "kx": "elevation only for source-side writes after the transition checks on an Approved transfer; the new employee is created in a company the caller is allowed in"
+  },
+  {
+   "issue": "S5 - discarding the contract form leaves the transfer half-done; a second click duplicates the employee",
+   "kx": "one savepoint, ends Done, idempotent"
+  },
+  {
+   "issue": "S6/S7 - contracts ended today; source company forgotten after the move",
+   "kx": "day-before dates; source company stored and From side frozen"
+  },
+  {
+   "issue": "S12/S13 - no record rule on transfers; no validation",
+   "kx": "global rule source-or-destination company; checks at submit and carry-out"
+  },
+  {
+   "issue": "S8-S11, S14-S16 - dead warning, single create, import-time default date, arbitrary responsible, lost data, no delete, unloaded file",
+   "kx": "chatter/notifications, batch create + sequence, callable default, deciding user stamped, full carry-over, Draft/Cancelled deletable, no dead files"
+  }
+ ],
+ "screenshots": [
+  {
+   "key": "overview",
+   "caption": "Overview GIF: an HR Officer prepares and submits Ellie Shaw's company transfer to Bristol Branch; Bristol's HR Administrator approves it (carried out at once) and opens the new employee record in Bristol Branch",
+   "before": null,
+   "before_missing_reason": "the vendor module targets 17.0 and depends on the 17.0 contracts app (hr_contract), so it cannot be installed on the 19.0 review server; no 17.0 instance exists on this machine",
+   "after": "../static/description/images/overview.gif",
+   "note": "tr_officer then tr_receiver; recaptured 2026-10-16 (listing skill way: 1440x1002 viewport, device scale 2, stills 1030x717, overview.gif 900x626 by make_gif.py) from kx_employee_reassignment_test_capture (DB + filestore copy of kx_employee_reassignment_test, prepared by dev_docs/kx_employee_reassignment/scripts/prepare_capture_db.py) on port 8200, then the copy was dropped; static/description/images/screens/manifest.json records URL, login and SHA-256 of each file"
+  },
+  {
+   "key": "admin-01-transfer-list",
+   "caption": "Transfers list: internal moves and company transfers in every status",
+   "before": null,
+   "before_missing_reason": "as above",
+   "after": "../static/description/images/screens/admin-01-transfer-list.png",
+   "note": "tr_admin, port 8200"
+  },
+  {
+   "key": "admin-03-internal-move-done",
+   "caption": "An internal move carried out as a dated version, frozen From side, Resulting Version",
+   "before": null,
+   "before_missing_reason": "as above (the vendor has no internal move)",
+   "after": "../static/description/images/screens/admin-03-internal-move-done.png",
+   "note": "tr_admin"
+  },
+  {
+   "key": "admin-09-company-transfer-done",
+   "caption": "A company transfer Leeds -> Bristol Branch, Done, with carry-over options and the new employee record",
+   "before": null,
+   "before_missing_reason": "as above",
+   "after": "../static/description/images/screens/admin-09-company-transfer-done.png",
+   "note": "tr_admin"
+  },
+  {
+   "key": "receiver-02-decide-company-transfer",
+   "caption": "The destination's HR Administrator (Bristol only) deciding a transfer from Leeds; with Payroll installed, New Contract Type and New Wage are read-only for her",
+   "before": null,
+   "before_missing_reason": "as above",
+   "after": "../static/description/images/screens/receiver-02-decide-company-transfer.png",
+   "note": "tr_receiver, captured last, after Enterprise hr_payroll was installed on the capture copy only"
+  },
+  {
+   "key": "officer-01-draft-no-contract-terms",
+   "caption": "HR Officer's draft: Submit only, no decision buttons, no contract terms",
+   "before": null,
+   "before_missing_reason": "as above",
+   "after": "../static/description/images/screens/officer-01-draft-no-contract-terms.png",
+   "note": "tr_officer"
+  }
+ ],
+ "version_migration_notes": {
+  "vendor_era_none": "The vendor code carries 17.0-era and older patterns the scan flags (a <tree> list root and a tree,form view mode in views/employee_transfer_views.xml, single-record create overrides in models/employee_transfer.py and models/hr_contract.py) and depends on the 17.0 contracts app; its manifest declares 17.0.1.0.0. The KX module has 0 vendor-era hits (G10). Every row in the table above is forced by 19.0 and is not claimed as a KX improvement."
+ }
+}

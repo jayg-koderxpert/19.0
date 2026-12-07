@@ -1,0 +1,240 @@
+{
+  "app_name": "Employee Transfers",
+  "hero": {
+    "chip": "Moves",
+    "title": "Approved, Dated, Carried Out",
+    "art": "/kx_employee_reassignment/static/description/images/art/hero.svg"
+  },
+  "overview": {
+    "text": "turns every change of an employee's post into a document. HR prepares the move - a new department, job, manager, site or working hours, or a move to another company or branch - with a reason and an effective date. An HR Administrator approves it, and on that date the system carries it out: a move inside the company becomes a new dated version of the employee; a move to another company closes the old record the day before and opens a new employee in the destination with the person's data, user, badge and PIN, leaving the old company's history where it happened.",
+    "media": "/kx_employee_reassignment/static/description/images/overview.gif"
+  },
+  "why": {
+    "headline": "A move is a decision, not an edit",
+    "body": "Change the company on an employee in Odoo 19 and every past version follows - contracts and history relabelled to a company where they never happened. Archive and re-key the person instead, and the photo, bank account, user, badge and the reason for the move are lost on the way. Department moves are typed straight onto the employee with no decision on record. This module makes each move a request with an approver and a date, and lets Odoo's own versions and departure fields do the rest.",
+    "art": "/kx_employee_reassignment/static/description/images/art/why.svg",
+    "cards": [
+      {
+        "icon": "/kx_employee_reassignment/static/description/images/art/why-01-request.svg",
+        "title": "One request, one decision",
+        "body": "Draft, Submitted, Approved, Done: the reason, the approver and every step tracked in the chatter."
+      },
+      {
+        "icon": "/kx_employee_reassignment/static/description/images/art/why-02-dated.svg",
+        "title": "On the right date",
+        "body": "Approve weeks ahead. The move happens on its effective date, the old contract ends the day before."
+      },
+      {
+        "icon": "/kx_employee_reassignment/static/description/images/art/why-03-history.svg",
+        "title": "History stays put",
+        "body": "Moves inside a company become dated versions; past versions keep the company they belong to."
+      }
+    ]
+  },
+  "features": [
+    {
+      "icon": "/kx_employee_reassignment/static/description/images/art/feature-01-internal.svg",
+      "title": "Internal moves",
+      "body": "Department, job, title, manager, site, working hours or contract terms change on a new dated version of the employee."
+    },
+    {
+      "icon": "/kx_employee_reassignment/static/description/images/art/feature-02-company.svg",
+      "title": "Company transfers",
+      "body": "Moves to another company or branch close the old record with a Transfer departure and open a new employee there."
+    },
+    {
+      "icon": "/kx_employee_reassignment/static/description/images/art/feature-03-carry.svg",
+      "title": "Full carry-over",
+      "body": "Private data, photo, tags, bank accounts, user, badge and PIN move with the person. Nothing is typed twice."
+    },
+    {
+      "icon": "/kx_employee_reassignment/static/description/images/art/feature-04-history.svg",
+      "title": "History kept",
+      "body": "Old and new records are linked both ways; past versions and contracts stay with the company they happened in."
+    },
+    {
+      "icon": "/kx_employee_reassignment/static/description/images/art/feature-05-approve.svg",
+      "title": "Destination approves",
+      "body": "HR Officers prepare and submit; an HR Administrator of the destination approves. Nobody approves their own move."
+    },
+    {
+      "icon": "/kx_employee_reassignment/static/description/images/art/feature-06-dates.svg",
+      "title": "Effective dates",
+      "body": "Approved moves wait for their date; a daily job carries them out and posts any problem on the transfer."
+    },
+    {
+      "icon": "/kx_employee_reassignment/static/description/images/art/feature-07-checks.svg",
+      "title": "Checks first",
+      "body": "Badge or PIN clashes, users not allowed in the destination, a second open transfer and missing wages are caught early."
+    },
+    {
+      "icon": "/kx_employee_reassignment/static/description/images/art/feature-08-letter.svg",
+      "title": "Letter & analysis",
+      "body": "A printable transfer letter in the destination's layout, and moves analysed by kind, company and month."
+    }
+  ],
+  "walkthrough": {
+    "chip": "How this module works",
+    "slides": [
+      {
+        "screen": "/kx_employee_reassignment/static/description/images/screens/admin-01-transfer-list.png",
+        "title": "Every move in one list",
+        "body": "Employees > Transfers lists internal moves and company transfers side by side: the kind, the from and to company, the destination department, the effective date and the status, from Draft to Done or Cancelled."
+      },
+      {
+        "screen": "/kx_employee_reassignment/static/description/images/screens/officer-01-draft-no-contract-terms.png",
+        "title": "Prepare and submit",
+        "body": "Olivia, an HR Officer, has reopened Mark Ellis' internal move after a refusal (the reason is in the chatter). Officers fill in only what changes and submit; they get no Approve button and no Contract Terms."
+      },
+      {
+        "screen": "/kx_employee_reassignment/static/description/images/screens/admin-06-refusal-dialog.png",
+        "title": "Approve, or refuse with a reason",
+        "body": "Henry, the approver, has a to-do on Paul Grant's promotion. Refuse opens a dialog that needs the reason; it stays on the transfer, and the officer can reopen it as a draft."
+      },
+      {
+        "screen": "/kx_employee_reassignment/static/description/images/screens/admin-11-self-approval-refused.png",
+        "title": "Nobody approves their own move",
+        "body": "Henry is an HR Administrator, but TRF/2026/0055 moves Henry himself. Approve is refused with an Access Error \"You cannot decide or carry out your own transfer\", and the transfer stays Submitted."
+      },
+      {
+        "screen": "/kx_employee_reassignment/static/description/images/screens/admin-03-internal-move-done.png",
+        "title": "Carried out as a dated version",
+        "body": "Tom Reed's move from the Warehouse to Packing, as Packing Team Lead under Nina Patel, is Done. The From side was frozen at submission, and Result links to the Resulting Version of his record, dated 14 Oct 2026."
+      },
+      {
+        "screen": "/kx_employee_reassignment/static/description/images/screens/admin-04-employee-version-timeline.png",
+        "title": "The employee's own timeline",
+        "body": "Tom's form shows Odoo's version timeline (1 Nov 2024 and 14 Oct 2026), a Transfers smart button and a Transfer button. His manager is now Mark Ellis, who took over Nina Patel's direct reports when she moved to Rotterdam; the chatter records both changes."
+      },
+      {
+        "screen": "/kx_employee_reassignment/static/description/images/screens/admin-05-scheduled-move.png",
+        "title": "Approved now, carried out later",
+        "body": "Ivy Brooks' move to Packing is approved for 28 October with a new contract at £2,700. It waits as Approved until the daily job carries it out on that date. Contract Terms are shown to HR Administrators only."
+      },
+      {
+        "screen": "/kx_employee_reassignment/static/description/images/screens/receiver-01-bristol-scope.png",
+        "title": "Each branch sees its own moves",
+        "body": "Rita Banks is HR Administrator of Bristol Branch only. Her list holds the three transfers into Bristol and nothing of the moves inside Leeds."
+      },
+      {
+        "screen": "/kx_employee_reassignment/static/description/images/screens/receiver-02-decide-company-transfer.png",
+        "title": "Wages stay with Payroll",
+        "body": "With the Payroll app installed, only Payroll Officers set pay. Rita has no Payroll rights: on Sam Okafor's transfer she can still change the department, job and manager before approving, but New Contract Type and New Wage (framed) are read-only for her. Without Payroll, every HR Administrator can set them."
+      },
+      {
+        "screen": "/kx_employee_reassignment/static/description/images/screens/admin-09-company-transfer-done.png",
+        "title": "Carry over badge, PIN and user",
+        "body": "Dana Whitfield's transfer from Leeds to Bristol Branch is Done: new department, job and manager, a new contract, badge and PIN moved and her user account linked. Result shows when it ran and the New Employee Record."
+      },
+      {
+        "screen": "/kx_employee_reassignment/static/description/images/screens/receiver-03-new-employee-record.png",
+        "title": "The same person, a new record",
+        "body": "Rita opens Dana's new Bristol record: the Transferred from band links back, her photo and tags came along, and she starts as Site Supervisor in Bristol Operations under Grace Hall."
+      },
+      {
+        "screen": "/kx_employee_reassignment/static/description/images/screens/admin-08-old-record-closed.png",
+        "title": "Closed the day before, history intact",
+        "body": "Dana's Leeds record is archived with a Transferred to band. The chatter shows the departure dated 13 October, the day before the move, with the reason Transfer; her 2024 version stays with Leeds."
+      },
+      {
+        "screen": "/kx_employee_reassignment/static/description/images/screens/admin-10-transfer-letter.png",
+        "title": "A letter for the employee",
+        "body": "Print Letter gives Dana the confirmation in Bristol Branch's layout and logo: her post until now and from the effective date side by side, the reason and two signature lines."
+      },
+      {
+        "screen": "/kx_employee_reassignment/static/description/images/screens/admin-02-kanban-by-status.png",
+        "title": "Where every move stands",
+        "body": "The kanban follows the workflow column by column, Draft to Cancelled, with the kind, destination, effective date, approver and open to-dos on each card."
+      },
+      {
+        "screen": "/kx_employee_reassignment/static/description/images/screens/admin-07-analysis.png",
+        "title": "How many moves, and where",
+        "body": "Employees > Reporting > Transfers counts approved and completed moves, here by kind and destination company and split by status: three company transfers (two to Bristol, one to Rotterdam) and two internal moves."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "icon": "/kx_employee_reassignment/static/description/images/art/benefit-01-history.svg",
+      "title": "Clean history on both sides",
+      "body": "Each company keeps its own versions, contracts and departure; the two records point to each other.",
+      "accent": "blue"
+    },
+    {
+      "icon": "/kx_employee_reassignment/static/description/images/art/benefit-02-decision.svg",
+      "title": "Every move on record",
+      "body": "Who asked, who approved, why and from when, in the chatter of one document.",
+      "accent": "orange"
+    },
+    {
+      "icon": "/kx_employee_reassignment/static/description/images/art/benefit-03-rekey.svg",
+      "title": "No re-keying",
+      "body": "The new employee is created with the data, user, badge and PIN the person already had.",
+      "accent": "blue"
+    },
+    {
+      "icon": "/kx_employee_reassignment/static/description/images/art/benefit-04-community.svg",
+      "title": "Works with Community",
+      "body": "Needs only the Employees app and its own Officer and Administrator roles. No new app, no new groups.",
+      "accent": "orange"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which Odoo apps does this module need?",
+      "a": "Only Employees (Odoo Community or Enterprise)."
+    },
+    {
+      "q": "Which Odoo version is supported?",
+      "a": "Odoo 19.0."
+    },
+    {
+      "q": "Odoo 19 already has employee versions. What does this add?",
+      "a": "Versions record what changed and from when. This module adds the request around it: the reason, the person who approved it, the effective date, and the system carrying it out on that date. It also handles moves to another company, which versions alone cannot."
+    },
+    {
+      "q": "Why not simply change the company on the employee?",
+      "a": "In Odoo 19 every past version follows the employee's company, so old contracts and history would be relabelled to the new company. Odoo itself advises a new employee per company; this module creates it and carries the person over."
+    },
+    {
+      "q": "What happens to the old employee record?",
+      "a": "Its running contract ends the day before the effective date, the departure is recorded with the reason Transfer, badge, PIN and user move to the new record, direct reports can be given a replacement manager, and the record is archived with a link to the new one."
+    },
+    {
+      "q": "What is carried to the new employee?",
+      "a": "Name, photo, private address and contacts, birth data, nationality, identification and passport numbers, family details, emergency contact, tags, work contact details, bank accounts (shared, not copied), and, if chosen, the badge, PIN and user account."
+    },
+    {
+      "q": "Who can approve a transfer?",
+      "a": "An HR Administrator allowed in the destination company (for a move inside a company, in that company). Nobody approves their own transfer, and HR Officers can prepare and submit but not decide."
+    },
+    {
+      "q": "Can the receiving branch approve without access to the sending company?",
+      "a": "Yes. The From side is recorded when the transfer is submitted, so the destination administrator reads it without access to the source company; the module makes the source-side changes itself after approval."
+    },
+    {
+      "q": "Can a transfer be approved for a later date?",
+      "a": "Yes. An approved transfer waits until its effective date; a daily job carries it out then. If something blocks it, it stays Approved and the reason is posted on it. Administrators can also use Carry Out Now."
+    },
+    {
+      "q": "What if the employee's user is not allowed in the destination company?",
+      "a": "The transfer says so before it can be submitted. The module never changes user access rights: an administrator grants the company in Settings, or HR unticks Link the User Account."
+    },
+    {
+      "q": "Does it move time-off balances or payslips?",
+      "a": "No. Allocations and payslips stay with the old employee and company, where they belong; leave policies differ by company and country. Enterprise Payroll keeps working from the old record's untouched versions."
+    },
+    {
+      "q": "Who can set a new wage or contract type on a transfer?",
+      "a": "Whoever may change wages on employees in your database: every HR Administrator in Odoo Community, Payroll Officers once the Payroll app is installed. For anyone else the two fields are read-only; the current terms still carry over when the transfer is carried out."
+    },
+    {
+      "q": "Can employees see their own transfer?",
+      "a": "No. Transfers are HR documents, often confidential until announced; HR hands the employee the printed letter."
+    },
+    {
+      "q": "Does it work on Odoo.sh and On-Premise?",
+      "a": "It is a standard module with no external service, so it runs wherever third-party modules can be installed: Odoo.sh and On-Premise, single or multi-company."
+    }
+  ]
+}
