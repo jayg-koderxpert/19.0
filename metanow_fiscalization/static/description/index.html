@@ -1,0 +1,147 @@
+<section class="container" style="padding-top: 24px; padding-bottom: 24px;">
+    <div class="row">
+        <div class="col-md-12 text-center">
+            <h2 style="color: #c4454d; font-weight: 700;">Fiskalizimi me efis</h2>
+            <h4 style="color: #141414;">Fiscalisation for Albania and Kosovo, for Odoo 19 customer invoices</h4>
+            <p class="lead" style="margin-top: 16px;">
+                Every customer invoice you post in Odoo is fiscalised through efis, with the Albanian
+                tax authority (CIS) or the Tax Administration of Kosovo (ATK), and comes back with its
+                fiscal number, its codes and the QR code your customer can verify. One module serves
+                both countries. Your accountants keep working in Odoo as before.
+            </p>
+        </div>
+    </div>
+    <div class="row" style="margin-top: 16px;">
+        <div class="col-md-12">
+            <img src="cover.png" class="img img-fluid" alt="Fiskalizimi me efis"/>
+        </div>
+    </div>
+</section>
+
+<section class="container" style="padding-top: 24px; padding-bottom: 24px;">
+    <div class="row">
+        <div class="col-md-12">
+            <h3 style="color: #c4454d;">Built for the fiscalisation laws of Albania and Kosovo</h3>
+            <p>
+                Since 2021, every invoice an Albanian business issues has to be registered with the tax
+                authority (Fiskalizimi, Law 87/2019) before it reaches the customer. In Kosovo, a sale
+                is registered with the Tax Administration of Kosovo (ATK) as a fiscal receipt
+                (e-kupon) before it is printed. efis is a fiscalisation platform by Metanow that does
+                this work: it signs, numbers and registers each document and follows it until it is
+                settled. This module connects Odoo to efis, so fiscalisation happens on posting,
+                without a second program.
+            </p>
+            <p>
+                Which rules a document follows is decided by the country profile of the efis your
+                company is paired with, not by a setting in Odoo. An Albanian and a Kosovo business
+                install the same module.
+            </p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <h4>What happens when you post an invoice</h4>
+            <ol>
+                <li>The module checks the invoice the way efis would, before a number is spent. If
+                    something is wrong, posting stops and you see the list of problems.</li>
+                <li>The invoice is sent to efis right after posting. efis registers it with the tax
+                    authority.</li>
+                <li>The fiscal number, the codes and the verification URL are written back on the
+                    invoice, and the invoice prints as efis's own PDF with the QR code.</li>
+            </ol>
+            <h4>In Albania</h4>
+            <ul>
+                <li>The invoice is registered with the central invoice system (CIS) and carries its
+                    NIVF and NSLF.</li>
+                <li>A credit note is registered as a correction of the invoice it reverses.</li>
+            </ul>
+            <h4>In Kosovo</h4>
+            <ul>
+                <li>The invoice is issued to ATK as a fiscal receipt (e-kupon) without a buyer, in
+                    euros (EUR), and prints in the Kosovo receipt layout with its NUIKF and QR code.</li>
+                <li>A credit note is issued as a return or a cancellation of that receipt.</li>
+                <li>Units, product categories and VAT rates are mapped to the codes ATK uses; the SEF
+                    identifier is read from efis.</li>
+                <li>For the till, the Point of Sale add-on prints Kosovo fiscal receipts, including
+                    offline receipts and paper receipts written during an outage.</li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <h4>Built to keep you compliant</h4>
+            <ul>
+                <li>An invoice sent for fiscalisation can no longer go back to draft, be cancelled or
+                    be deleted. It is corrected only by a corrective document.</li>
+                <li>A resend uses the same key, so an invoice is never registered twice.</li>
+                <li>Filters show the invoices waiting for efis and the ones that need your action.</li>
+                <li>No certificate or key is stored in Odoo. The certificate stays in efis.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="container" style="padding-top: 24px; padding-bottom: 24px;">
+    <div class="row">
+        <div class="col-md-12">
+            <h3 style="color: #c4454d;">The efis console</h3>
+            <p>
+                Behind the module, the efis web console shows every document, its state and its
+                deadline, the certificate and the registry codes, and issues the pairing code that
+                connects Odoo.
+            </p>
+            <img src="efis_home_screenshot.png" class="img img-fluid" alt="efis home: error queue, readiness and deadlines"/>
+            <p class="text-center" style="margin-top: 8px; margin-bottom: 24px;">Home: what needs action, readiness to issue, and the legal deadlines after an interruption.</p>
+            <img src="efis_documents_screenshot.png" class="img img-fluid" alt="efis documents list"/>
+            <p class="text-center" style="margin-top: 8px; margin-bottom: 24px;">Documents: every invoice with its fiscal number, codes and state.</p>
+            <img src="efis_document_screenshot.png" class="img img-fluid" alt="efis document detail"/>
+            <p class="text-center" style="margin-top: 8px; margin-bottom: 24px;">One document: the codes, the verification URL and its history.</p>
+            <img src="efis_pairing_screenshot.png" class="img img-fluid" alt="efis pairing code"/>
+            <p class="text-center" style="margin-top: 8px;">Pairing: the single-use code that connects your Odoo.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container" style="padding-top: 24px; padding-bottom: 24px;">
+    <div class="row">
+        <div class="col-md-6">
+            <h3 style="color: #c4454d;">Requires an efis account</h3>
+            <p>
+                efis is an external service run by Metanow. This module is its Odoo client and does
+                nothing on its own: you need an efis account for your business. To get one, write to
+                <a href="mailto:support@odoo.metanow.com">support@odoo.metanow.com</a> or visit
+                metanow.com.
+            </p>
+            <h4>What is sent, and when</h4>
+            <p>
+                Nothing leaves Odoo until an administrator turns fiscalisation on in Settings and
+                pairs the company with efis. From then on, each posted customer invoice is sent to efis:
+                the seller's tax number, address and registration codes, the buyer's name, identifier,
+                address, town and country, and the invoice's lines, taxes, totals and payment method.
+                efis registers it with the tax authority of your country (CIS in Albania, ATK in Kosovo)
+                and returns the result.
+            </p>
+        </div>
+        <div class="col-md-6">
+            <h3 style="color: #c4454d;">Setup in four steps</h3>
+            <ol>
+                <li>Install the module. It needs Invoicing.</li>
+                <li>In efis, issue a pairing code for the channel odoo.</li>
+                <li>In Odoo Settings, turn on Fiscalisation, enter the efis address and the code, and
+                    press Pair with efis.</li>
+                <li>Enter your registration codes, map payment methods on the sales journals, and press
+                    Check the configuration.</li>
+            </ol>
+            <h4>Limits</h4>
+            <ul>
+                <li>Odoo 19, Community or Enterprise, on Odoo.sh or self-hosted. Odoo Online cannot load
+                    this module.</li>
+                <li>A credit note efis could not register as a correction is refused before it is
+                    posted.</li>
+                <li>Texts are in English, with Albanian and Serbian (Latin) translations.</li>
+            </ul>
+            <h4>Support</h4>
+            <p>
+                <a href="mailto:support@odoo.metanow.com">support@odoo.metanow.com</a>
+            </p>
+        </div>
+    </div>
+</section>
