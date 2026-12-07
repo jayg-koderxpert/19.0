@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_expense_import_batch_user,expense.import.batch.user,model_hr_expense_import_batch,base.group_user,1,1,1,1
+access_expense_import_wizard_user,expense.import.wizard.user,model_hr_expense_import,base.group_user,1,1,1,1
+access_expense_import_issue_user,expense.import.issue.user,model_hr_expense_import_issue,base.group_user,1,1,1,1

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Import button in the control panel of the expense lists. -->
+    <record id="hr_expense_view_list_import_button" model="ir.ui.view">
+        <field name="name">hr.expense.list.import.button</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_expenses_analysis_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <header>
+                    <button name="%(hr_expense_import_action)d" type="action" string="Import Spreadsheet"
+                            display="always" class="btn-secondary"/>
+                </header>
+                <field name="import_batch_id" optional="hide" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_expense_view_form_import_batch" model="ir.ui.view">
+        <field name="name">hr.expense.form.import.batch</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='manager_id']" position="after">
+                <field name="import_batch_id" groups="hr_expense.group_hr_expense_team_approver"
+                       invisible="not import_batch_id" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_expense_view_search_import_batch" model="ir.ui.view">
+        <field name="name">hr.expense.search.import.batch</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_id']" position="after">
+                <field name="import_batch_id"/>
+            </xpath>
+            <xpath expr="//filter[@name='by_employee']" position="after">
+                <separator/>
+                <filter string="Imported" name="imported" domain="[('import_batch_id', '!=', False)]"/>
+            </xpath>
+            <xpath expr="//group[@name='group_filters']" position="inside">
+                <filter string="Import Batch" name="group_import_batch" context="{'group_by': 'import_batch_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

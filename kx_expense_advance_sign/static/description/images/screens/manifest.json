@@ -1,0 +1,176 @@
+{
+ "database": "kx_expense_advance_sign_test_capture (copy of kx_expense_advance_sign_test, prepared by dev_docs/kx_expense_advance_sign/scripts/prepare_capture_db.py, dropped after capture)",
+ "server": "http://localhost:8150 (gevent 8151), Odoo 19.0 Enterprise with Sign, no cron threads, outgoing mail to dev_docs/kx_expense_advance_sign/scripts/smtp_sink.py (port 18150 on 2026-10-16), --email-from notifications@harbourline.example",
+ "captured": "2026-10-16, TZ=Europe/London, viewport 1440x1002 at device scale 2, system Google Chrome via dev_docs/kx_expense_advance_sign/scripts/capture_shots.py; whole browser content area, cover-cropped (skill cover_crop, lossless) to exactly 1030x717 RGB PNG; overview.gif = listing skill scripts/make_gif.py, 900x626",
+ "order": "file order of shots.json (the overview GIF approves, signs and pays ADV/2026/0003; accountant-12-signed-pdf shows its result)",
+ "frames": [
+  {
+   "file": "images/screens/manager-01-policy.png",
+   "login": "ea_manager",
+   "url": "/odoo/action-kx_expense_advance_sign.advance_policy_action/1",
+   "shows": "Expenses > Configuration > Advance Policy of Harbourline Trading Ltd, edited by the expense administrator (no Settings right): 30 days to settle, reminders every 7 days to employee and approver, one open advance with Marcus Webb exempt, signature before payment with the shipped acknowledgement template, clearing in Miscellaneous Operations, Lena Fischer and Sofia Marquez for the to-dos",
+   "bytes": 103171,
+   "sha256": "eaad44a1a3e64ac76b1a559447557f1a1320395d0e3b413ed82fe8903cbf5a72"
+  },
+  {
+   "file": "images/screens/hr-01-employee-exemption.png",
+   "login": "ea_hr",
+   "url": "/odoo/action-hr.open_view_employee_list_my/9",
+   "shows": "Employee Marcus Webb opened by the HR officer, Settings tab: Expense approver Owen Hartley and 'May Hold Several Open Advances' ticked (the same exemption list as on the policy)",
+   "bytes": 91550,
+   "sha256": "b13f184feea7bf34aa0215413c7ef9d4b86f5b0704fa5c45b5c7d1e3b6acafe6"
+  },
+  {
+   "file": "images/screens/employee-02-one-open-refused.png",
+   "login": "ea_colleague",
+   "url": "/odoo/action-kx_expense_advance.expense_advance_action_mine",
+   "shows": "Tomas Okafor (no exemption) asks for a second advance from My Advance Requests and presses Submit: the dialog says he already has an open advance, ADV/2026/0002 (Paid), and must settle it first",
+   "bytes": 86891,
+   "sha256": "88a48cf290f271bbbf6f97d10232bc63545e0a07c7badd5d0d4e46a7c6b7e39f"
+  },
+  {
+   "file": "images/screens/lead-01-approve-activity.png",
+   "login": "ea_lead",
+   "url": "/odoo/action-kx_expense_advance.expense_advance_action_to_approve/3",
+   "shows": "Owen Hartley (Team Approver of Field Sales) opens Marcus Webb's submitted advance from Advances to Approve: Approve / Refuse in the header, and in the chatter the 'Approve Advance' activity assigned to him, details expanded",
+   "bytes": 136109,
+   "sha256": "d2204846fa0ac05c87263a1ea47bc8a05a28c306bb20a0fdeef93913db693533"
+  },
+  {
+   "file": "images/screens/approver-03-own-advance-refused.png",
+   "login": "ea_approver",
+   "url": "/odoo/action-kx_expense_advance.expense_advance_action_to_approve/9",
+   "shows": "Priya Raman (All Approver) presses Approve on her own advance ADV/2026/0009: refused, somebody else has to decide it",
+   "bytes": 114665,
+   "sha256": "7ecb8d40b4f2260da94fa1825cbc56b222a02d39fbe6e3dc179118be28d984e4"
+  },
+  {
+   "file": "images/screens/accountant-03-pay-refused-until-signed.png",
+   "login": "ea_accountant",
+   "url": "/odoo/action-kx_expense_advance.expense_advance_action_to_pay/4",
+   "shows": "Aisha Khan's approved advance ADV/2026/0004, acknowledgement Waiting for Signature: Pay is refused until she has signed",
+   "bytes": 149034,
+   "sha256": "013b20f145a64e5796d2a55ea337e2e88b2460990e095aa907113ee21b05dcd4"
+  },
+  {
+   "file": "images/screens/signer-01-sign-page.png",
+   "login": "public",
+   "url": "SQL: SELECT substring(body_html from '(/sign/document/mail/3/[^\"]*)') FROM mail_mail WHERE body_html LIKE '%/sign/document/mail/3/%' ORDER BY id DESC LIMIT 1",
+   "shows": "The signing link of the e-mail opened by Aisha Khan, not logged in, in Odoo Sign: the one-page 'Acknowledgement of an Expense Advance' with company, employee, ADV/2026/0004, $520.00, 'Within 30 days of payment' and the purpose already filled in from the advance, and Sign's 'Click to start'",
+   "bytes": 159623,
+   "sha256": "46d529724b8f38336369091f391b8ad65fc73e5a649c83f5b626007b72e6f46f"
+  },
+  {
+   "file": "images/screens/accountant-01-signed-advance.png",
+   "login": "ea_accountant",
+   "url": "/odoo/action-kx_expense_advance.expense_advance_action_all/1",
+   "shows": "Nadia Brennan's paid advance ADV/2026/0001 from All Advance Requests: Signed badge, Settle By, smart buttons (Expenses, Journal Entry, Acknowledgement, Settlement Entries), Settlement tab with the acknowledgement status, signing date and Sign request, and in the chatter Sign's 'fully signed' note with the signed PDF and certificate",
+   "bytes": 235642,
+   "sha256": "87cd031717d1af7c55a7c623efadcd1a7a37aacf8ceb8950987f9f1e4166125e"
+  },
+  {
+   "file": "images/screens/accountant-05-settlement-entries.png",
+   "login": "ea_accountant",
+   "url": "/odoo/action-kx_expense_advance.expense_advance_action_all/1",
+   "shows": "Settlement Entries smart button of ADV/2026/0001: core's Journal Entries list (account.view_move_tree) with the two posted clearing entries in Miscellaneous Operations, their dates, references and totals",
+   "bytes": 67536,
+   "sha256": "1b504a962bd0d6b7ad1769bc638083a147a676a7c3cdbb0228d87aedc415f9f4"
+  },
+  {
+   "file": "images/screens/accountant-06-clearing-entry.png",
+   "login": "ea_accountant",
+   "url": "/odoo/action-account.action_move_journal_line/3",
+   "shows": "Clearing entry MISC/2026/10/0001, posted: Expense Advance ADV/2026/0001, Advance Entry 'Expense Clearing', Cleared Expense; debit Account Payable (Nadia Brennan) 196.00, credit 141500 Employee Advances 196.00",
+   "bytes": 119976,
+   "sha256": "d721190afa4530c3b65d415d17846f1e35f9dacd275bf3736049890b322c57c9"
+  },
+  {
+   "file": "images/screens/accountant-10-expense-cleared.png",
+   "login": "ea_accountant",
+   "url": "/odoo/action-hr_expense.hr_expense_actions_all/1",
+   "shows": "The expense 'Leeds - Hotel Royal, 2 nights': Paid, against advance ADV/2026/0001, Advance Clearing Entry MISC/2026/10/0001",
+   "bytes": 112230,
+   "sha256": "2e65eb88389d9ee24bd1f68f36c201f48cda636b66f1220fd3426b25faa44754"
+  },
+  {
+   "file": "images/screens/accountant-07-close-dialog.png",
+   "login": "ea_accountant",
+   "url": "/odoo/action-kx_expense_advance.expense_advance_action_all/1",
+   "shows": "Close ADV/2026/0001 dialog: 350.00 unspent, Returned in Cash or Bank (chosen) or Recovered from Salary, Received In Bank, date and note",
+   "bytes": 202285,
+   "sha256": "41650a37d52d92ab9646b273d7848f25dfd918e75767d9b2a3e344a17bf3b7a4"
+  },
+  {
+   "file": "images/screens/accountant-11-salary-recovery.png",
+   "login": "ea_accountant",
+   "url": "/odoo/action-kx_expense_advance.expense_advance_action_all/5",
+   "shows": "Elena Rossi's ADV/2026/0005 closed with salary recovery: Settled, unspent balance recovered from salary, and the 'Recover Advance from Salary' to-do for Sofia Marquez (payroll) in the chatter",
+   "bytes": 237051,
+   "sha256": "789b3f634e928301e80cb2a4781e1a6ae188da4ee8000d33972caa2d417b1888"
+  },
+  {
+   "file": "images/screens/accountant-08-overdue-list.png",
+   "login": "ea_accountant",
+   "url": "/odoo/action-kx_expense_advance_sign.advance_action_overdue",
+   "shows": "Advances > Overdue: Tomas Okafor's ADV/2026/0002 in red, settle by 09/19/2026, Signed, Paid",
+   "bytes": 50635,
+   "sha256": "09c6b52a561b98ac8ff74c7007773b04e94552733cd7de6cedd0c3a890019a05"
+  },
+  {
+   "file": "images/screens/accountant-09-overdue-form.png",
+   "login": "ea_accountant",
+   "url": "/odoo/action-kx_expense_advance_sign.advance_action_overdue/2",
+   "shows": "ADV/2026/0002 with the red Overdue ribbon and Settle By in red; chatter: the reminder to Tomas and the '7 days overdue' to-do for his approver Owen Hartley",
+   "bytes": 242467,
+   "sha256": "9fdfd7bc5250c7dfa66b10e0d301eb2204b205a90b5d848f5cb89b810e8fc1a1"
+  },
+  {
+   "file": "images/screens/approver-02-allocation-draft.png",
+   "login": "ea_approver",
+   "url": "/odoo/action-kx_expense_advance_sign.advance_allocation_action/2",
+   "shows": "Draft allocation 'Warehouse stock count, Felixstowe': Add a Whole Department (Warehouse Operations, 150.00 each), two lines (Aisha Khan, Greta Lund) with category Travel & Accommodation, total 300.00, Confirm",
+   "bytes": 113320,
+   "sha256": "c6607ae3cfc5aa6abf84975c96584a675bb0329f3a2bbbdb52907fe14c824386"
+  },
+  {
+   "file": "images/screens/approver-01-allocation.png",
+   "login": "ea_approver",
+   "url": "/odoo/action-kx_expense_advance_sign.advance_allocation_action/1",
+   "shows": "Confirmed allocation ALLOC/2026/0001 'Retail Expo Birmingham': three employees with Trade Fair Costs, total 1,500.00, Advances smart button (3), chatter '3 advance(s) created ... 3 approved now'",
+   "bytes": 111449,
+   "sha256": "742763d9f27a654b7024e59f706ac7887cfec570cabf4ca471a79cacfc20c304"
+  },
+  {
+   "file": "images/screens/employee-01-my-advance.png",
+   "login": "ea_employee",
+   "url": "/odoo/action-kx_expense_advance.expense_advance_action_mine/1",
+   "shows": "Nadia Brennan's own paid advance from My Advance Requests: Signed, Settle By read-only, only the Expenses smart button, no Pay / Close / Request Signature",
+   "bytes": 243252,
+   "sha256": "54115925661a038adb72e03a4e1d807c285434b87235fbfc4707c2cf92c592b5"
+  },
+  {
+   "file": "images/screens/manager-02-printed-request.png",
+   "login": "ea_manager",
+   "url": "/report/html/kx_expense_advance.expense_advance_report/1",
+   "shows": "Expense Advance Request PDF of ADV/2026/0001 (HTML render of the same report): company logo, the request lines and the box 'Acknowledged by the employee. Signed electronically on 03 Oct 2026 through Odoo Sign ...'",
+   "bytes": 114335,
+   "sha256": "65ae204b9fafe447fad302f482059edfe94bc2449a24eb7fcbabe899b43721d3"
+  },
+  {
+   "file": "images/overview.gif",
+   "login": "ea_accountant, ea_lead, public",
+   "url": "/odoo/action-kx_expense_advance.expense_advance_action_to_approve",
+   "shows": "The primary workflow end to end on ADV/2026/0003 (Marcus Webb, Field Sales): the team lead opens Advances to Approve, approves and presses Request Signature (Waiting for Signature); Marcus opens the e-mailed link without logging in (the opened page is not a frame: the readable still signer-01 shows it), goes to the signature field, signs the auto-filled acknowledgement in Odoo Sign and validates (It's signed!); the accountant opens the advance from Advances to Pay, now Signed with the signed copy filed in the chatter, presses Pay and the advance is Paid with its Settle By date. Mutates the database: last.",
+   "bytes": 539612,
+   "sha256": "8d4f9c6e790cdc127ed548289bae9af0fb98a77b13ced4fda53d65899e02052d"
+  },
+  {
+   "file": "images/screens/accountant-12-signed-pdf.png",
+   "login": "ea_accountant",
+   "url": "/odoo/action-kx_expense_advance.expense_advance_action_all/3",
+   "shows": "After the overview run: the signed acknowledgement that Odoo Sign filed on ADV/2026/0003 (Marcus Webb), opened from the advance's attachments in Odoo's viewer: the auto-filled fields, Marcus's signature from the signing page and the signing date",
+   "bytes": 163643,
+   "sha256": "eacd4e53360236031723736ee6c748b2454600d6fe269c30025cdc4ce0e7e945"
+  }
+ ]
+}

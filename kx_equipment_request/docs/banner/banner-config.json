@@ -1,0 +1,47 @@
+{
+ "_comment": "Inputs for build_banner.py. Every module is this file with different paths and content; the script is shared.",
+ "module": "kx_equipment_request",
+ "display_name": "Equipment Requests and Handover",
+ "_display_name_source": "__manifest__.py 'name'",
+ "reference_gif": "/home/nikunj/Documents/workspace/.claude/skills/kx-banner-logo-kit/assets/banner-reference.gif",
+ "geometry": "banner-geometry.json",
+ "report": "banner-report.json",
+ "logo_png": "logo.png",
+ "output_gif": "../../static/description/banner.gif",
+ "backup_gif": "banner.gif.bak",
+ "_features_source": "listing-content.json features[].title / [].icon",
+ "features": [
+  {
+   "title": "Mixed requests",
+   "glyph": "../../static/description/images/art/feature-01-request.svg"
+  },
+  {
+   "title": "Manager approval",
+   "glyph": "../../static/description/images/art/feature-02-approve.svg"
+  },
+  {
+   "title": "Register handover",
+   "glyph": "../../static/description/images/art/feature-03-register.svg"
+  },
+  {
+   "title": "Stock issue",
+   "glyph": "../../static/description/images/art/feature-04-stock.svg"
+  },
+  {
+   "title": "Access lines",
+   "glyph": "../../static/description/images/art/feature-05-access.svg"
+  },
+  {
+   "title": "Replace units",
+   "glyph": "../../static/description/images/art/feature-06-replace.svg"
+  },
+  {
+   "title": "Receipt & form",
+   "glyph": "../../static/description/images/art/feature-07-receipt.svg"
+  },
+  {
+   "title": "Repair costs",
+   "glyph": "../../static/description/images/art/feature-08-repair.svg"
+  }
+ ]
+}

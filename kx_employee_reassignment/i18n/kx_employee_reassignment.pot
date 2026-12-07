@@ -1,0 +1,1313 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* kx_employee_reassignment
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-14 12:04+0000\n"
+"PO-Revision-Date: 2026-10-14 12:04+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "%(company)s pays in %(currency)s: enter the new wage before approving."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid ""
+"%(count)s direct report(s) of %(employee)s will be left without a manager."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "%(employee)s already has an open transfer: %(other)s."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid ""
+"%(employee)s has versions planned after the effective date; a new contract "
+"cannot start before them."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "%(employee)s is archived."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid ""
+"%(employee)s manages %(departments)s. Those departments keep this manager "
+"until you change them."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "%(employee)s, effective %(date)s."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "%(name)s can be carried out from %(date)s, once approved."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "%(name)s cannot go ahead:"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "%(name)s could not be carried out: %(error)s"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "%(record)s does not belong to %(company)s."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid ""
+"%(user)s cannot approve this transfer: the approver must be an HR "
+"Administrator allowed in %(company)s and not the person being transferred."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.actions.report,print_report_name:kx_employee_reassignment.action_report_transfer_letter
+msgid "'Transfer Letter - %s' % (object.employee_name or object.name)"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.transfer_letter_document
+msgid ", effective"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.hr_employee_view_form_transfer
+msgid ""
+"<i class=\"fa fa-sign-in me-1\" title=\"Transferred from\"/>\n"
+"                        <span>Transferred from</span>"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.hr_employee_view_form_transfer
+msgid ""
+"<i class=\"fa fa-sign-out me-1\" title=\"Transferred to\"/>\n"
+"                        <span>Transferred to</span>"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid ""
+"<span class=\"o_stat_text\">New Employee</span>\n"
+"                                <span class=\"o_stat_text\">Record</span>"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.hr_employee_view_form_transfer
+msgid "<span class=\"o_stat_text\">Transfers</span>"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.transfer_letter_document
+msgid "<span>Employee</span><br/>"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.transfer_letter_document
+msgid "<span>For the company</span><br/>"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.transfer_letter_document
+msgid "<span>Transfer confirmation</span>"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.transfer_letter_document
+msgid "<strong>Reason:</strong>"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid ""
+"A contract of %(employee)s starts on or after the effective date; it cannot "
+"be ended the day before. Change the effective date or that contract first."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.actions.act_window,help:kx_employee_reassignment.action_employee_transfer
+msgid ""
+"A transfer moves a person to another department, job, manager or site, or to another\n"
+"               company or branch. It is approved by an HR Administrator and carried out on its\n"
+"               effective date, keeping the person's history intact."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.transfer_letter_document
+msgid ""
+"All other terms of your employment remain unchanged unless agreed "
+"separately."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "An employee cannot be their own manager."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid "Approve"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+#: model:ir.model.fields.selection,name:kx_employee_reassignment.selection__hr_employee_transfer__state__approved
+msgid "Approved"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.actions.act_window,help:kx_employee_reassignment.action_employee_transfer_analysis
+msgid ""
+"Approved and completed transfers are counted here by kind, company, "
+"department and month."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__approver_id
+msgid "Approver"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid "Back to Draft"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "Badge ID %(badge)s is already used by %(other)s."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__can_edit_destination
+msgid "Can Edit Destination"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__can_set_pay
+msgid "Can Set Pay"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid "Cancel Transfer"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields.selection,name:kx_employee_reassignment.selection__hr_employee_transfer__state__cancelled
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid "Cancelled"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__applied_on
+msgid "Carried Out On"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid "Carry Out Now"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid "Carry Over"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid "Carry out this transfer now?"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "Choose the HR Administrator who approves the transfer."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.transfer_letter_document
+msgid "Company"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_search
+msgid "Company Transfers"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,help:kx_employee_reassignment.field_hr_employee_transfer__company_id
+msgid "Company the employee works for when the transfer is prepared."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields.selection,name:kx_employee_reassignment.selection__hr_employee_transfer__transfer_type__company
+msgid "Company transfer"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid "Contract Terms"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__create_uid
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer_refusal__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__create_date
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer_refusal__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.transfer_letter_document
+msgid "Dear"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "Decide transfer %(name)s"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__decided_by_id
+msgid "Decided By"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__decided_on
+msgid "Decided On"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid "Decision"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.transfer_letter_document
+msgid "Department"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__source_department_id
+msgid "Department Left"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__dest_currency_id
+msgid "Destination Currency"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__direct_report_count
+msgid "Direct Reports"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_refusal_view_form
+msgid "Discard"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__display_name
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer_refusal__display_name
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_report_kx_employee_reassignment_transfer_letter__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields.selection,name:kx_employee_reassignment.selection__hr_employee_transfer__state__done
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid "Done"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields.selection,name:kx_employee_reassignment.selection__hr_employee_transfer__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__is_due
+msgid "Due"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__effective_date
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_search
+msgid "Effective Date"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_search
+msgid "Effective Month"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model,name:kx_employee_reassignment.model_hr_employee
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__employee_id
+msgid "Employee"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__employee_name
+msgid "Employee Name"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model,name:kx_employee_reassignment.model_hr_employee_transfer
+msgid "Employee Transfer"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.actions.server,name:kx_employee_reassignment.cron_carry_out_due_transfers_ir_actions_server
+msgid "Employee Transfers: carry out approved transfers that are due"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,help:kx_employee_reassignment.field_hr_employee_transfer__new_contract
+msgid ""
+"End the running contract the day before the effective date and start a new "
+"one on the effective date."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,help:kx_employee_reassignment.field_hr_employee_transfer__effective_date
+msgid "First day in the new post. The change is carried out on this day."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,help:kx_employee_reassignment.field_hr_employee_transfer__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid "From"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__company_id
+msgid "From Company"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__from_department
+msgid "From Department"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__from_job
+msgid "From Job Position"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__from_job_title
+msgid "From Job Title"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__from_manager
+msgid "From Manager"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__from_address
+msgid "From Work Address"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__from_location
+msgid "From Work Location"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__from_schedule
+msgid "From Working Hours"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.transfer_letter_document
+msgid "From the effective date"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,help:kx_employee_reassignment.field_hr_employee_transfer__move_badge_pin
+msgid ""
+"Give the badge ID and PIN to the new employee record and clear them on the "
+"old one."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "Give the reason for the refusal."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "Give the reason for the transfer."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,help:kx_employee_reassignment.field_hr_employee_transfer__approver_id
+msgid "HR Administrator of the destination company asked to decide."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid ""
+"HR Officers can only withdraw or reopen transfers they prepared themselves. "
+"%(name)s was prepared by %(user)s."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee__id
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__id
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer_refusal__id
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_report_kx_employee_reassignment_transfer_letter__id
+msgid "ID"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,help:kx_employee_reassignment.field_hr_employee_transfer__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,help:kx_employee_reassignment.field_hr_employee_transfer__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,help:kx_employee_reassignment.field_hr_employee_transfer__message_has_error
+#: model:ir.model.fields,help:kx_employee_reassignment.field_hr_employee_transfer__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_search
+msgid "Internal Moves"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__note
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid "Internal Notes"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields.selection,name:kx_employee_reassignment.selection__hr_employee_transfer__transfer_type__internal
+msgid "Internal move"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid "Job Position"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.transfer_letter_document
+msgid "Job Title"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__transfer_type
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_search
+msgid "Kind"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__write_uid
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer_refusal__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__write_date
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer_refusal__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,help:kx_employee_reassignment.field_hr_employee_transfer__contract_type_id
+msgid "Leave empty to keep the current contract type."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,help:kx_employee_reassignment.field_hr_employee_transfer__dest_company_id
+msgid ""
+"Leave the employee's own company for a move inside the company. Pick another"
+" company or branch to transfer the person there."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__link_user
+msgid "Link the User Account"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,help:kx_employee_reassignment.field_hr_employee_transfer__link_user
+msgid ""
+"Link the employee's login to the new employee record. The user must already "
+"be allowed in the destination company."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.transfer_letter_document
+msgid "Manager"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,help:kx_employee_reassignment.field_hr_employee_transfer__new_wage
+msgid ""
+"Monthly gross wage in the destination company's currency. Leave at zero to "
+"keep the current wage."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__move_badge_pin
+msgid "Move Badge ID and PIN"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "Moved by transfer %(name)s, effective %(date)s."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "New"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__contract_type_id
+msgid "New Contract Type"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__new_employee_id
+msgid "New Employee Record"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__replacement_manager_id
+msgid "New Manager for Direct Reports"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/hr_employee.py:0
+msgid "New Transfer"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__new_wage
+msgid "New Wage"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.actions.act_window,help:kx_employee_reassignment.action_employee_transfer_analysis
+msgid "No approved transfers yet"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid "Notes for HR only, not printed on the letter."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid ""
+"Nothing to change: pick at least one new value (department, job, manager, "
+"work address, location, working hours or contract terms)."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,help:kx_employee_reassignment.field_hr_employee_transfer__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,help:kx_employee_reassignment.field_hr_employee_transfer__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "Only HR Administrators can decide or carry out transfers."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "Only HR Officers can prepare transfers."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "Only approved transfers can be carried out."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid ""
+"Only draft or cancelled transfers can be deleted. %(name)s is %(state)s."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "Only draft transfers can be submitted."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "Only refused or cancelled transfers go back to draft."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "Only someone who manages contracts can enter it."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "Only submitted transfers can be approved."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "Only submitted transfers can be refused."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.hr_employee_view_form_transfer
+msgid "Open"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.actions.act_window,help:kx_employee_reassignment.action_employee_transfer
+msgid "Plan a move of an employee"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "Please note"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid "Print Letter"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__reason
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid "Reason"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer_refusal__reason
+msgid "Reason for Refusal"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__name
+msgid "Reference"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__refusal_reason
+msgid "Refusal Reason"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_refusal_view_form
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid "Refuse"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_refusal_view_form
+msgid "Refuse Transfer"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model,name:kx_employee_reassignment.model_hr_employee_transfer_refusal
+msgid "Refuse an Employee Transfer"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+#: model:ir.model.fields.selection,name:kx_employee_reassignment.selection__hr_employee_transfer__state__refused
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid "Refused"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "Refused: %(reason)s"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid "Result"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__result_version_id
+msgid "Resulting Version"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_search
+msgid "Scheduled"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__new_contract
+msgid "Start a New Contract"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__state
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_search
+msgid "Status"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,help:kx_employee_reassignment.field_hr_employee_transfer__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid "Submit"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields.selection,name:kx_employee_reassignment.selection__hr_employee_transfer__state__submitted
+msgid "Submitted"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__submitted_by_id
+msgid "Submitted By"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__submitted_on
+msgid "Submitted On"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_refusal_view_form
+msgid "Tell HR and the requester why this move does not go ahead."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "The PIN of %(employee)s is already used by %(other)s in %(company)s."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "The destination company %(company)s is archived."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid ""
+"The effective date %(date)s is before the employee's latest version "
+"(%(latest)s). A transfer cannot rewrite history: choose %(latest)s or later."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,help:kx_employee_reassignment.field_hr_employee_transfer__had_contract
+msgid "The employee is under contract on the day before the effective date."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,help:kx_employee_reassignment.field_hr_employee__transferred_from_id
+msgid "The employee record of this person in the company they came from."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,help:kx_employee_reassignment.field_hr_employee__transferred_to_id
+msgid "The employee record of this person in the company they moved to."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,help:kx_employee_reassignment.field_hr_employee_transfer__replacement_manager_id
+msgid ""
+"The employee's direct reports get this manager when the transfer is carried "
+"out. Leave empty and they are left without a manager."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,help:kx_employee_reassignment.field_hr_employee_transfer__employee_user_id
+msgid "The login linked to the employee when the transfer was prepared."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid ""
+"The new manager for direct reports must be another active employee of "
+"%(company)s."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "The status and decision of a transfer change only through its buttons."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+#: code:addons/kx_employee_reassignment/report/transfer_letter.py:0
+msgid "The transfer letter is available once the transfer is approved."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid ""
+"The user %(user)s is not allowed in %(company)s. Ask an administrator to add"
+" %(company)s to the user's allowed companies (Settings > Users), or untick "
+"\"Link the User Account\". This module never changes user rights."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid "To"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_search
+msgid "To Approve"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_search
+msgid "To Approve (Mine)"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__dest_company_id
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_search
+msgid "To Company"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__dest_department_id
+msgid "To Department"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__dest_job_id
+msgid "To Job Position"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__dest_job_title
+msgid "To Job Title"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__dest_manager_id
+msgid "To Manager"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__dest_address_id
+msgid "To Work Address"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__dest_work_location_id
+msgid "To Work Location"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__dest_calendar_id
+msgid "To Working Hours"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+#: model:hr.departure.reason,name:kx_employee_reassignment.departure_reason_transfer
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer_refusal__transfer_id
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.hr_employee_view_form_transfer
+msgid "Transfer"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "Transfer %(name)s can no longer be changed (status: %(state)s)."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "Transfer %(name)s cannot be cancelled (status: %(state)s)."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.actions.act_window,name:kx_employee_reassignment.action_employee_transfer_analysis
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_graph
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_pivot
+msgid "Transfer Analysis"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee__transfer_count
+msgid "Transfer Count"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.actions.report,name:kx_employee_reassignment.action_report_transfer_letter
+#: model:ir.model,name:kx_employee_reassignment.model_report_kx_employee_reassignment_transfer_letter
+msgid "Transfer Letter"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "Transfer carried out."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "Transfer not carried out"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee__transferred_from_id
+msgid "Transferred From"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee__transferred_to_id
+msgid "Transferred To"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "Transferred from %(company)s by %(name)s, effective %(date)s."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid ""
+"Transferred to %(company)s by %(name)s; continues as a new employee record "
+"from %(date)s."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "Transferred to %(company)s from %(date)s (%(name)s)."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.actions.act_window,name:kx_employee_reassignment.action_employee_transfer
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee__transfer_ids
+#: model:ir.ui.menu,name:kx_employee_reassignment.menu_employee_transfer
+#: model:ir.ui.menu,name:kx_employee_reassignment.menu_employee_transfer_analysis
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_list
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_search
+msgid "Transfers"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,help:kx_employee_reassignment.field_hr_employee_transfer__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid "Unchanged"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__had_contract
+msgid "Under Contract"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.transfer_letter_document
+msgid "Until now"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__employee_user_id
+msgid "User Account"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.transfer_letter_document
+msgid "We confirm the following change to your position at"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.transfer_letter_document
+msgid "We confirm your transfer from"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,field_description:kx_employee_reassignment.field_hr_employee_transfer__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,help:kx_employee_reassignment.field_hr_employee_transfer__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid ""
+"Why is the person moving? e.g. Opening of the Bristol site, promotion to "
+"supervisor..."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model:ir.model.fields,help:kx_employee_reassignment.field_hr_employee_transfer__reason
+msgid "Why the move is made. Needed before submitting."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid "Withdraw this transfer?"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.transfer_letter_document
+msgid "Work Address"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+msgid "Work Location"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.employee_transfer_view_form
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.transfer_letter_document
+msgid "Working Hours"
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "You are not allowed in %(company)s, the destination of %(name)s."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "You are not allowed in %(company)s, where %(name)s takes place."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid ""
+"You are not allowed to change wages or contract types, so you cannot set the"
+" new wage or contract type of a transfer. Ask someone who manages contracts."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#. odoo-python
+#: code:addons/kx_employee_reassignment/models/employee_transfer.py:0
+msgid "You cannot decide or carry out your own transfer (%(name)s)."
+msgstr ""
+
+#. module: kx_employee_reassignment
+#: model_terms:ir.ui.view,arch_db:kx_employee_reassignment.transfer_letter_document
+msgid "to"
+msgstr ""

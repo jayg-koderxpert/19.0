@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- The main company's policy, with the defaults of the specification.
+             Its clearing journal is set by the post-install hook. -->
+        <record id="advance_policy_main_company" model="hr.expense.advance.policy">
+            <field name="company_id" ref="base.main_company"/>
+            <field name="acknowledgement_template_id" ref="advance_acknowledgement_template"/>
+        </record>
+    </data>
+</odoo>

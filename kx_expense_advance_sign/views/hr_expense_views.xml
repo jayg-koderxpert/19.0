@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hr_expense_view_form_advance_clearing" model="ir.ui.view">
+        <field name="name">hr.expense.form.advance.clearing</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="kx_expense_advance.hr_expense_view_form_inherit_advance"/>
+        <field name="arch" type="xml">
+            <field name="advance_remaining" position="after">
+                <field name="advance_clearing_move_id" readonly="1"
+                       invisible="not advance_clearing_move_id"
+                       groups="account.group_account_invoice"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

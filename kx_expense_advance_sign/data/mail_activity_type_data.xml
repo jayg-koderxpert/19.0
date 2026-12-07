@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="mail_activity_advance_approve" model="mail.activity.type">
+            <field name="name">Approve Advance</field>
+            <field name="icon">fa-check-square-o</field>
+            <field name="res_model">hr.expense.advance</field>
+            <field name="delay_count">2</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="mail_activity_advance_pay" model="mail.activity.type">
+            <field name="name">Pay Advance</field>
+            <field name="icon">fa-money</field>
+            <field name="res_model">hr.expense.advance</field>
+            <field name="delay_count">2</field>
+            <field name="sequence">41</field>
+        </record>
+        <record id="mail_activity_advance_overdue" model="mail.activity.type">
+            <field name="name">Overdue Advance</field>
+            <field name="icon">fa-clock-o</field>
+            <field name="res_model">hr.expense.advance</field>
+            <field name="delay_count">3</field>
+            <field name="sequence">42</field>
+        </record>
+        <record id="mail_activity_advance_salary" model="mail.activity.type">
+            <field name="name">Recover Advance from Salary</field>
+            <field name="icon">fa-university</field>
+            <field name="res_model">hr.expense.advance</field>
+            <field name="delay_count">5</field>
+            <field name="sequence">43</field>
+        </record>
+    </data>
+</odoo>

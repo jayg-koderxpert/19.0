@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_employee_view_form_equipment_requests" model="ir.ui.view">
+        <field name="name">hr.employee.form.equipment.requests</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_equipment_requests" type="object" class="oe_stat_button"
+                        icon="fa-inbox" invisible="not equipment_request_count">
+                    <field name="equipment_request_count" widget="statinfo" string="Equipment Requests"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

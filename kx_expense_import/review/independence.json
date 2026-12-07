@@ -1,0 +1,414 @@
+{
+  "schema": "kx-independence/1",
+  "target_series": "19.0",
+  "verdict": "CLEAR",
+  "vendor": {
+    "root": "/home/nikunj/Documents/workspace/All Modules/Mdarj-b5492e9a4f6cc4a0e31d7b09ce76f1e9bd1bb99f/17 new just code/odoo_expense_import_excel",
+    "module_dir": "odoo_expense_import_excel",
+    "manifest_file": "__manifest__.py",
+    "name": "Import Expense and Expense Sheet from Excel",
+    "author": "Probuse Consulting Service Pvt. Ltd.",
+    "license": "Other proprietary",
+    "version": "5.1.16",
+    "depends": [
+      "hr_expense"
+    ],
+    "odoo_series": null,
+    "odoo_series_evidence": "not declared ('5.1.16'); syntax puts it below 13.0",
+    "odoo_series_confidence": "unknown",
+    "source_files": 6,
+    "source_lines": 420,
+    "models": [
+      "multiple.expense.import"
+    ],
+    "inherits": [],
+    "field_count": 3,
+    "method_count": 1,
+    "version_hits": [
+      {
+        "rule": "py_api_one_multi",
+        "file": "wizard/multipal_expense_import_wizard.py",
+        "lines": [
+          38
+        ],
+        "count": 1,
+        "removed_in": "13.0",
+        "severity": "error",
+        "note": "@api.one / @api.multi were removed in 13.0"
+      }
+    ],
+    "security_counts": {
+      "sudo": 5,
+      "t_raw": 0,
+      "raw_sql_format": 0,
+      "hardcoded_secret": 0,
+      "bare_except": 2
+    }
+  },
+  "kx": {
+    "root": "/home/nikunj/Documents/workspace/kx_custom_v19/v19_hr_migrated/kx_expense_import",
+    "module_dir": "kx_expense_import",
+    "manifest_file": "__manifest__.py",
+    "name": "Expense Import from Spreadsheets",
+    "author": "KoderXpert Technologies Private Limited",
+    "license": "OPL-1",
+    "version": "19.0.1.0.0",
+    "depends": [
+      "hr_expense"
+    ],
+    "odoo_series": "19.0",
+    "odoo_series_evidence": "manifest version key '19.0.1.0.0'",
+    "odoo_series_confidence": "declared",
+    "source_files": 21,
+    "source_lines": 2786,
+    "models": [
+      "hr.expense.import",
+      "hr.expense.import.batch",
+      "hr.expense.import.issue"
+    ],
+    "inherits": [
+      "hr.expense",
+      "mail.thread"
+    ],
+    "field_count": 33,
+    "method_count": 116,
+    "version_hits": [],
+    "security_counts": {
+      "sudo": 2,
+      "t_raw": 0,
+      "raw_sql_format": 0,
+      "hardcoded_secret": 0,
+      "bare_except": 0
+    }
+  },
+  "version_skew": {
+    "vendor_series": null,
+    "kx_series": "19.0",
+    "skew": true,
+    "vendor_evidence": "not declared ('5.1.16'); syntax puts it below 13.0",
+    "vendor_era_hits": [
+      {
+        "rule": "py_api_one_multi",
+        "file": "wizard/multipal_expense_import_wizard.py",
+        "lines": [
+          38
+        ],
+        "count": 1,
+        "removed_in": "13.0",
+        "severity": "error",
+        "note": "@api.one / @api.multi were removed in 13.0"
+      }
+    ],
+    "kx_era_errors": [],
+    "kx_era_verify": []
+  },
+  "identifier_overlap": {
+    "models": [],
+    "fields": [],
+    "methods": [],
+    "classes": [],
+    "xml_ids": [],
+    "templates": [],
+    "xml_fields": [],
+    "csv_ids": [],
+    "selectors": [],
+    "field_defs": []
+  },
+  "inherited_models_shared": [],
+  "file_path_overlap": [],
+  "string_overlap": [],
+  "string_overlap_count": 0,
+  "comment_overlap": [],
+  "comment_overlap_count": 0,
+  "csv_label_overlap": [],
+  "asset_hash_overlap": [],
+  "near_duplicates": {
+    "verbatim": [
+      {
+        "kind": "verbatim",
+        "kx_file": "wizard/hr_expense_import_views.xml",
+        "vendor_file": "wizard/multipal_expense_import_wizard_view.xml",
+        "containment": 0.222,
+        "jaccard": 0.084,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            26,
+            30
+          ],
+          [
+            59,
+            60
+          ],
+          [
+            65,
+            68
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            15
+          ],
+          [
+            27,
+            28
+          ],
+          [
+            33,
+            36
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/hr_expense_import_batch_views.xml",
+        "vendor_file": "wizard/multipal_expense_import_wizard_view.xml",
+        "containment": 0.154,
+        "jaccard": 0.04,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            25,
+            28
+          ],
+          [
+            53,
+            53
+          ],
+          [
+            59,
+            59
+          ],
+          [
+            64,
+            64
+          ],
+          [
+            85,
+            85
+          ],
+          [
+            89,
+            92
+          ],
+          [
+            113,
+            114
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            15
+          ],
+          [
+            28,
+            28
+          ],
+          [
+            33,
+            34
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/menus.xml",
+        "vendor_file": "wizard/multipal_expense_import_wizard_view.xml",
+        "containment": 0.147,
+        "jaccard": 0.026,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            1
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    ],
+    "structural": [
+      {
+        "kind": "structural",
+        "kx_file": "wizard/hr_expense_import_views.xml",
+        "vendor_file": "wizard/multipal_expense_import_wizard_view.xml",
+        "containment": 0.374,
+        "jaccard": 0.155,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            20,
+            21
+          ],
+          [
+            25,
+            30
+          ],
+          [
+            36,
+            38
+          ],
+          [
+            52,
+            60
+          ],
+          [
+            64,
+            69
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            19,
+            20
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            32,
+            39
+          ]
+        ]
+      }
+    ]
+  },
+  "convergence_control": {
+    "structural_similarity_to_vendor": 0.259,
+    "baselines": [
+      {
+        "addon": "maintenance",
+        "similarity": 0.202
+      },
+      {
+        "addon": "fleet",
+        "similarity": 0.177
+      },
+      {
+        "addon": "lunch",
+        "similarity": 0.155
+      },
+      {
+        "addon": "sale_margin",
+        "similarity": 0.31
+      }
+    ],
+    "baseline_max": 0.31,
+    "lift": 0.84,
+    "missing_baselines": [],
+    "common_vocabulary_size": 1797
+  },
+  "kx_identifier_leaks": [],
+  "gates": [
+    {
+      "id": "G1",
+      "title": "Module technical name is kx_<feature>",
+      "status": "PASS",
+      "detail": "directory is 'kx_expense_import'"
+    },
+    {
+      "id": "G2",
+      "title": "No kx/ks fragment inside identifiers or file names",
+      "status": "PASS",
+      "detail": "0 leaked identifier(s)"
+    },
+    {
+      "id": "G3",
+      "title": "No non-standard identifier shared with the vendor",
+      "status": "PASS",
+      "detail": "none"
+    },
+    {
+      "id": "G4",
+      "title": "No non-skeleton file path shared with the vendor",
+      "status": "PASS",
+      "detail": "0 shared path(s)"
+    },
+    {
+      "id": "G5",
+      "title": "No user-facing string survives verbatim",
+      "status": "PASS",
+      "detail": "0 shared string(s)"
+    },
+    {
+      "id": "G6",
+      "title": "No comment survives verbatim",
+      "status": "PASS",
+      "detail": "0 shared comment(s)"
+    },
+    {
+      "id": "G7",
+      "title": "No asset shares a content hash with the vendor",
+      "status": "PASS",
+      "detail": "0 identical asset(s)"
+    },
+    {
+      "id": "G8",
+      "title": "No file pair above the verbatim near-duplicate band",
+      "status": "PASS",
+      "detail": "0 pair(s) >= 0.25, 3 flagged for review (unrelated-addon control: 1 - see references/plagiarism.md 12.1, this gate still has no usable control and a G8-only BLOCKED is unproven)"
+    },
+    {
+      "id": "G9",
+      "title": "Structural similarity is no higher than to unrelated addons",
+      "status": "PASS",
+      "detail": "vendor 0.259 vs control max 0.310 (lift 0.84, limit 1.60)"
+    },
+    {
+      "id": "G10",
+      "title": "No vendor-era Odoo syntax survives in the kx module",
+      "status": "PASS",
+      "detail": "0 error-severity hit(s); 0 to verify against 19.0 source"
+    },
+    {
+      "id": "G11",
+      "title": "kx manifest targets 19.0 with license and author set",
+      "status": "PASS",
+      "detail": "version='19.0.1.0.0' license='OPL-1' author='KoderXpert Technologies Private Limited'"
+    }
+  ],
+  "thresholds": {
+    "k_gram": 9,
+    "window": 4,
+    "verbatim_investigate": 0.1,
+    "verbatim_high": 0.25,
+    "structural_investigate": 0.35,
+    "structural_high": 0.6,
+    "lift_high": 1.6
+  }
+}

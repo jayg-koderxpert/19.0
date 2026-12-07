@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Everyone works on the batches they imported themselves. -->
+    <record id="expense_import_batch_rule_own" model="ir.rule">
+        <field name="name">Expense import batch: own batches</field>
+        <field name="model_id" ref="model_hr_expense_import_batch"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- All Approvers see every batch of their companies (read only). -->
+    <record id="expense_import_batch_rule_approver_read" model="ir.rule">
+        <field name="name">Expense import batch: all approvers read all</field>
+        <field name="model_id" ref="model_hr_expense_import_batch"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('hr_expense.group_hr_expense_user'))]"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Expense administrators manage every batch (undo included). -->
+    <record id="expense_import_batch_rule_admin" model="ir.rule">
+        <field name="name">Expense import batch: administrators</field>
+        <field name="model_id" ref="model_hr_expense_import_batch"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('hr_expense.group_hr_expense_manager'))]"/>
+    </record>
+
+    <record id="expense_import_batch_rule_company" model="ir.rule">
+        <field name="name">Expense import batch: allowed companies</field>
+        <field name="model_id" ref="model_hr_expense_import_batch"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- The import window holds the uploaded spreadsheet: only its creator may
+         open it (Odoo 19 does not limit transient records to their creator). -->
+    <record id="expense_import_wizard_rule_own" model="ir.rule">
+        <field name="name">Expense import window: own only</field>
+        <field name="model_id" ref="model_hr_expense_import"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="expense_import_issue_rule_own" model="ir.rule">
+        <field name="name">Expense import problems: own only</field>
+        <field name="model_id" ref="model_hr_expense_import_issue"/>
+        <field name="domain_force">[('wizard_id.create_uid', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+</odoo>

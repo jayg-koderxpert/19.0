@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_equipment_request_user,equipment.request user,model_equipment_request,base.group_user,1,1,1,1
+access_equipment_request_line_user,equipment.request.line user,model_equipment_request_line,base.group_user,1,1,1,1
+access_equipment_request_policy_officer,equipment.request.policy officer,model_equipment_request_policy,group_equipment_request_officer,1,0,0,0
+access_equipment_request_policy_admin,equipment.request.policy admin,model_equipment_request_policy,group_equipment_request_admin,1,1,1,0
+access_equipment_request_refuse_wizard_user,equipment.request.refuse.wizard user,model_equipment_request_refuse_wizard,base.group_user,1,1,1,0
+access_equipment_request_line_outcome_wizard_officer,equipment.request.line.outcome.wizard officer,model_equipment_request_line_outcome_wizard,group_equipment_request_officer,1,1,1,0
+access_equipment_request_unit_assign_wizard_officer,equipment.request.unit.assign.wizard officer,model_equipment_request_unit_assign_wizard,group_equipment_request_officer,1,1,1,0

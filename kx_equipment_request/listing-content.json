@@ -1,0 +1,266 @@
+{
+  "app_name": "Equipment Requests and Handover",
+  "hero": {
+    "chip": "EQUIP",
+    "title": "Requested, Approved, Handed Over",
+    "art": "/kx_equipment_request/static/description/images/art/hero.svg"
+  },
+  "overview": {
+    "text": "puts a request in front of Odoo's equipment register. An employee asks for a laptop, a headset, a box of cables or a software seat and says why; their manager approves; IT fulfils each line from the right place - a specific unit from the Maintenance register, assigned to the employee with its serial number, stock items on one internal transfer, or access marked as provided. The employee confirms receipt and a handover form with signature lines can be printed, so the company always knows who holds what and why.",
+    "media": "/kx_equipment_request/static/description/images/overview.gif"
+  },
+  "why": {
+    "headline": "Who has which laptop, and who said yes?",
+    "body": "Odoo Maintenance keeps a register of company equipment and who holds it, but nothing in front of it: a new starter's kit is an email to IT, the approval lives in someone's inbox, the laptop is assigned by hand without a record of why, and a broken one is replaced with no trace of the swap or the repair bill. This module turns that into one request with an approver, a handover and a receipt, and writes every item into Odoo's own register against the employee.",
+    "art": "/kx_equipment_request/static/description/images/art/why.svg",
+    "cards": [
+      {
+        "icon": "/kx_equipment_request/static/description/images/art/why-01-approval.svg",
+        "title": "Asked and approved",
+        "body": "The reporting manager decides; nobody approves their own request, and the reason is on record."
+      },
+      {
+        "icon": "/kx_equipment_request/static/description/images/art/why-02-register.svg",
+        "title": "Straight into the register",
+        "body": "Units are assigned through Odoo Maintenance itself, so the Equipment button and departures just work."
+      },
+      {
+        "icon": "/kx_equipment_request/static/description/images/art/why-03-receipt.svg",
+        "title": "Signed for",
+        "body": "The employee confirms receipt and a handover form lists models and serial numbers."
+      }
+    ]
+  },
+  "features": [
+    {
+      "icon": "/kx_equipment_request/static/description/images/art/feature-01-request.svg",
+      "title": "Mixed requests",
+      "body": "One request holds register equipment, stock items and access or software lines, each with its own details."
+    },
+    {
+      "icon": "/kx_equipment_request/static/description/images/art/feature-02-approve.svg",
+      "title": "Manager approval",
+      "body": "The approver comes from the reporting line. Nobody approves their own request; IT decides when nobody can."
+    },
+    {
+      "icon": "/kx_equipment_request/static/description/images/art/feature-03-register.svg",
+      "title": "Register handover",
+      "body": "IT picks a free unit by name or serial; it is assigned to the employee through Odoo's own fields."
+    },
+    {
+      "icon": "/kx_equipment_request/static/description/images/art/feature-04-stock.svg",
+      "title": "Stock issue",
+      "body": "Stock items leave on one confirmed internal transfer; backorders and cancellations keep each line right."
+    },
+    {
+      "icon": "/kx_equipment_request/static/description/images/art/feature-05-access.svg",
+      "title": "Access lines",
+      "body": "Software seats and accounts are marked Provided, or Not Provided with a reason, never with a password."
+    },
+    {
+      "icon": "/kx_equipment_request/static/description/images/art/feature-06-replace.svg",
+      "title": "Replace units",
+      "body": "Damaged units go to repair, lost ones are archived, upgrades go back to the pool, all on handover."
+    },
+    {
+      "icon": "/kx_equipment_request/static/description/images/art/feature-07-receipt.svg",
+      "title": "Receipt & form",
+      "body": "The employee confirms receipt; a handover form lists items, serials, returns and signature lines."
+    },
+    {
+      "icon": "/kx_equipment_request/static/description/images/art/feature-08-repair.svg",
+      "title": "Repair costs",
+      "body": "Log Repair Expense on a maintenance request opens a normal expense; costs show on the equipment."
+    }
+  ],
+  "walkthrough": {
+    "chip": "How this module works",
+    "slides": [
+      {
+        "screen": "/kx_equipment_request/static/description/images/screens/admin-01-policy.png",
+        "title": "One policy per company",
+        "body": "Maintenance > Configuration > Equipment Request Policy, opened by the module administrator, who has no Settings right: manager approval on, Nadia Costa as the default IT contact, and the location stock items are issued to."
+      },
+      {
+        "screen": "/kx_equipment_request/static/description/images/screens/employee-01-new-request.png",
+        "title": "Ask for what you need",
+        "body": "Daniel's draft under My Requests: employee, department and approver are filled in. He adds a reason and two items, a monitor that replaces his flickering Dell U2723QE (1 free) and a wireless mouse (39 on hand)."
+      },
+      {
+        "screen": "/kx_equipment_request/static/description/images/screens/employee-02-item-dialog.png",
+        "title": "Equipment, stock item or access",
+        "body": "Each item is a register unit of a category, a product kept in stock, or an access or software seat. This monitor line replaces the unit Daniel holds, with Damaged as the reason."
+      },
+      {
+        "screen": "/kx_equipment_request/static/description/images/screens/employee-03-reason-missing.png",
+        "title": "No reason, no request",
+        "body": "Daniel clears the reason and presses Submit. The module refuses it with \"Explain why the equipment is needed before submitting.\""
+      },
+      {
+        "screen": "/kx_equipment_request/static/description/images/screens/manager-01-to-approve.png",
+        "title": "Approve or refuse",
+        "body": "Maya sees Priya's request under To Approve, with a to-do: a laptop upgrade that replaces Latitude 5420/LT-0901 and a USB headset (0 on hand). She can approve or refuse; a manager gets no handover buttons."
+      },
+      {
+        "screen": "/kx_equipment_request/static/description/images/screens/manager-02-refuse-dialog.png",
+        "title": "A no comes with a reason",
+        "body": "Refuse opens a dialog that asks for the reason the employee will see. Here Maya types one, then discards it and approves the request instead."
+      },
+      {
+        "screen": "/kx_equipment_request/static/description/images/screens/employee-04-refused.png",
+        "title": "The employee sees why",
+        "body": "Oscar's refused request carries a red Refused ribbon. The Decision and Receipt tab shows who refused it, when and why, and Reset to Draft lets him change it and ask again."
+      },
+      {
+        "screen": "/kx_equipment_request/static/description/images/screens/it-01-own-request.png",
+        "title": "Never your own request",
+        "body": "Ivo from IT decides requests that have no approver, but this one is his own: it shows no Approve or Refuse button. Harper Lane, his manager, has the to-do to decide it."
+      },
+      {
+        "screen": "/kx_equipment_request/static/description/images/screens/it-02-to-fulfil-form.png",
+        "title": "Everything IT needs on one screen",
+        "body": "Priya's approved request under To Fulfil: Hand Over on the laptop line, a Not Provided button (crossed circle) on each line, Issue Stock Items in the header, and handover to-dos for Ivo and Nadia."
+      },
+      {
+        "screen": "/kx_equipment_request/static/description/images/screens/it-03-hand-over-taken-back.png",
+        "title": "New laptop out, old one back",
+        "body": "Hand Over offers only free units of the category. Ivo picks ThinkPad X1 Carbon/LT-1004, and the Taken Back block shows Latitude 5420/LT-0901 coming back as an upgrade."
+      },
+      {
+        "screen": "/kx_equipment_request/static/description/images/screens/it-04-not-provided.png",
+        "title": "Not provided, with a reason",
+        "body": "The headset is out of stock, so Ivo marks the line Not Provided. The reason is required and is recorded on the request; with both lines settled, the request is delivered."
+      },
+      {
+        "screen": "/kx_equipment_request/static/description/images/screens/it-05-stock-transfer.png",
+        "title": "A normal transfer for the warehouse",
+        "body": "Stock items leave on one internal transfer, with the employee as contact and a link to the request. Here only 3 of 5 cables were available, so a backorder keeps the rest pending."
+      },
+      {
+        "screen": "/kx_equipment_request/static/description/images/screens/it-06-delivered-with-replacement.png",
+        "title": "The swap stays on record",
+        "body": "Daniel's delivered request shows the laptop line with Replaces Latitude 5420/LT-0900 and Unit Handed Over ThinkPad T14/LT-1002. The chatter records the old unit taken back as Damaged."
+      },
+      {
+        "screen": "/kx_equipment_request/static/description/images/screens/it-07-equipment-register-unit.png",
+        "title": "Odoo's own equipment record",
+        "body": "The unit is assigned to the employee in the Maintenance register, with Assigned Through pointing to the request and the handover in its chatter."
+      },
+      {
+        "screen": "/kx_equipment_request/static/description/images/screens/employee-05-received.png",
+        "title": "The employee confirms receipt",
+        "body": "After Confirm Receipt the request carries a green Received ribbon. The Decision and Receipt tab shows who approved it, when it was delivered, the days it took and who confirmed receipt."
+      },
+      {
+        "screen": "/kx_equipment_request/static/description/images/screens/employee-06-handover-form.png",
+        "title": "A receipt worth signing",
+        "body": "Print Handover Form: the item handed over with model and serial number, the unit taken back and why, the receipt confirmed in Odoo, and signature lines for the employee and IT."
+      },
+      {
+        "screen": "/kx_equipment_request/static/description/images/screens/repair-01-maintenance-request.png",
+        "title": "A repair request for the damaged unit",
+        "body": "Taking back a damaged unit raised this corrective maintenance request. Log Repair Expense is in its header, and the Repair Expenses button shows $85.00 already logged."
+      },
+      {
+        "screen": "/kx_equipment_request/static/description/images/screens/repair-02-expense.png",
+        "title": "A normal expense, already linked",
+        "body": "The repair bill is an ordinary draft expense, pre-filled with the description, the maintenance request and the repaired equipment. It goes through the usual expense approval."
+      },
+      {
+        "screen": "/kx_equipment_request/static/description/images/screens/repair-03-equipment-costs.png",
+        "title": "Repair costs on the unit",
+        "body": "The returned laptop now shows Repair Costs $85.00 next to its maintenance count, so the next \"repair or replace?\" question has a number behind it."
+      },
+      {
+        "screen": "/kx_equipment_request/static/description/images/screens/it-08-kanban-all.png",
+        "title": "Where every request stands",
+        "body": "All Requests shows every request as a card by status, from Draft to Delivered, with the employee, department, Needed By date and progress. Refused and Cancelled are folded at the side."
+      },
+      {
+        "screen": "/kx_equipment_request/static/description/images/screens/it-09-analysis.png",
+        "title": "Demand and service level",
+        "body": "Analysis counts requested items by department and type, here with the average Days to Deliver added as a second measure."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "icon": "/kx_equipment_request/static/description/images/art/benefit-01-who-holds.svg",
+      "title": "Know who holds what",
+      "body": "Every item ends up in the Maintenance register against a named employee, with the request behind it.",
+      "accent": "blue"
+    },
+    {
+      "icon": "/kx_equipment_request/static/description/images/art/benefit-02-decision.svg",
+      "title": "Every yes on record",
+      "body": "Who asked, who approved, who handed over and when the employee confirmed, in one chatter.",
+      "accent": "orange"
+    },
+    {
+      "icon": "/kx_equipment_request/static/description/images/art/benefit-03-repair-cost.svg",
+      "title": "Repair or replace?",
+      "body": "Repair costs add up per unit, so the next replacement is a decision backed by numbers.",
+      "accent": "blue"
+    },
+    {
+      "icon": "/kx_equipment_request/static/description/images/art/benefit-04-core.svg",
+      "title": "Built on core Odoo",
+      "body": "Maintenance, Inventory and Expenses do the work they already do. Community edition is enough.",
+      "accent": "orange"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which Odoo apps does this module need?",
+      "a": "Employees, Maintenance, Inventory and Expenses (all Odoo Community; installing the module installs them)."
+    },
+    {
+      "q": "Which Odoo version is supported?",
+      "a": "Odoo 19.0, Community or Enterprise."
+    },
+    {
+      "q": "Where do I find the menus?",
+      "a": "Inside the Maintenance app, under Equipment Requests: My Requests, To Approve, To Fulfil, All Requests, Analysis; the policy is under Maintenance > Configuration > Equipment Request Policy."
+    },
+    {
+      "q": "Who approves a request?",
+      "a": "The employee's manager, or else the manager of their department. Nobody approves a request that is for them or that they raised. When nobody in the reporting line can decide, an Equipment Requests Officer does. Approval can be switched off per company in the policy."
+    },
+    {
+      "q": "Which access rights does IT need?",
+      "a": "Equipment Requests: Officer to hand over units and mark lines provided. Issuing stock items also needs Inventory: User, which the Officer role does not include on purpose; without it the Issue Stock Items button is hidden. The policy is edited by Equipment Requests: Administrator."
+    },
+    {
+      "q": "Does it replace the Maintenance equipment register?",
+      "a": "No. It uses it. Units are assigned with Maintenance's own fields, so the employee's Equipment button, maintenance requests and the departure wizard keep working as before."
+    },
+    {
+      "q": "What happens when an item cannot be supplied?",
+      "a": "IT marks the line Not Provided with a reason (for example, on order). The request completes when every line is either fulfilled or not provided."
+    },
+    {
+      "q": "What happens to the unit an employee hands back?",
+      "a": "On handover it is unassigned. If it was damaged, a corrective maintenance request is raised; if it was lost or stolen, it is archived after IT confirms; an upgrade simply returns it to the pool."
+    },
+    {
+      "q": "How are stock items issued?",
+      "a": "On one confirmed internal transfer per request, from the location in the policy to an Issued to employees location created on first use. Lines are fulfilled with the quantity actually validated; backorders and cancellations are followed."
+    },
+    {
+      "q": "Can an employee claim a repair cost?",
+      "a": "Yes. Log Repair Expense on the maintenance request opens a normal expense, pre-filled and linked to the equipment. It goes through the usual expense approval; the module never creates expenses by itself."
+    },
+    {
+      "q": "What if an employee has no Odoo login?",
+      "a": "An officer raises the request for them, the approver still comes from the reporting line, and IT confirms receipt on their behalf; the handover form says so."
+    },
+    {
+      "q": "Can employees see each other's requests?",
+      "a": "No. Employees see their own requests, approvers see the ones waiting for them, and officers see all requests of their companies."
+    },
+    {
+      "q": "Does it work on Odoo.sh and On-Premise?",
+      "a": "It is a standard module with no external service, so it runs wherever third-party modules can be installed: Odoo.sh and On-Premise, single or multi-company."
+    }
+  ]
+}

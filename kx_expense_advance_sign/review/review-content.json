@@ -1,0 +1,401 @@
+{
+ "module": {
+  "kx": "kx_expense_advance_sign",
+  "vendor": "hr_expense_advance_omax",
+  "reviewer": "Claude (HR batch stage-3 agent) for Nikunj L, KoderXpert",
+  "date": "2026-10-14",
+  "vendor_series_resolved": "17.0 (with 16.0-era habits)",
+  "vendor_series_confidence": "resolved by the reviewer: the manifest version '1.0' carries no series; the vendor's pre-install hook refuses any server whose series is not 17.0, and it extends the expense-report (sheet) model that exists up to 17.x; see section 2"
+ },
+ "summary": "The vendor app (OMAX Informatics 'HR Expense Advance | HR Advance Expense | Mass Advance Expense', manifest 1.0, OPL-1, 17.0) is a complete advance app: an employee requests an advance, an approver approves or rejects it by e-mail-notified steps, paying posts an entry, expenses are created against it, a dialog creates advances for several employees, a second advance is blocked while one is unsettled, an Excel wizard exports them, a daily mail reminds people of late advances, and the printed voucher shows the saved Sign signature images of submitter and approver. Its settlement replaces Odoo's expense posting and overrides how every journal item computes debit and credit. kx_expense_advance_sign is not a rebuild of that app: the request/approve/pay/settle core already exists in KoderXpert's own kx_expense_advance (built in August 2026 from a different vendor's module), and this module EXTENDS it with only what was missing - a real signature workflow through Enterprise Sign (the vendor never asks anyone to sign), payment gated on that signature, settle-by dates with cadence reminders, the one-open-advance rule at submit, allocations as a persisted document, team-approver routing that mirrors core 19.0 expenses, and a separate reconciled clearing entry instead of a replaced posting. The two modules share no model, field, XML id, template or comment. What they share is Odoo convention: three class names Odoo uses for inherited models, three action method names that come from the KX base module, three skeleton file paths, two ir.sequence field names, a core domain and the label 'Submitted by' (the base module's own field label). Structurally the KX module resembles the vendor less than it resembles an unrelated Odoo addon (0.247 against a control maximum of 0.375, lift 0.66). Reviewer conclusion: REVIEW (justified) - the scanner's BLOCKED rests on G3, G4, G5 and G8 only, every hit is explained in section 8 with a core or base-module control, and G2, G6, G7, G9 and G10 are clean. Nothing was renamed to pass a gate.",
+ "process": {
+  "source_opened": "2026-10-14 (stage 1, separate agent)",
+  "source_opened_note": "read once for extraction into dev_docs/kx_expense_advance_sign/spec.md, SECURITY_NOTES.md and ENHANCEMENT_IDEAS.md (prose only; spec.md section 0 records that nothing was transcribed)",
+  "source_closed": "2026-10-14",
+  "source_closed_note": "closed after the three documents were written. Stage 2 (build, tests, docs) ran as a different agent from the three documents and the KX base module only, and never opened, listed or grepped the vendor directory (MIGRATION_RUN_LOG.md, stage-2 entry). The vendor directory was reopened only by this stage-3 agent, after the build was frozen, for the scan and to locate the flagged lines - no module code was changed afterwards",
+  "spec_files": [
+   "dev_docs/kx_expense_advance_sign/spec.md",
+   "dev_docs/kx_expense_advance_sign/SECURITY_NOTES.md",
+   "dev_docs/kx_expense_advance_sign/ENHANCEMENT_IDEAS.md",
+   "kx_custom_v19/Modules/hr/kx_expense_advance (KoderXpert base module, extended, not edited)"
+  ],
+  "notes": "Vendor series: manifest version '1.0' (no series; the scan reports 'unknown' and reads the syntax as below 15.0 because of single-record create overrides and t-esc). Resolved from evidence 2-4: the package sits under '17 new just code', its __init__ pre-install check refuses any series but 17.0, it extends the expense report (sheet) model removed in 18.0, and it still carries <tree>, a hand-built oe_chatter div, view_mode 'tree', states= field arguments and a cron numbercall. Conclusion: a 17.0 module written with 16.0 habits. Supplementary scan: the KX BASE module kx_expense_advance (built 2026-08-21 from Probuse's employee_expense_advance, before this vendor was ever read) against this vendor scores lift 0.69 and shares 'job_id', 'Job Position' and 'Submitted by' - the same ordinary vocabulary, from a module this vendor never touched (review/control-base-module.txt)."
+ },
+ "version_migration": [
+  {
+   "area": "Expense reports",
+   "before": "extends the expense report (sheet) and its posting",
+   "after": "hooks the 19.0 per-expense posting (one in_receipt per employee) and its reset/reverse",
+   "reason": "hr.expense.sheet was removed in 18.0; 19.0 posts expenses directly (spec.md section 10)"
+  },
+  {
+   "area": "Expense state",
+   "before": "writes the payment state of the expense by hand",
+   "after": "reconciles the receivable/payable line and lets core's stored compute say Paid",
+   "reason": "19.0 expense state is a stored compute from approval and payment state"
+  },
+  {
+   "area": "Views",
+   "before": "<tree>, view_mode tree, hand-built oe_chatter div",
+   "after": "<list>, list,form, <chatter/>",
+   "reason": "list root tag and chatter tag since 18.0"
+  },
+  {
+   "area": "Field readonly",
+   "before": "states= keyword arguments on fields",
+   "after": "readonly/invisible expressions in the views plus write guards in Python",
+   "reason": "states= removed in 17.0"
+  },
+  {
+   "area": "Scheduled action",
+   "before": "cron with numbercall",
+   "after": "ir.cron without numbercall/doall",
+   "reason": "fields removed in 18.0"
+  },
+  {
+   "area": "Mail templates",
+   "before": "templates with a lang expression in ${...} syntax",
+   "after": "chatter notifications to the employee partner and mail.activity to approvers",
+   "reason": "${} inline templates are invalid in 19.0; the notification design is also a fix (section 9, S10)"
+  },
+  {
+   "area": "Settings",
+   "before": "res.config.settings fields and a global system parameter",
+   "after": "one hr.expense.advance.policy record per company, editable by expense administrators",
+   "reason": "19.0 Settings needs the system right, which an expense manager lacks"
+  },
+  {
+   "area": "Saved signatures",
+   "before": "report reads the users' saved Sign signature directly",
+   "after": "elevated read scoped to the three users who acted, inside the report only, option off by default",
+   "reason": "res.users.sign_signature is restricted to system administrators in 19.0"
+  },
+  {
+   "area": "ORM",
+   "before": "single-record create overrides, _sql_constraints, t-esc",
+   "after": "@api.model_create_multi, models.Constraint, t-out",
+   "reason": "19.0 API (expense_advance.py line 205, advance_policy.py line 96, report templates)"
+  },
+  {
+   "area": "Excel",
+   "before": "xlwt workbook wizard",
+   "after": "core list export (xlsx) with new search filters",
+   "reason": "xlwt is not a 19.0 dependency; core export respects record rules"
+  }
+ ],
+ "version_migration_notes": {},
+ "parity": [
+  {
+   "capability": "Request, approve/reject, pay with a posted entry, expenses against the advance",
+   "vendor": "in the app",
+   "kx": "provided by the KX base module kx_expense_advance (not rebuilt here)",
+   "status": "carried by base",
+   "note": "spec.md section 1; this module only adds guards to those transitions"
+  },
+  {
+   "capability": "Approval routing",
+   "vendor": "any member of the approver group; no own-advance rule",
+   "kx": "core 19.0 expense matrix: all-approver, team approver for their people, nobody below administrator decides own",
+   "status": "improved",
+   "note": "expense_advance.py _decision_block_reason (line 308), security.xml team-approver rule (line 7)"
+  },
+  {
+   "capability": "Notifications",
+   "vendor": "mails to whole groups on submit/approve/reject",
+   "kx": "one Approve Advance activity for the responsible approver; chatter notifications to the employee",
+   "status": "improved",
+   "note": "expense_advance.py _schedule_approval_activity (line 381), _notify_employee (line 277)"
+  },
+  {
+   "capability": "One open advance",
+   "vendor": "checked when a new form opens; counts drafts and rejections",
+   "kx": "checked at submit; counts only submitted/approved/paid; exemptions on the policy and employee",
+   "status": "improved",
+   "note": "expense_advance.py _open_advance_in_the_way (line 346), action_submit (line 363)"
+  },
+  {
+   "capability": "Mass advances",
+   "vendor": "transient dialog open to every user",
+   "kx": "persisted allocation document for expense approvers: lines, Add Department, confirm once, cancel rules",
+   "status": "improved",
+   "note": "models/advance_allocation.py action_confirm (line 106), action_add_department (line 87)"
+  },
+  {
+   "capability": "Late-advance reminders",
+   "vendor": "mail on exactly N days late, global parameter",
+   "kx": "per-company cadence with last-reminder date; employee message + approver overdue to-do",
+   "status": "improved",
+   "note": "expense_advance.py _cron_remind_overdue_advances (line 633)"
+  },
+  {
+   "capability": "Settlement accounting",
+   "vendor": "replaces core expense posting and overrides journal-item debit/credit",
+   "kx": "core posting untouched; separate reconciled clearing entry; undone before reset/reverse",
+   "status": "improved",
+   "note": "models/hr_expense.py _clear_against_advances (line 47), _undo_advance_clearing (line 111)"
+  },
+  {
+   "capability": "Signatures",
+   "vendor": "saved signature images printed on the voucher",
+   "kx": "real Sign request for an acknowledgement; saved-signature block optional and scoped",
+   "status": "improved",
+   "note": "expense_advance.py action_request_acknowledgement (line 540), _report_signature_rows (line 682)"
+  },
+  {
+   "capability": "Excel report wizard",
+   "vendor": "xlwt wizard with filters",
+   "kx": "not rebuilt: core export plus Overdue / Waiting for signature / Signed / allocation filters",
+   "status": "deliberately dropped",
+   "note": "spec.md section 12; SECURITY_NOTES S9"
+  },
+  {
+   "capability": "Journal-item debit/credit override",
+   "vendor": "database-wide override",
+   "kx": "not carried - a defect, not a feature",
+   "status": "deliberately dropped",
+   "note": "SECURITY_NOTES S1"
+  },
+  {
+   "capability": "Install-time series check",
+   "vendor": "pre-init hook calling the version service",
+   "kx": "not carried; the manifest version does this",
+   "status": "deliberately dropped",
+   "note": "SECURITY_NOTES S18"
+  },
+  {
+   "capability": "Signed acknowledgement through Odoo Sign",
+   "vendor": "none",
+   "kx": "shipped template + auto-filled fields, signer = employee work contact, signed PDF filed on the advance",
+   "status": "new",
+   "note": "data/advance_sign_template_data.xml, data/advance_acknowledgement.pdf"
+  },
+  {
+   "capability": "Pay gated on the signature",
+   "vendor": "none",
+   "kx": "policy switch; Pay refused with the reason",
+   "status": "new",
+   "note": "expense_advance.py _check_signature_before_payment (line 474)"
+  },
+  {
+   "capability": "Settle-by date",
+   "vendor": "none (days late counted from payment)",
+   "kx": "proposed at payment, editable by approvers/accountants, Overdue filter, ribbon",
+   "status": "new",
+   "note": "expense_advance.py _check_settle_by_date (line 130), action_pay (line 450)"
+  },
+  {
+   "capability": "Close with cash return or salary recovery",
+   "vendor": "cash return only inside the replaced posting",
+   "kx": "close dialog: posted return entry, or payroll to-do",
+   "status": "new",
+   "note": "wizard/advance_close_wizard.py _post_return_entry (line 68), _ask_payroll (line 118)"
+  }
+ ],
+ "enhancements": [
+  {
+   "title": "Every transition checked on the server",
+   "detail": "Approve/refuse follow the core expense matrix for every caller; Pay checks the signature rule; policy and allocations have least-privilege access rows; nothing is open to an empty group.",
+   "evidence": "models/expense_advance.py _check_can_decide (line 331), action_pay (line 450); security/ir.model.access.csv"
+  },
+  {
+   "title": "Ledger that nets to zero",
+   "detail": "Posting an employee-paid expense against an advance posts a clearing entry (debit payable, credit holding account) and reconciles it with the receipt; reset or reversal undoes it first; manual reset of a clearing entry is refused.",
+   "evidence": "models/hr_expense.py _clear_against_advances (line 47), AccountMove._post (line 178), button_draft (line 204), _reverse_moves (line 209)"
+  },
+  {
+   "title": "Reminders that cannot be missed",
+   "detail": "Cadence plus last-reminder date per company instead of an exact-day match; archived approver noted once.",
+   "evidence": "models/expense_advance.py _send_overdue_reminder (line 649)"
+  },
+  {
+   "title": "Open-advance rule that does not lock people out",
+   "detail": "At submit, one query, only money asked for or out, exemptions.",
+   "evidence": "models/expense_advance.py _open_advance_in_the_way (line 346)"
+  },
+  {
+   "title": "Allocations as a document",
+   "detail": "Persisted, totalled, confirmed once, cancellable until an advance is paid; approve immediately except own.",
+   "evidence": "models/advance_allocation.py action_confirm (line 106), action_cancel (line 153)"
+  }
+ ],
+ "new_features": [
+  {
+   "title": "Signed acknowledgement through Enterprise Sign",
+   "detail": "A KX-authored one-page PDF and Sign template with auto-filled read-only fields; request created elevated only after the advance rights check, only from the policy template, signer = employee; one waiting request at a time; cancelled with the advance.",
+   "evidence": "models/expense_advance.py action_request_acknowledgement (line 540), _cancel_waiting_acknowledgement (line 581); data/advance_sign_template_data.xml"
+  },
+  {
+   "title": "Signature before payment",
+   "detail": "Policy switch; Pay refused with a message naming the missing signature.",
+   "evidence": "models/expense_advance.py _check_signature_before_payment (line 474)"
+  },
+  {
+   "title": "Per-company Advance Policy record",
+   "detail": "Editable by expense administrators without the Settings right.",
+   "evidence": "models/advance_policy.py (line 5), views/advance_policy_views.xml"
+  },
+  {
+   "title": "Close dialog: cash return or salary recovery",
+   "detail": "Posted return entry to a bank/cash journal, or a to-do for the payroll responsible.",
+   "evidence": "wizard/advance_close_wizard.py action_confirm (line 42)"
+  }
+ ],
+ "residual_similarity": [
+  {
+   "item": "G3 - class names AccountMove, HrEmployee, HrExpense",
+   "why_unavoidable": "Odoo names the Python class of an inherited model after the model; core 19.0 itself declares class HrEmployee and HrExpense in several addons and AccountMove in dozens. KX puts AccountMove in models/hr_expense.py beside the expense logic, not in its own file as the vendor does."
+  },
+  {
+   "item": "G3 - method names action_submit, action_approve, action_pay",
+   "why_unavoidable": "These are the KX BASE module's own methods (kx_expense_advance/models/expense_advance.py lines 284, 311, 379, written in August 2026 from a different vendor's module). This module overrides them with super(); renaming them is impossible without breaking the extension."
+  },
+  {
+   "item": "G3 - XML field names padding, prefix",
+   "why_unavoidable": "Fields of ir.sequence; every sequence record in Odoo sets them."
+  },
+  {
+   "item": "G4 - data/ir_sequence_data.xml, models/hr_employee.py, models/hr_expense.py",
+   "why_unavoidable": "Odoo's naming guideline (one file per inherited model, <model>.py; ir_sequence_data.xml is used by sale, crm_iap_mine and others). Contents differ: the KX sequence numbers allocations, not advances; KX hr_expense.py holds the clearing logic for three models."
+  },
+  {
+   "item": "G5 - \"[('can_be_expensed', '=', True)]\"",
+   "why_unavoidable": "Core hr_expense's own product domain (hr_expense/models/hr_expense.py line 102 and four more places); the only way to say \"expense categories\"."
+  },
+  {
+   "item": "G5 - 'Submitted by'",
+   "why_unavoidable": "Row label of the optional signature block (expense_advance.py line 695). The KX base module already labels its field \"Submitted By\" (kx_expense_advance/models/expense_advance.py line 60, August 2026); the supplementary scan finds the same string shared between that base and this vendor."
+  },
+  {
+   "item": "G8 - 20 XML file pairs in the high verbatim band",
+   "why_unavoidable": "All 20 are Odoo record grammar: inherited ir.ui.view records, one ir.cron and one ir.sequence record, matched across unrelated vendor files (e.g. the KX employee view pairs with the vendor's settings, journal-entry and expense views alike). The unrelated-addon control produces 26 such pairs. review/g8_core_control.txt scores every flagged KX file against all Odoo 19 Community files of the same kind: 948 of 1192 core inherited-view files reach the high band against the KX employee view (20 above the vendor's score; hr_attendance 0.745), 46 of 47 core cron files (16 above the vendor), and core stock/crm_iap_mine sequence files equal the vendor's 0.489."
+  }
+ ],
+ "security_deltas": [
+  {
+   "issue": "S1: database-wide override of journal-item debit/credit",
+   "kx": "never touched; entries built consistently and posted through the API"
+  },
+  {
+   "issue": "S2: access rows with an empty group on every model",
+   "kx": "per-role rows only; portal/public get nothing"
+  },
+  {
+   "issue": "S3: no record rules",
+   "kx": "base ownership/company rules kept; team-approver rule; company rules on policy and allocations"
+  },
+  {
+   "issue": "S4: workflow methods unguarded (pay, reset, approve)",
+   "kx": "rights and source state checked in the model; own-advance rule for every caller"
+  },
+  {
+   "issue": "S5: raw SQL UPDATE and commit inside expense creation",
+   "kx": "ORM relational field; no commits"
+  },
+  {
+   "issue": "S6: expense posting replaced wholesale",
+   "kx": "core posting untouched; separate clearing entry"
+  },
+  {
+   "issue": "S7: rejection reason taken from the newest rejection anywhere",
+   "kx": "reason stored on the refused advance"
+  },
+  {
+   "issue": "S8: mass dialog open to every user",
+   "kx": "allocations restricted to expense approvers, company checked per line"
+  },
+  {
+   "issue": "S9: Excel export with elevated search and a shared temp file name",
+   "kx": "not rebuilt; core export respects rules"
+  },
+  {
+   "issue": "S10/S11: group-wide recipient lists, links built with raw SQL",
+   "kx": "one activity for one approver; native record links"
+  },
+  {
+   "issue": "S12: blocking check in default values, N+1 search",
+   "kx": "checked at submit, one query"
+  },
+  {
+   "issue": "S13: other users' saved signatures printed",
+   "kx": "off by default; scoped elevated read for three users inside the report"
+  },
+  {
+   "issue": "S14-S18: partner-less entries, no amount validation, exact-day reminder, typos, install-time version check",
+   "kx": "work contact required; positive amounts; cadence reminder; not carried"
+  }
+ ],
+ "screenshots": [
+  {
+   "key": "policy",
+   "caption": "Advance Policy (expense administrator)",
+   "after": "../static/description/images/screens/manager-01-policy.png",
+   "before": null,
+   "before_missing_reason": "the vendor module refuses to install on any series but 17.0 (its pre-install check) and has no 19.0 counterpart; no 17.0 instance with it exists on this machine. No vendor marketing image was substituted.",
+   "note": "Recaptured 2026-10-16 the listing skill way (1440x1002 viewport at device scale 2, whole browser content area, cover-cropped to 1030x717) from kx_expense_advance_sign_test_capture, a byte copy (database + filestore) of the stage-2 test database kx_expense_advance_sign_test (seed dev_docs/kx_expense_advance_sign/scripts/seed_test_db.py, fictitious Harbourline Trading Ltd, prepared by scripts/prepare_capture_db.py), served on port 8150; images/screens/manifest.json records login, URL and SHA-256. The copy was dropped afterwards."
+  },
+  {
+   "key": "approve",
+   "caption": "Team lead: submitted advance with the approval activity",
+   "after": "../static/description/images/screens/lead-01-approve-activity.png",
+   "before": null,
+   "before_missing_reason": "the vendor module refuses to install on any series but 17.0 (its pre-install check) and has no 19.0 counterpart; no 17.0 instance with it exists on this machine. No vendor marketing image was substituted.",
+   "note": "Recaptured 2026-10-16 the listing skill way (1440x1002 viewport at device scale 2, whole browser content area, cover-cropped to 1030x717) from kx_expense_advance_sign_test_capture, a byte copy (database + filestore) of the stage-2 test database kx_expense_advance_sign_test (seed dev_docs/kx_expense_advance_sign/scripts/seed_test_db.py, fictitious Harbourline Trading Ltd, prepared by scripts/prepare_capture_db.py), served on port 8150; images/screens/manifest.json records login, URL and SHA-256. The copy was dropped afterwards."
+  },
+  {
+   "key": "pay_refused",
+   "caption": "Pay refused until the acknowledgement is signed",
+   "after": "../static/description/images/screens/accountant-03-pay-refused-until-signed.png",
+   "before": null,
+   "before_missing_reason": "the vendor module refuses to install on any series but 17.0 (its pre-install check) and has no 19.0 counterpart; no 17.0 instance with it exists on this machine. No vendor marketing image was substituted.",
+   "note": "Recaptured 2026-10-16 the listing skill way (1440x1002 viewport at device scale 2, whole browser content area, cover-cropped to 1030x717) from kx_expense_advance_sign_test_capture, a byte copy (database + filestore) of the stage-2 test database kx_expense_advance_sign_test (seed dev_docs/kx_expense_advance_sign/scripts/seed_test_db.py, fictitious Harbourline Trading Ltd, prepared by scripts/prepare_capture_db.py), served on port 8150; images/screens/manifest.json records login, URL and SHA-256. The copy was dropped afterwards."
+  },
+  {
+   "key": "sign_page",
+   "caption": "The employee signs the acknowledgement in Odoo Sign",
+   "after": "../static/description/images/screens/signer-01-sign-page.png",
+   "before": null,
+   "before_missing_reason": "the vendor module refuses to install on any series but 17.0 (its pre-install check) and has no 19.0 counterpart; no 17.0 instance with it exists on this machine. No vendor marketing image was substituted.",
+   "note": "Recaptured 2026-10-16 the listing skill way (1440x1002 viewport at device scale 2, whole browser content area, cover-cropped to 1030x717) from kx_expense_advance_sign_test_capture, a byte copy (database + filestore) of the stage-2 test database kx_expense_advance_sign_test (seed dev_docs/kx_expense_advance_sign/scripts/seed_test_db.py, fictitious Harbourline Trading Ltd, prepared by scripts/prepare_capture_db.py), served on port 8150; images/screens/manifest.json records login, URL and SHA-256. The copy was dropped afterwards."
+  },
+  {
+   "key": "signed",
+   "caption": "Signed and paid advance with settle-by date",
+   "after": "../static/description/images/screens/accountant-01-signed-advance.png",
+   "before": null,
+   "before_missing_reason": "the vendor module refuses to install on any series but 17.0 (its pre-install check) and has no 19.0 counterpart; no 17.0 instance with it exists on this machine. No vendor marketing image was substituted.",
+   "note": "Recaptured 2026-10-16 the listing skill way (1440x1002 viewport at device scale 2, whole browser content area, cover-cropped to 1030x717) from kx_expense_advance_sign_test_capture, a byte copy (database + filestore) of the stage-2 test database kx_expense_advance_sign_test (seed dev_docs/kx_expense_advance_sign/scripts/seed_test_db.py, fictitious Harbourline Trading Ltd, prepared by scripts/prepare_capture_db.py), served on port 8150; images/screens/manifest.json records login, URL and SHA-256. The copy was dropped afterwards."
+  },
+  {
+   "key": "clearing",
+   "caption": "Clearing entry against the advance",
+   "after": "../static/description/images/screens/accountant-06-clearing-entry.png",
+   "before": null,
+   "before_missing_reason": "the vendor module refuses to install on any series but 17.0 (its pre-install check) and has no 19.0 counterpart; no 17.0 instance with it exists on this machine. No vendor marketing image was substituted.",
+   "note": "Recaptured 2026-10-16 the listing skill way (1440x1002 viewport at device scale 2, whole browser content area, cover-cropped to 1030x717) from kx_expense_advance_sign_test_capture, a byte copy (database + filestore) of the stage-2 test database kx_expense_advance_sign_test (seed dev_docs/kx_expense_advance_sign/scripts/seed_test_db.py, fictitious Harbourline Trading Ltd, prepared by scripts/prepare_capture_db.py), served on port 8150; images/screens/manifest.json records login, URL and SHA-256. The copy was dropped afterwards."
+  },
+  {
+   "key": "close",
+   "caption": "Close dialog with the unspent balance",
+   "after": "../static/description/images/screens/accountant-07-close-dialog.png",
+   "before": null,
+   "before_missing_reason": "the vendor module refuses to install on any series but 17.0 (its pre-install check) and has no 19.0 counterpart; no 17.0 instance with it exists on this machine. No vendor marketing image was substituted.",
+   "note": "Recaptured 2026-10-16 the listing skill way (1440x1002 viewport at device scale 2, whole browser content area, cover-cropped to 1030x717) from kx_expense_advance_sign_test_capture, a byte copy (database + filestore) of the stage-2 test database kx_expense_advance_sign_test (seed dev_docs/kx_expense_advance_sign/scripts/seed_test_db.py, fictitious Harbourline Trading Ltd, prepared by scripts/prepare_capture_db.py), served on port 8150; images/screens/manifest.json records login, URL and SHA-256. The copy was dropped afterwards."
+  },
+  {
+   "key": "overdue",
+   "caption": "Overdue advance with reminder",
+   "after": "../static/description/images/screens/accountant-09-overdue-form.png",
+   "before": null,
+   "before_missing_reason": "the vendor module refuses to install on any series but 17.0 (its pre-install check) and has no 19.0 counterpart; no 17.0 instance with it exists on this machine. No vendor marketing image was substituted.",
+   "note": "Recaptured 2026-10-16 the listing skill way (1440x1002 viewport at device scale 2, whole browser content area, cover-cropped to 1030x717) from kx_expense_advance_sign_test_capture, a byte copy (database + filestore) of the stage-2 test database kx_expense_advance_sign_test (seed dev_docs/kx_expense_advance_sign/scripts/seed_test_db.py, fictitious Harbourline Trading Ltd, prepared by scripts/prepare_capture_db.py), served on port 8150; images/screens/manifest.json records login, URL and SHA-256. The copy was dropped afterwards."
+  },
+  {
+   "key": "allocation",
+   "caption": "Confirmed advance allocation",
+   "after": "../static/description/images/screens/approver-01-allocation.png",
+   "before": null,
+   "before_missing_reason": "the vendor module refuses to install on any series but 17.0 (its pre-install check) and has no 19.0 counterpart; no 17.0 instance with it exists on this machine. No vendor marketing image was substituted.",
+   "note": "Recaptured 2026-10-16 the listing skill way (1440x1002 viewport at device scale 2, whole browser content area, cover-cropped to 1030x717) from kx_expense_advance_sign_test_capture, a byte copy (database + filestore) of the stage-2 test database kx_expense_advance_sign_test (seed dev_docs/kx_expense_advance_sign/scripts/seed_test_db.py, fictitious Harbourline Trading Ltd, prepared by scripts/prepare_capture_db.py), served on port 8150; images/screens/manifest.json records login, URL and SHA-256. The copy was dropped afterwards."
+  }
+ ]
+}

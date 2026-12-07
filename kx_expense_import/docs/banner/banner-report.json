@@ -1,0 +1,47 @@
+{
+ "gap_before_ms": 3900,
+ "gap_after_ms": 800,
+ "trimmed_frames": [
+  85,
+  86,
+  100
+ ],
+ "total_ms": 34400,
+ "frames": 462,
+ "seconds": 25.1,
+ "edited_frames": 283,
+ "spliced_frames": 179,
+ "mb": 6.93,
+ "colours": 256,
+ "lossy": 26,
+ "worst_frame": 85,
+ "worst_max_error": 28,
+ "worst_mean_error": 2.93013,
+ "max_error_histogram": {
+  "0": 179,
+  "16": 1,
+  "17": 1,
+  "18": 1,
+  "21": 1,
+  "23": 6,
+  "24": 167,
+  "25": 65,
+  "26": 30,
+  "27": 8,
+  "28": 3
+ },
+ "cross_epoch_patches": 43,
+ "logo_source": "logo.png (single block - used as is)",
+ "feature_titles": [
+  "Three file formats",
+  "Every problem at once",
+  "Nothing half imported",
+  "Check File first",
+  "Ready-made template",
+  "Expense rules up front",
+  "Import batches",
+  "Submit or undo",
+  "Odoo rights decide",
+  "Duplicate protection"
+ ]
+}

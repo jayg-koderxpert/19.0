@@ -1,0 +1,184 @@
+{
+ "database": "kx_equipment_request_test_capture (copy of kx_equipment_request_test, prepared by dev_docs/kx_equipment_request/scripts/prepare_capture_db.py, dropped after capture)",
+ "server": "http://localhost:8140 (gevent 8141), Odoo 19.0, plain odoo-bin on the capture copy",
+ "captured": "2026-10-16, TZ=Europe/London, viewport 1440x1002 at device scale 2, system Google Chrome via dev_docs/kx_equipment_request/scripts/capture_shots.py; whole browser content area, cover-cropped (skill cover_crop, lossless) to exactly 1030x717 RGB PNG; overview.gif = listing skill scripts/make_gif.py, 900x626",
+ "order": "file order of shots.json (the last shots and the overview GIF change data)",
+ "frames": [
+  {
+   "file": "images/screens/admin-01-policy.png",
+   "login": "eq_admin",
+   "url": "/odoo/action-kx_equipment_request.equipment_request_action_all",
+   "shows": "Maintenance > Configuration > Equipment Request Policy opened by Harper Lane (Equipment Requests Administrator, no Settings right): Manager Approval, Default IT Contact Nadia Costa, stock issue settings with Issued Items Location WH/Issued to employees",
+   "bytes": 89786,
+   "sha256": "d70857b88e7b2e02f369bef2495c18a82c9d93bff7fafa9c8e8a8177fe9fbd82"
+  },
+  {
+   "file": "images/screens/employee-01-new-request.png",
+   "login": "eq_dev",
+   "url": "/odoo/action-kx_equipment_request.equipment_request_action_mine",
+   "shows": "Daniel Brooks' draft EQR/2026/0102 under My Requests (the empty Quantity and Unit Handed Over columns hidden with the column picker): employee, department, approver Maya Chen filled in, Needed By, the reason, and two items: a 27-inch monitor replacing his flickering Dell U2723QE/MN-2002 (1 free) and a wireless mouse from stock (39 Units on hand); Submit button; no Configuration or To Fulfil menus for an employee",
+   "bytes": 115349,
+   "sha256": "9ae9d89392e8dfec9b4824dddb9dbb7c1ea717dd9c39e9ce64470053f1fb223c"
+  },
+  {
+   "file": "images/screens/employee-02-item-dialog.png",
+   "login": "eq_dev",
+   "url": "/odoo/action-kx_equipment_request.equipment_request_action_mine",
+   "shows": "Item dialog of the monitor line: Type (Equipment / Stock Item / Access / Software), category Monitors, details 27-inch USB-C, Available 1 free, Replaces Dell U2723QE/MN-2002, Why Replace Damaged",
+   "bytes": 131819,
+   "sha256": "35693835d6e2b1f7996fbaf94d6dc676555077fd2fe3b215e0ceb73906b971b7"
+  },
+  {
+   "file": "images/screens/employee-04-refused.png",
+   "login": "eq_other",
+   "url": "/odoo/action-kx_equipment_request.equipment_request_action_mine",
+   "shows": "Oscar Lind's refused request EQR/2026/0101 (a second, dual-SIM phone): red Refused ribbon, Reset to Draft, and the Decision and Receipt tab with Refused By Greta Holm, Refused On and the reason \"Use the roaming plan on your current phone instead.\"",
+   "bytes": 112900,
+   "sha256": "364c30e8653e76e3845761843c9a833912bf9388a1fbff18d41f3fbd8a2d3677"
+  },
+  {
+   "file": "images/screens/employee-05-received.png",
+   "login": "eq_dev",
+   "url": "/odoo/action-kx_equipment_request.equipment_request_action_mine",
+   "shows": "Delivered request EQR/2026/0077 with the green Received ribbon and Print Handover Form; the Decision and Receipt tab shows Approved By Maya Chen, Delivered On, Days to Deliver, Receipt Confirmed By Daniel Brooks and the date",
+   "bytes": 214796,
+   "sha256": "9e41cf2cec2ae02eec5988f207ec2b19cf4cf8bb5215982ed5a8798469f51ad2"
+  },
+  {
+   "file": "images/screens/employee-06-handover-form.png",
+   "login": "eq_dev",
+   "url": "/report/html/kx_equipment_request.report_equipment_handover/88",
+   "shows": "Equipment Handover Form of EQR/2026/0088 (HTML render of the PDF report; the local wkhtmltopdf is unpatched): the fictional Northbeam Analytics logo and address set in the capture copy, ThinkPad T14 / T14 Gen 4 / LT-1002 handed over, Latitude 5420/LT-0900 taken back as Damaged, \"Receipt confirmed in Odoo by Daniel Brooks on ...\" and the two signature lines. No post-edit",
+   "bytes": 120687,
+   "sha256": "dc94ce6cd7f8c3b1f12acba3ee4243358a5242a43c68be5c7d9b5a6296f57876"
+  },
+  {
+   "file": "images/screens/manager-01-to-approve.png",
+   "login": "eq_manager",
+   "url": "/odoo/action-kx_equipment_request.equipment_request_action_to_approve",
+   "shows": "Maya Chen on Priya Shah's EQR/2026/0099 under To Approve (empty Unit Handed Over column hidden with the column picker): Approve / Refuse / Cancel Request, the laptop line replacing Latitude 5420/LT-0901 (2 free), the USB headset (0 Units on hand), and the \"Decide on equipment for Priya Shah\" to-do; no Hand Over buttons for a manager",
+   "bytes": 131923,
+   "sha256": "19ceaf45a3982de197c6ae69b54e24954a9e0fb0ce8b24b5be1629fa302d598f"
+  },
+  {
+   "file": "images/screens/it-01-own-request.png",
+   "login": "eq_it",
+   "url": "/odoo/action-kx_equipment_request.equipment_request_action_mine",
+   "shows": "Ivo Martins (Equipment Requests Officer, who decides requests without an approver) on his own request in To Approve: no Approve / Refuse buttons, only Cancel Request; the approver is Harper Lane and the \"Decide on equipment for Ivo Martins\" to-do is hers",
+   "bytes": 120933,
+   "sha256": "6abdd73e99ae85c4cc0d834ff474f397b46ea70010923547755d372ecff787a5"
+  },
+  {
+   "file": "images/screens/it-05-stock-transfer.png",
+   "login": "eq_it",
+   "url": "/odoo/action-stock.action_picking_tree_all/12",
+   "shows": "Inventory transfer WH/INT/00012 (Done) issued for EQR/2026/0093: operation type Northbeam Analytics: Internal Transfers, contact Oscar Lind, Equipment Request link; the chatter shows the backorder WH/INT/00013 created for the cables not yet available (5 asked, 3 issued)",
+   "bytes": 119791,
+   "sha256": "e30f1524f23a8c64fb0058ee0953767ba6b2fbb97384ad29f65cefef804c1a2c"
+  },
+  {
+   "file": "images/screens/it-06-delivered-with-replacement.png",
+   "login": "eq_it",
+   "url": "/odoo/action-kx_equipment_request.equipment_request_action_all/88",
+   "shows": "Daniel Brooks' delivered request EQR/2026/0088 (Quantity and Available hidden with the column picker): the laptop line with Replaces Latitude 5420/LT-0900, Unit Handed Over ThinkPad T14/LT-1002, Fulfilled; Received ribbon; Equipment smart button; the chatter records \"Latitude 5420/LT-0900 taken back from Daniel Brooks (Damaged).\"",
+   "bytes": 202484,
+   "sha256": "5980797e2d3fde2a555c0aae10ef95f9c228e215517bf9a4f0ab9854f01856f7"
+  },
+  {
+   "file": "images/screens/it-07-equipment-register-unit.png",
+   "login": "eq_it",
+   "url": "/odoo/action-maintenance.hr_equipment_action/32",
+   "shows": "Core Maintenance equipment form of ThinkPad T14/LT-1002: Used By Employee Daniel Brooks, Assigned Through EQR/2026/0088, the handover message in its chatter",
+   "bytes": 106179,
+   "sha256": "a65e7febd0c59dad92ad55d91ace7c247d0c07d9d1740f98cf53aa87eadf2688"
+  },
+  {
+   "file": "images/screens/repair-01-maintenance-request.png",
+   "login": "eq_dev",
+   "url": "/odoo/action-maintenance.hr_equipment_request_action/5",
+   "shows": "Core corrective maintenance request \"Damaged: Latitude 5420\" raised by the handover, seen by Daniel Brooks: Log Repair Expense button and the Repair Expenses $85.00 smart button",
+   "bytes": 98768,
+   "sha256": "87e9e9b8bec641e11e4ad1e254c3d5862d948bbfe591ba6245e710a5110e9b7c"
+  },
+  {
+   "file": "images/screens/repair-02-expense.png",
+   "login": "eq_dev",
+   "url": "/odoo/action-maintenance.hr_equipment_request_action/5",
+   "shows": "Daniel's expense opened from the Repair Expenses button (Expenses Analysis, list view, the one row; page at 75 %, like Ctrl+minus, so the long description fits its field): pre-filled description \"Repair of Latitude 5420/LT-0900 ...\", $85.00, Employee Daniel Brooks, Maintenance Request \"Damaged: Latitude 5420\", Repaired Equipment Latitude 5420/LT-0900; a normal Draft expense with Submit",
+   "bytes": 79637,
+   "sha256": "f81f4b53179da5171ec0db76daa5b4d2d08db9c2940b92e816f594ae7b9c511e"
+  },
+  {
+   "file": "images/screens/repair-03-equipment-costs.png",
+   "login": "eq_dev",
+   "url": "/odoo/action-maintenance.hr_equipment_action/34",
+   "shows": "Core equipment form of Latitude 5420/LT-0900 (the returned, damaged unit, now unassigned): Repair Costs $85.00 smart button next to Maintenance 1; chatter \"Returned as damaged on EQR/2026/0088\"",
+   "bytes": 96518,
+   "sha256": "866c7885d33cd7b72ba05d9e885ab116fc630f52a857dba4b0d36ac10e6d20a7"
+  },
+  {
+   "file": "images/screens/it-08-kanban-all.png",
+   "login": "eq_it",
+   "url": "/odoo/action-kx_equipment_request.equipment_request_action_all?view_type=kanban",
+   "shows": "All Requests as cards by status: Draft, To Approve, Approved, Delivered as columns, Refused and Cancelled folded (column gear > Fold) so all six fit the screen; each card with reference, Needed By, employee, department and progress",
+   "bytes": 147222,
+   "sha256": "39afc3955cfd21fe3c7b3652365a67253563f1876afefa1c9181831cded4a29d"
+  },
+  {
+   "file": "images/screens/it-09-analysis.png",
+   "login": "eq_it",
+   "url": "/odoo/action-kx_equipment_request.equipment_request_line_action_analysis",
+   "shows": "Analysis pivot of requested items (filter Submitted): Count and Days to Deliver (average) by department and item type",
+   "bytes": 73218,
+   "sha256": "d3cfcc671631818e66e8293cd6c765e3f526c4fcaed457fbdf05c961b2a59ab9"
+  },
+  {
+   "file": "images/screens/employee-03-reason-missing.png",
+   "login": "eq_dev",
+   "url": "/odoo/action-kx_equipment_request.equipment_request_action_mine",
+   "shows": "Daniel presses Submit on his draft with the reason left empty: the module's error dialog \"Explain why the equipment is needed before submitting.\" (the reason is typed back and saved afterwards)",
+   "bytes": 96327,
+   "sha256": "9f656e51972011aec15889db1ec5c73f351a5a43d2aeff888d00e91c97864a04"
+  },
+  {
+   "file": "images/screens/manager-02-refuse-dialog.png",
+   "login": "eq_manager",
+   "url": "/odoo/action-kx_equipment_request.equipment_request_action_to_approve",
+   "shows": "Refuse Equipment Request dialog over Priya's request with a reason typed in (Maya then discards it and approves the request instead)",
+   "bytes": 119857,
+   "sha256": "d86790d2bd2ec1861bafc17d498d89f15bf8c0f3c08c649d98deafd08378cdee"
+  },
+  {
+   "file": "images/screens/it-02-to-fulfil-form.png",
+   "login": "eq_it",
+   "url": "/odoo/action-kx_equipment_request.equipment_request_action_to_fulfil",
+   "shows": "Ivo Martins (IT) on Priya's approved EQR/2026/0099 under To Fulfil (Quantity and Unit Handed Over hidden with the column picker): Hand Over on the laptop line, a Not Provided (crossed circle) button on both lines, Issue Stock Items in the header, Progress 0 of 2 settled, the \"Hand over equipment to Priya Shah\" to-dos",
+   "bytes": 167063,
+   "sha256": "17e4060d25b74d5561fa82fa238742e9ffeec0a39550501dffe1192556d1b959"
+  },
+  {
+   "file": "images/screens/it-03-hand-over-taken-back.png",
+   "login": "eq_it",
+   "url": "/odoo/action-kx_equipment_request.equipment_request_action_to_fulfil",
+   "shows": "Hand Over a Unit dialog for the laptop line: Requested (Priya Shah, Laptops, 14-inch 32 GB, Free Units 2), Unit ThinkPad X1 Carbon/LT-1004 with model and serial, and the Taken Back block: Takes Back Latitude 5420/LT-0901, Why Replace Upgrade; handover note typed (then handed over)",
+   "bytes": 129510,
+   "sha256": "b3b6db60fcca0dd6b85c5d6121d375e8d75c719a5f2eb7fa31cce91a07ba085c"
+  },
+  {
+   "file": "images/screens/it-04-not-provided.png",
+   "login": "eq_it",
+   "url": "/odoo/action-kx_equipment_request.equipment_request_action_to_fulfil",
+   "shows": "Item Not Provided dialog on the USB Headset line (0 on hand), with the reason typed in; confirmed afterwards, which settles the last line and delivers the request",
+   "bytes": 139669,
+   "sha256": "ebafcea94515ae016b118d3a62ee49350a91b5a92e88dedcae856c9a93bbb875"
+  },
+  {
+   "file": "images/overview.gif",
+   "login": "eq_other",
+   "url": "/odoo/action-kx_equipment_request.equipment_request_action_mine",
+   "shows": "ONE request from submit to receipt: Oscar Lind submits his field-sales kit (phone, backpack, mouse, CRM licence) -> Greta Holm approves -> Ivo Martins (IT) hands over iPhone 15/PH-3002, issues the two stock items on one internal transfer and marks the CRM licence Provided -> validates the transfer in Inventory -> the request is Delivered, 4 of 4 settled -> Oscar confirms receipt and the Received ribbon shows. Orange ring + pointer = the next click",
+   "bytes": 790023,
+   "sha256": "d6411e2fe74d23cab1bb317d9354576565be966de5f184369349d0633734ece2"
+  }
+ ]
+}

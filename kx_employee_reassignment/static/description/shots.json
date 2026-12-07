@@ -1,0 +1,394 @@
+{
+  "_note": "Listing screenshots + overview GIF of kx_employee_reassignment. Run with dev_docs/kx_employee_reassignment/scripts/capture_shots.py (system Google Chrome, Playwright). Shots run in FILE ORDER: the stills first only look (admin-11 clicks Approve on Henry Cole's own transfer, which is refused and changes nothing); 'overview' then creates, submits and approves Ellie Shaw's transfer to Bristol, so 'admin-07-analysis' (after it) counts that move; 'receiver-02-decide-company-transfer' runs LAST, after Payroll is installed on the copy. The page order of the walkthrough is set in dev_docs/kx_employee_reassignment/scripts/build_index_page.py, not here. Record ids are those of kx_employee_reassignment_test: hr.employee.transfer 43 = Tom Reed internal move (Done), 44 = Ivy Brooks (Approved, Oct 28), 48 = Dana Whitfield Leeds -> Bristol Branch (Done), 50 = Sam Okafor -> Bristol (Submitted), 52 = Mark Ellis (Draft after a refusal), 53 = Paul Grant promotion (Submitted), 54 = Henry Cole (Submitted, his own); hr.employee 42 = Tom Reed, 41 = old Dana (archived, Leeds), 51 = new Dana (Bristol Branch), 43 = Ellie Shaw. SKILL MODE since 2026-10-16 (user decision, listing skill SKILL.md 14.2-14.4): viewport 1440x1002 at device scale 2, the whole browser content area (navbar included, no clip, no trim), cover-cropped to exactly 1030x717 (lossless, same 1.437 aspect); overview.gif = the skill's scripts/make_gif.py (900x626, full width, top-aligned) over full-viewport frames. Companies (cids): 1 Leeds Distribution Ltd, 14 Bristol Branch, 15 Rotterdam Logistics B.V.",
+  "_recapture": [
+    "1. Copy the test DB, never capture on it: createdb -T kx_employee_reassignment_test kx_employee_reassignment_test_capture; cp -a ~/.local/share/Odoo/filestore/kx_employee_reassignment_test ~/.local/share/Odoo/filestore/kx_employee_reassignment_test_capture",
+    "2. Prepare the copy (fictional company logos, Tom Reed's replacement manager, Sam Okafor's contract and transfer details, Ellie Shaw's tag and badge, inbox read): cd V19/odoo; ./odoo19e/bin/python odoo-bin shell --addons-path=$AP -d kx_employee_reassignment_test_capture --no-http < dev_docs/kx_employee_reassignment/scripts/prepare_capture_db.py",
+    "3. Serve it: TZ=Europe/London ./odoo19e/bin/python odoo-bin --addons-path=$AP -d kx_employee_reassignment_test_capture --db-filter=^kx_employee_reassignment_test_capture$ --http-port=8200 --gevent-port=8201 --workers=0 --max-cron-threads=0",
+    "4. TZ=Europe/London python3 dev_docs/kx_employee_reassignment/scripts/capture_shots.py --password <TEST_PLAN.md shared test password> --only <every shot except receiver-02-decide-company-transfer>",
+    "5. Stop the server; install Enterprise Payroll on the copy only: odoo-bin --addons-path=$AP -d kx_employee_reassignment_test_capture -i hr_payroll --stop-after-init --http-port=8200 --gevent-port=8201; serve it again as in 3",
+    "6. TZ=Europe/London python3 dev_docs/kx_employee_reassignment/scripts/capture_shots.py --password <...> --only receiver-02-decide-company-transfer",
+    "7. python3 dev_docs/kx_employee_reassignment/scripts/write_screen_manifest.py; stop the server; dropdb kx_employee_reassignment_test_capture; rm -rf ~/.local/share/Odoo/filestore/kx_employee_reassignment_test_capture"
+  ],
+  "base_url": "http://localhost:8200",
+  "db": "kx_employee_reassignment_test_capture",
+  "viewport": [
+    1440,
+    1002
+  ],
+  "device_scale_factor": 2,
+  "trim_bottom": false,
+  "timezone": "Europe/London",
+  "out_dir": "images/screens",
+  "gif_dir": "images",
+  "shots": [
+    {
+      "name": "admin-01-transfer-list",
+      "login": "tr_admin",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_employee_reassignment.action_employee_transfer",
+          "wait": ".o_list_view .o_data_row"
+        }
+      ],
+      "_shows": "Employees > Transfers as Henry Cole (HR Administrator): 9 internal moves and company transfers with kind badge, from/to company, destination department, effective date and status (Draft, Submitted, Approved, Done, Cancelled)"
+    },
+    {
+      "name": "officer-01-draft-no-contract-terms",
+      "login": "tr_officer",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_employee_reassignment.action_employee_transfer/52",
+          "wait": ".o_form_view .o_form_statusbar button[name=action_submit]"
+        }
+      ],
+      "_shows": "Olivia Hart (HR Officer): Mark Ellis' internal move back in Draft after a refusal; Submit and Cancel Transfer only, no Approve, no Contract Terms; the chatter shows the refusal reason"
+    },
+    {
+      "name": "admin-06-refusal-dialog",
+      "login": "tr_admin",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_employee_reassignment.action_employee_transfer/53",
+          "wait": ".o_form_view .o_form_statusbar button[name=action_open_refusal]"
+        },
+        {
+          "click": ".o_form_view .o_form_statusbar button[name=action_open_refusal]",
+          "wait": ".modal .o_field_widget[name=reason]"
+        },
+        {
+          "fill": [
+            ".modal .o_field_widget[name=reason] textarea",
+            "The promotion round opens in January; please resubmit then."
+          ],
+          "settle_ms": 600
+        }
+      ],
+      "after": [
+        {
+          "click": ".modal .modal-footer button:has-text('Discard')",
+          "settle_ms": 600
+        }
+      ],
+      "_shows": "Paul Grant's submitted promotion: the Refuse Transfer dialog with the mandatory reason typed in (discarded afterwards, nothing saved); Henry's to-do in the chatter"
+    },
+    {
+      "name": "admin-11-self-approval-refused",
+      "login": "tr_admin",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_employee_reassignment.action_employee_transfer/54",
+          "wait": ".o_form_view .o_form_statusbar button[name=action_approve]"
+        },
+        {
+          "click": ".o_form_view .o_form_statusbar button[name=action_approve]",
+          "wait_text": "You cannot decide or carry out your own transfer",
+          "settle_ms": 900
+        }
+      ],
+      "after": [
+        {
+          "press": "Escape",
+          "settle_ms": 600
+        }
+      ],
+      "_shows": "Henry Cole (HR Administrator) clicks Approve on his own transfer TRF/2026/0055: Odoo's Access Error dialog 'You cannot decide or carry out your own transfer (TRF/2026/0055).' over the form; the transfer stays Submitted"
+    },
+    {
+      "name": "admin-03-internal-move-done",
+      "login": "tr_admin",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_employee_reassignment.action_employee_transfer/43",
+          "wait": ".o_form_view .o_field_widget[name=result_version_id]"
+        }
+      ],
+      "_shows": "Tom Reed's internal move TRF/2026/0044, Done: frozen From (Warehouse, Order Picker, manager Dana Whitfield) -> To (Packing, Packing Team Lead, Nina Patel); Result with the Resulting Version"
+    },
+    {
+      "name": "admin-04-employee-version-timeline",
+      "login": "tr_admin",
+      "steps": [
+        {
+          "url": "/odoo/employees/42",
+          "wait": ".o_form_view .o_field_widget[name=version_id]"
+        }
+      ],
+      "_shows": "Tom Reed's employee form: version timeline (1 Nov 2024 and the version of the transfer), Packing / Packing Team Lead, manager Mark Ellis (set for Nina Patel's direct reports when she moved to Rotterdam) with the org chart, Transfers smart button, Transfer header button"
+    },
+    {
+      "name": "admin-05-scheduled-move",
+      "login": "tr_admin",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_employee_reassignment.action_employee_transfer/44",
+          "wait": ".o_form_view .o_field_widget[name=new_contract]"
+        }
+      ],
+      "_shows": "Ivy Brooks' move to Packing on 28 Oct: Approved and waiting for the daily job; Contract Terms (Start a New Contract, New Wage 2,700) visible to HR Administrators; Print Letter, Cancel Transfer"
+    },
+    {
+      "name": "receiver-01-bristol-scope",
+      "login": "tr_receiver",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_employee_reassignment.action_employee_transfer",
+          "wait": ".o_list_view .o_data_row"
+        }
+      ],
+      "_shows": "Rita Banks (HR Administrator, Bristol Branch only): only the transfers to Bristol (Dana Whitfield Done, Paul Grant Cancelled, Sam Okafor Submitted); no Leeds-internal moves"
+    },
+    {
+      "name": "admin-09-company-transfer-done",
+      "login": "tr_admin",
+      "cids": "1-14",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_employee_reassignment.action_employee_transfer/48",
+          "wait": ".o_form_view button[name=action_open_new_employee]"
+        }
+      ],
+      "_shows": "Dana Whitfield, Leeds -> Bristol Branch, Done: From/To, Contract Terms (Start a New Contract), Carry Over (badge and PIN moved, user account linked), Result with Carried Out On, the New Employee Record field and stat button"
+    },
+    {
+      "name": "receiver-03-new-employee-record",
+      "login": "tr_receiver",
+      "steps": [
+        {
+          "url": "/odoo/employees/51",
+          "wait": ".o_form_view .alert:has-text('Transferred from')"
+        }
+      ],
+      "_shows": "Dana's new record in Bristol Branch as Rita sees it: 'Transferred from' band, photo, tags, Site Supervisor in Bristol Operations under Grace Hall, org chart"
+    },
+    {
+      "name": "admin-08-old-record-closed",
+      "login": "tr_admin",
+      "cids": "1-14",
+      "steps": [
+        {
+          "url": "/odoo/employees/41",
+          "wait": ".o_form_view .alert:has-text('Transferred to')"
+        }
+      ],
+      "_shows": "Dana's old Leeds record: Archived ribbon, 'Transferred to' band, chatter with the departure on the day before (reason Transfer), badge and PIN cleared"
+    },
+    {
+      "name": "admin-10-transfer-letter",
+      "login": "tr_admin",
+      "cids": "1-14",
+      "steps": [
+        {
+          "url": "/report/html/kx_employee_reassignment.transfer_letter/48",
+          "wait": ".page"
+        }
+      ],
+      "_shows": "Transfer letter of Dana Whitfield in the Bristol Branch layout with the company's (fictional) logo: Until now / From the effective date table, reason, signature lines"
+    },
+    {
+      "name": "overview",
+      "login": "tr_officer",
+      "cids": "1-14",
+      "gif": {
+        "duration": 1300,
+        "frames": [
+          {
+            "url": "/odoo/employees/43",
+            "wait": ".o_form_view button[name=action_new_transfer]",
+            "highlight": ".o_form_view button[name=action_new_transfer]",
+            "duration": 2000
+          },
+          {
+            "click": ".o_form_view button[name=action_new_transfer]",
+            "wait": ".o_form_view .o_field_widget[name=dest_company_id]",
+            "mouse": [
+              1430,
+              995
+            ],
+            "duration": 1500
+          },
+          {
+            "m2o": [
+              [
+                "dest_company_id",
+                "Bristol Branch"
+              ],
+              [
+                "dest_department_id",
+                "Bristol Operations"
+              ],
+              [
+                "dest_job_id",
+                "Site Supervisor"
+              ],
+              [
+                "dest_manager_id",
+                "Grace Hall"
+              ],
+              [
+                "approver_id",
+                "Rita Banks"
+              ]
+            ],
+            "grab": false
+          },
+          {
+            "type": [
+              ".o_form_view .o_field_widget[name=reason] textarea",
+              "Joins the Bristol site as a supervisor for the new warehouse."
+            ],
+            "mouse": [
+              1430,
+              995
+            ],
+            "duration": 3000
+          },
+          {
+            "highlight": ".o_form_view .o_form_statusbar button[name=action_submit]",
+            "duration": 1200
+          },
+          {
+            "click": ".o_form_view .o_form_statusbar button[name=action_submit]",
+            "wait": ".o_form_view .o_form_statusbar button[name=action_cancel]",
+            "mouse": [
+              1430,
+              995
+            ],
+            "settle_ms": 1500,
+            "duration": 2400
+          },
+          {
+            "login": "tr_receiver",
+            "url": "/odoo/action-kx_employee_reassignment.action_employee_transfer",
+            "click": ".o_data_row:has-text('Ellie Shaw') .o_data_cell[name=employee_id]",
+            "wait": ".o_form_view .o_form_statusbar button[name=action_approve]",
+            "highlight": ".o_form_view .o_form_statusbar button[name=action_approve]",
+            "duration": 2600
+          },
+          {
+            "click": ".o_form_view .o_form_statusbar button[name=action_approve]",
+            "wait": ".o_form_view button[name=action_open_new_employee]",
+            "mouse": [
+              1430,
+              995
+            ],
+            "settle_ms": 1800,
+            "duration": 2400
+          },
+          {
+            "highlight": ".o_form_view button[name=action_open_new_employee]",
+            "duration": 1300
+          },
+          {
+            "click": ".o_form_view button[name=action_open_new_employee]",
+            "wait": ".o_form_view .alert:has-text('Transferred from')",
+            "mouse": [
+              1430,
+              995
+            ],
+            "settle_ms": 1800,
+            "duration": 3500
+          }
+        ]
+      },
+      "_shows": "One company transfer from start to end: Olivia Hart (HR Officer, Leeds + Bristol) opens Ellie Shaw, clicks Transfer, fills Bristol Branch / Bristol Operations / Site Supervisor / Grace Hall / approver Rita Banks and the reason, and submits; Rita Banks (HR Administrator, Bristol only) opens it, clicks Approve - it is due today, so it is carried out at once (Done) - and opens the New Employee Record: Ellie in Bristol Branch with the 'Transferred from' band. CHANGES DATA.",
+      "make_gif": {
+        "seconds": 2.5
+      }
+    },
+    {
+      "name": "admin-02-kanban-by-status",
+      "login": "tr_admin",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_employee_reassignment.action_employee_transfer?view_type=kanban",
+          "wait": ".o_kanban_view .o_kanban_record"
+        },
+        {
+          "eval": "document.body.style.zoom = '0.8'; [...document.querySelectorAll('.o_kanban_group')].find(g => (g.querySelector('.o_column_title') || {}).textContent.includes('Refused')).querySelector('.o_group_config button').click()",
+          "settle_ms": 500
+        },
+        {
+          "click": ".o-dropdown--group-config-menu .o_kanban_toggle_fold",
+          "wait": ".o_kanban_group.o_column_folded",
+          "settle_ms": 600
+        },
+        {
+          "eval": "document.querySelectorAll('.o_kanban_renderer').forEach(e => e.scrollLeft = 0)",
+          "mouse": [
+            1430,
+            995
+          ],
+          "settle_ms": 900
+        }
+      ],
+      "_shows": "Kanban grouped by status at 1440 px: the empty Refused column folded and the page at 80 % zoom so all six columns fit: Draft, Submitted, Approved, Done (Ellie Shaw from the GIF included), Refused (folded, 0), Cancelled, with kind badge, destination, effective date, approver avatars and open to-dos"
+    },
+    {
+      "name": "admin-07-analysis",
+      "login": "tr_admin",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_employee_reassignment.action_employee_transfer_analysis",
+          "wait": ".o_pivot table"
+        },
+        {
+          "click": ".o_searchview_dropdown_toggler",
+          "settle_ms": 500
+        },
+        {
+          "click": ".o_group_by_menu .o-dropdown-item:has-text('Kind')",
+          "settle_ms": 500
+        },
+        {
+          "click": ".o_group_by_menu .o-dropdown-item:has-text('To Company')",
+          "settle_ms": 500
+        },
+        {
+          "click": ".o_searchview_dropdown_toggler",
+          "settle_ms": 500
+        },
+        {
+          "click": ".o_pivot thead .o_pivot_header_cell_opened",
+          "settle_ms": 500
+        },
+        {
+          "click": ".o_pivot thead .o_pivot_header_cell_closed",
+          "settle_ms": 500
+        },
+        {
+          "click": ".o-dropdown--menu .dropdown-item:has-text('Status')",
+          "mouse": [
+            1430,
+            995
+          ],
+          "settle_ms": 900,
+          "eval": "document.body.style.zoom = '1.5'"
+        }
+      ],
+      "_shows": "Employees > Reporting > Transfers as Henry: approved and completed moves, rows Kind > To Company, columns Status (Approved / Done), counted; Ellie Shaw's transfer approved in the GIF included (page at 150 % zoom so the small pivot reads in the 1030x717 slide)"
+    },
+    {
+      "name": "receiver-02-decide-company-transfer",
+      "login": "tr_receiver",
+      "_needs": "hr_payroll installed on the capture copy (step 5 of _recapture)",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_employee_reassignment.action_employee_transfer/50",
+          "wait": ".o_form_view .o_field_widget[name=new_wage]"
+        },
+        {
+          "mouse": [
+            1430,
+            995
+          ],
+          "highlight": ".o_form_view .o_inner_group:has(.o_field_widget[name=new_wage])"
+        }
+      ],
+      "_shows": "With Payroll installed: Rita Banks (HR Administrator of Bristol, no Payroll rights) on Sam Okafor's submitted transfer from Leeds. Approve / Refuse; the To side (department, job, manager) is editable for her, but in Contract Terms New Contract Type and New Wage are read-only (only Payroll Officers set pay); Start a New Contract stays editable and the current terms carry over"
+    }
+  ],
+  "output_size": [
+    1030,
+    717
+  ]
+}

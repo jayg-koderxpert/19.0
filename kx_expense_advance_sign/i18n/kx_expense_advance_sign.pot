@@ -1,0 +1,1569 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* kx_expense_advance_sign
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-14 12:04+0000\n"
+"PO-Revision-Date: 2026-10-14 12:04+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/wizard/advance_close_wizard.py:0
+msgid " %(user)s has a to-do for it."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/hr_expense.py:0
+msgid ""
+"\"%(expense)s\" was paid by the company, so it cannot be set against "
+"%(advance)s - the employee did not spend the advance on it."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/hr_expense.py:0
+msgid ""
+"%(amount)s of expense \"%(expense)s\" set against this advance (entry "
+"%(move)s); it will not be reimbursed again."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/wizard/advance_close_wizard.py:0
+msgid "%(amount)s returned by the employee (entry %(move)s)."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid ""
+"%(approver)s, who approved this advance, is no longer an active user, so "
+"only the employee is being reminded."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/hr_employee.py:0
+msgid ""
+"%(company)s has no advance policy yet. Create it under Expenses > "
+"Configuration > Advance Policy first."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/advance_allocation.py:0
+msgid ""
+"%(count)s advance(s) created for %(amount)s, %(approved)s approved now."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid ""
+"%(employee)s already has an open advance, %(open)s (%(state)s). Settle it "
+"before asking for another one."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid ""
+"%(employee)s has no work e-mail address, so the acknowledgement cannot be "
+"sent for signature. Add one on the employee."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid "%(employee)s has not settled %(name)s"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/advance_allocation.py:0
+msgid ""
+"%(employee)s works for %(company)s, not for the company of this allocation."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/hr_expense.py:0
+msgid "%(expense)s set against %(advance)s"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid ""
+"%(fields)s are kept up to date by the advance workflow and cannot be set by "
+"hand."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/wizard/advance_close_wizard.py:0
+msgid "%(journal)s has no default account."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/hr_expense.py:0
+msgid ""
+"%(move)s sets an expense against an advance. Reset or reverse the expense's "
+"own journal entry instead - its clearing follows automatically."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid "%(name)s belongs to %(company)s, which you are not working in."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/advance_allocation.py:0
+msgid "%(name)s cannot be cancelled: %(advances)s already paid out."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid ""
+"%(name)s cannot be paid until %(employee)s has signed the advance "
+"acknowledgement. %(waiting)s"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid "%(name)s has already been acknowledged."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/advance_allocation.py:0
+msgid "%(name)s has already been confirmed or cancelled."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid ""
+"%(name)s has already been submitted; only an accountant can change its "
+"accounting details."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/wizard/advance_close_wizard.py:0
+msgid ""
+"%(name)s has no holding account or no employee address on its Accounting "
+"tab."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid "%(name)s is your own advance. Somebody else has to decide it."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid ""
+"%(name)s was paid on %(paid)s, so it cannot be due to be settled before "
+"that."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_view_form_control
+msgid "<span class=\"o_stat_text\">Acknowledgement</span>"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_view_form_control
+msgid "<span class=\"o_stat_text\">Allocation</span>"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_allocation_view_form
+msgid "<span invisible=\"name != '/'\">Draft Allocation</span>"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.expense_advance_report_document_signatures
+msgid ""
+"<strong>Acknowledged by the employee.</strong>\n"
+"                Signed electronically on"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.constraint,message:kx_expense_advance_sign.constraint_hr_expense_advance_policy_company_unique
+msgid "A company has one advance policy."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/advance_allocation.py:0
+msgid "A confirmed or cancelled allocation can no longer be changed."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_policy_view_form
+msgid "Accounting"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance__acknowledgement_date
+msgid "Acknowledged On"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance__acknowledgement_state
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_view_form_control
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_view_search_control
+msgid "Acknowledgement"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_policy__acknowledgement_template_name
+msgid "Acknowledgement Document"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance__acknowledgement_request_id
+msgid "Acknowledgement Request"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_policy__acknowledgement_template_id
+msgid "Acknowledgement Template"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid "Acknowledgement sent to %(partner)s for signature."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_allocation_view_form
+msgid "Add Department"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_allocation_view_form
+msgid "Add a Whole Department"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/advance_allocation.py:0
+msgid "Add at least one employee before confirming."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_close__advance_id
+msgid "Advance"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid "Advance Acknowledgement %(name)s"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_allocation_view_form
+msgid "Advance Allocation"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.actions.act_window,name:kx_expense_advance_sign.advance_allocation_action
+#: model:ir.ui.menu,name:kx_expense_advance_sign.advance_menu_allocations
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_allocation_view_list
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_allocation_view_search
+msgid "Advance Allocations"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:sign.item.type,name:kx_expense_advance_sign.sign_item_type_advance_amount
+msgid "Advance Amount"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance__acknowledgement_amount_text
+msgid "Advance Amount (Text)"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense__advance_clearing_move_id
+msgid "Advance Clearing Entry"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:sign.item.type,name:kx_expense_advance_sign.sign_item_type_advance_company
+msgid "Advance Company"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:sign.item.type,name:kx_expense_advance_sign.sign_item_type_advance_employee
+msgid "Advance Employee"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_account_bank_statement_line__advance_entry_type
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_account_move__advance_entry_type
+msgid "Advance Entry"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_policy_view_list
+msgid "Advance Policies"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.actions.act_window,name:kx_expense_advance_sign.advance_policy_action
+#: model:ir.ui.menu,name:kx_expense_advance_sign.advance_menu_policy
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_policy_view_form
+msgid "Advance Policy"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:sign.item.type,name:kx_expense_advance_sign.sign_item_type_advance_purpose
+msgid "Advance Purpose"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:sign.item.type,name:kx_expense_advance_sign.sign_item_type_advance_reference
+msgid "Advance Reference"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:sign.item.type,name:kx_expense_advance_sign.sign_item_type_advance_settle_by
+msgid "Advance Settle-By Date"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.actions.act_window,help:kx_expense_advance_sign.advance_allocation_action
+msgid "Advance a whole team at once"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:sign.item.type,placeholder:kx_expense_advance_sign.sign_item_type_advance_reference
+msgid "Advance reference"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__advance_ids
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_allocation_view_form
+msgid "Advances"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/advance_allocation.py:0
+msgid "Advances of %(name)s"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_allocation_view_form
+msgid ""
+"Advances of this allocation that are not paid yet will be refused. Continue?"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__user_id
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_allocation_view_search
+msgid "Allocated By"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance__allocation_id
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation_line__allocation_id
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_view_search_control
+msgid "Allocation"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/advance_allocation.py:0
+msgid "Allocation %(name)s was cancelled."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation_line__amount
+#: model:sign.item.type,placeholder:kx_expense_advance_sign.sign_item_type_advance_amount
+msgid "Amount"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense_advance_allocation__default_amount
+msgid "Amount Add Department puts on each new line."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__default_amount
+msgid "Amount per Employee"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid ""
+"An acknowledgement can be requested once the advance is approved, and until "
+"it is settled."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid ""
+"An acknowledgement for %(name)s is already waiting for the employee's "
+"signature."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.constraint,message:kx_expense_advance_sign.constraint_hr_expense_advance_allocation_line_employee_once
+msgid "An employee appears only once in an allocation."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense_advance_policy__single_open_advance
+msgid ""
+"An employee cannot submit a new advance while another one is submitted, "
+"approved or paid and not yet settled."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid "Approve %(amount)s for %(employee)s"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:mail.activity.type,name:kx_expense_advance_sign.mail_activity_advance_approve
+msgid "Approve Advance"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__approve_immediately
+msgid "Approve Immediately"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense_advance_allocation__approve_immediately
+msgid ""
+"Approve each advance as it is created, where you are allowed to approve it. "
+"The others wait in To Approve."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid "Approved by"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance__approver_gone_noted
+msgid "Approver Gone Noted"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense_advance_close__journal_id
+msgid "Bank or cash journal the employee paid the balance back into."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/wizard/advance_close_wizard.py:0
+msgid ""
+"Booking money returned to the bank needs accounting rights. Ask an "
+"accountant to close this advance, or choose Recovered from Salary."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance__can_edit_settle_by
+msgid "Can Edit Settle By"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_allocation_view_form
+msgid "Cancel Allocation"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields.selection,name:kx_expense_advance_sign.selection__hr_expense_advance_allocation__state__cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields.selection,name:kx_expense_advance_sign.selection__hr_expense_advance__acknowledgement_state__cancelled
+msgid "Cancelled or Declined"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation_line__product_id
+msgid "Category"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/wizard/advance_close_wizard.py:0
+msgid "Choose the bank or cash journal the balance was paid back into."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/advance_allocation.py:0
+msgid "Choose the department to add first."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_policy__clear_expenses
+msgid "Clear Expenses Against the Advance"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_account_bank_statement_line__advance_cleared_expense_id
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_account_move__advance_cleared_expense_id
+msgid "Cleared Expense"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_policy__clearing_journal_id
+msgid "Clearing Journal"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance__settlement_move_ids
+msgid "Clearing and Return Entries"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:sign.template,redirect_url_text:kx_expense_advance_sign.advance_acknowledgement_template
+msgid "Close"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid "Close %(name)s"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_close_view_form
+msgid "Close Advance"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model,name:kx_expense_advance_sign.model_hr_expense_advance_close
+msgid "Close an Advance with an Unspent Balance"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/wizard/advance_close_wizard.py:0
+msgid ""
+"Closed with %(amount)s to be recovered from the employee's salary. The "
+"holding account keeps that balance until payroll clears it.%(who)s"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_view_form_control
+msgid "Closing"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__company_id
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation_line__company_id
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_close__company_id
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_policy__company_id
+#: model:sign.item.type,placeholder:kx_expense_advance_sign.sign_item_type_advance_company
+msgid "Company"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_allocation_view_form
+msgid "Confirm"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields.selection,name:kx_expense_advance_sign.selection__hr_expense_advance_allocation__state__confirmed
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_allocation_view_search
+msgid "Confirmed"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__create_uid
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation_line__create_uid
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_close__create_uid
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_policy__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid ""
+"Created by an allocation while %(open)s is still open for this employee."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__create_date
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation_line__create_date
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_close__create_date
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_policy__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__currency_id
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation_line__currency_id
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_close__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__date
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_close__date
+msgid "Date"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_policy__settle_days
+msgid "Days to Account for an Advance"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__department_id
+msgid "Department"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation_line__description
+msgid "Description"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_close_view_form
+msgid "Discard"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_account_move__display_name
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense__display_name
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance__display_name
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__display_name
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation_line__display_name
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_close__display_name
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_policy__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields.selection,name:kx_expense_advance_sign.selection__hr_expense_advance_allocation__state__draft
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_allocation_view_search
+msgid "Draft"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/advance_allocation.py:0
+msgid "Draft allocation: %(purpose)s"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model,name:kx_expense_advance_sign.model_hr_employee
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation_line__employee_id
+#: model:sign.item.role,name:kx_expense_advance_sign.sign_role_advance_employee
+#: model:sign.item.type,placeholder:kx_expense_advance_sign.sign_item_type_advance_employee
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_allocation_view_search
+msgid "Employee"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__line_ids
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_allocation_view_form
+msgid "Employees"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/advance_allocation.py:0
+msgid "Employees can only be added to a draft allocation."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense_advance_policy__exempt_employee_ids
+msgid "Employees the one-open-advance rule does not apply to."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_employee__several_open_advances
+msgid ""
+"Exempts this employee from the one-open-advance rule of the company's "
+"advance policy."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model,name:kx_expense_advance_sign.model_hr_expense
+msgid "Expense"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_account_bank_statement_line__expense_advance_id
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_account_move__expense_advance_id
+msgid "Expense Advance"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model,name:kx_expense_advance_sign.model_hr_expense_advance_allocation
+msgid "Expense Advance Allocation"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model,name:kx_expense_advance_sign.model_hr_expense_advance_allocation_line
+msgid "Expense Advance Allocation Line"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model,name:kx_expense_advance_sign.model_hr_expense_advance_policy
+msgid "Expense Advance Policy"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model,name:kx_expense_advance_sign.model_hr_expense_advance
+msgid "Expense Advance Request"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.actions.server,name:kx_expense_advance_sign.ir_cron_remind_overdue_advances_ir_actions_server
+msgid "Expense Advances: remind overdue advances"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields.selection,name:kx_expense_advance_sign.selection__account_move__advance_entry_type__clearing
+msgid "Expense Clearing"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense_advance__settle_by_date
+msgid ""
+"Expenses should be recorded against the advance by this date. Proposed from "
+"the advance policy when it is paid."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:sign.item.type,tip:kx_expense_advance_sign.sign_item_type_advance_amount
+#: model:sign.item.type,tip:kx_expense_advance_sign.sign_item_type_advance_company
+#: model:sign.item.type,tip:kx_expense_advance_sign.sign_item_type_advance_employee
+#: model:sign.item.type,tip:kx_expense_advance_sign.sign_item_type_advance_purpose
+#: model:sign.item.type,tip:kx_expense_advance_sign.sign_item_type_advance_reference
+#: model:sign.item.type,tip:kx_expense_advance_sign.sign_item_type_advance_settle_by
+msgid "Fill in"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:sign.item.role,name:kx_expense_advance_sign.sign_role_advance_finance
+msgid "Finance"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_view_search_control
+msgid "From an Allocation"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense_advance_policy__accountant_user_id
+msgid ""
+"Gets a to-do to pay each approved advance. Leave empty to work from the "
+"Advances to Pay list instead."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense_advance_policy__payroll_user_id
+msgid "Gets a to-do when an unspent balance is to be recovered from salary."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense_advance_allocation__settle_by_date
+msgid ""
+"Given to every advance created. Leave empty to have it proposed from the "
+"policy when each advance is paid."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_close__handling
+msgid "How It Comes Back"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense_advance_policy__reminder_interval
+msgid "How often an overdue advance is chased again."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_account_move__id
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_employee__id
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense__id
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance__id
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__id
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation_line__id
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_close__id
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_policy__id
+msgid "ID"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense_advance_allocation__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense_advance_allocation__message_has_error
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense_advance_allocation__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid "It was sent and is waiting for the employee."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model,name:kx_expense_advance_sign.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance__last_reminder_date
+msgid "Last Reminder"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__write_uid
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation_line__write_uid
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_close__write_uid
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_policy__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__write_date
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation_line__write_date
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_close__write_date
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_policy__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_employee__several_open_advances
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_policy__exempt_employee_ids
+msgid "May Hold Several Open Advances"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense_advance_policy__clearing_journal_id
+msgid "Miscellaneous journal for clearing entries."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_allocation_view_search
+msgid "My Allocations"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid ""
+"No acknowledgement template is set on the advance policy of %(company)s "
+"(Expenses > Configuration > Advance Policy)."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid ""
+"Nobody is set as this employee's expense approver or department manager, so "
+"no one was asked personally. Approvers find it under Advances > To Approve."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields.selection,name:kx_expense_advance_sign.selection__hr_expense_advance__acknowledgement_state__none
+msgid "Not Requested"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation_line__note
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_close__note
+msgid "Note"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.actions.act_window,help:kx_expense_advance_sign.advance_action_overdue
+msgid "Nothing overdue"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__advance_count
+msgid "Number of Advances"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense_advance_allocation__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense_advance_allocation__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid ""
+"Odoo Sign shows a signature request only to its sender, its signers and "
+"followers, and Sign managers. The signed document and its certificate are "
+"attached to this advance."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_policy__single_open_advance
+msgid "One Open Advance per Employee"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_allocation_view_form
+msgid ""
+"One advance request is created and submitted for each employee. Continue?"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.actions.act_window,help:kx_expense_advance_sign.advance_policy_action
+msgid ""
+"One policy per company: settle-by days, reminders, the one-open-advance\n"
+"               rule, the signed acknowledgement and how expenses are cleared."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/advance_allocation.py:0
+msgid ""
+"Only a draft allocation can be deleted. Cancel a confirmed one instead."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/wizard/advance_close_wizard.py:0
+msgid "Only a paid advance can be closed."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid "Only an expense approver can link an advance to an allocation."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/wizard/advance_close_wizard.py:0
+msgid "Only an expense approver or an accountant can close an advance."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid "Only approvers and accountants can ask for an advance acknowledgement."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/advance_allocation.py:0
+msgid "Only expense approvers can allocate advances."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_policy_view_form
+msgid "Open Advances"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance__is_overdue
+#: model:ir.ui.menu,name:kx_expense_advance_sign.advance_menu_overdue
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_view_form_control
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_view_search_control
+msgid "Overdue"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:mail.activity.type,name:kx_expense_advance_sign.mail_activity_advance_overdue
+msgid "Overdue Advance"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.actions.act_window,name:kx_expense_advance_sign.advance_action_overdue
+msgid "Overdue Advances"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense_advance_policy__remind_approver
+msgid ""
+"Overdue reminders also give the person who approved the advance a to-do."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.actions.act_window,help:kx_expense_advance_sign.advance_action_overdue
+msgid "Paid advances whose settle-by date has passed show up here."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid "Paid by"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense_advance__is_overdue
+msgid "Paid, not settled, and the settle-by date has passed."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_close_view_form
+msgid ""
+"Part of this advance was not spent. Say how the employee\n"
+"                    gives it back before the advance is closed."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid "Pay %(amount)s to %(employee)s"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:mail.activity.type,name:kx_expense_advance_sign.mail_activity_advance_pay
+msgid "Pay Advance"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense_advance_policy__require_signature_before_payment
+msgid ""
+"Paying an advance is refused until the employee has signed the "
+"acknowledgement."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_policy__payroll_user_id
+msgid "Payroll Responsible"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_policy_view_form
+msgid "People Who Get a To-Do"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid "Please sign the acknowledgement of advance %(name)s"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_policy__print_saved_signatures
+msgid "Print Saved Signatures"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__purpose
+#: model:sign.item.type,placeholder:kx_expense_advance_sign.sign_item_type_advance_purpose
+msgid "Purpose"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance__acknowledgement_purpose_text
+msgid "Purpose (Text)"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_close__journal_id
+msgid "Received In"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/wizard/advance_close_wizard.py:0
+msgid "Recover %(amount)s from %(employee)s's salary"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:mail.activity.type,name:kx_expense_advance_sign.mail_activity_advance_salary
+msgid "Recover Advance from Salary"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields.selection,name:kx_expense_advance_sign.selection__hr_expense_advance__balance_handling__salary
+#: model:ir.model.fields.selection,name:kx_expense_advance_sign.selection__hr_expense_advance_close__handling__salary
+msgid "Recovered from Salary"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__name
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_allocation_view_list
+msgid "Reference"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_policy__reminder_interval
+msgid "Remind Every (Days)"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_policy__remind_approver
+msgid "Remind the Approver Too"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid ""
+"Reminder: advance %(name)s was due to be settled by %(date)s and "
+"%(remaining)s of it is not yet accounted for. Please record your expenses "
+"against it, or return what is left."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_view_form_control
+msgid "Request Signature"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_policy__accountant_user_id
+msgid "Responsible Accountant"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance__balance_move_id
+msgid "Return Entry"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields.selection,name:kx_expense_advance_sign.selection__hr_expense_advance__balance_handling__returned
+#: model:ir.model.fields.selection,name:kx_expense_advance_sign.selection__hr_expense_advance_close__handling__returned
+msgid "Returned in Cash or Bank"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.actions.act_window,help:kx_expense_advance_sign.advance_allocation_action
+msgid ""
+"Sending people to a trade fair or a site? Add them with an\n"
+"                amount each and confirm: every employee gets an advance request,\n"
+"                submitted, and approved too if you say so."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation_line__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.actions.act_window,help:kx_expense_advance_sign.advance_policy_action
+msgid "Set how advances are controlled"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance__settle_by_date
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__settle_by_date
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_view_form_control
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_view_search_control
+msgid "Settle By"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance__acknowledgement_settle_by_text
+msgid "Settle By (Text)"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:sign.item.type,placeholder:kx_expense_advance_sign.sign_item_type_advance_settle_by
+msgid "Settle by"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_policy_view_form
+msgid "Settle-by Date and Reminders"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_view_form_control
+msgid "Settlement"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance__settlement_move_count
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_view_form_control
+msgid "Settlement Entries"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid "Settlement Entries of %(name)s"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance__acknowledgement_reference
+msgid "Sign Request"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid ""
+"Signature requests are sent from your e-mail address. Set one in your "
+"preferences first."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields.selection,name:kx_expense_advance_sign.selection__hr_expense_advance__acknowledgement_state__signed
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_view_search_control
+msgid "Signed"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_policy_view_form
+msgid "Signed Acknowledgement"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_policy__require_signature_before_payment
+msgid "Signed Acknowledgement Before Payment"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__state
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_allocation_view_search
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_view_form_control
+msgid "Status"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid "Submitted by"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense_advance_policy__acknowledgement_template_id
+msgid ""
+"The Sign template sent to the employee. It must have the Employee role and "
+"may have the Finance role."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid ""
+"The accounting details of a paid, settled, refused or cancelled advance "
+"cannot be changed."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/advance_policy.py:0
+msgid ""
+"The acknowledgement template \"%(template)s\" has fields for %(roles)s. Only"
+" the \"%(employee)s\" and \"%(finance)s\" roles can be filled from an "
+"advance."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/advance_policy.py:0
+msgid ""
+"The acknowledgement template \"%(template)s\" has no field for the "
+"\"%(role)s\" role. Give at least the signature field that role in the Sign "
+"app."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid "The acknowledgement waiting for signature was cancelled."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense_advance_policy__print_saved_signatures
+msgid ""
+"The advance PDF shows the saved Sign signature of whoever submitted, "
+"approved and paid it. Off by default: a picture of a signature on a page "
+"nobody signed proves little."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid ""
+"The advance policy requires a signed acknowledgement before payment, but its"
+" acknowledgement template is missing or archived. Fix the template on the "
+"advance policy, or turn the rule off."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/advance_allocation.py:0
+msgid "The amount for %(employee)s must be above zero."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/advance_policy.py:0
+msgid "The clearing journal belongs to another company."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/advance_policy.py:0
+msgid ""
+"The days to account for an advance and the reminder interval must both be at"
+" least one day."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/hr_expense.py:0
+msgid ""
+"The entry of expense \"%(expense)s\" was reset or reversed, so its clearing "
+"%(move)s was reversed too and the amount is owed to the advance again."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense__advance_clearing_move_id
+msgid ""
+"The entry that set this expense against the advance instead of reimbursing "
+"it."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid "The settle-by date is set by approvers and accountants."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid ""
+"The settle-by date of a settled, refused or cancelled advance cannot be "
+"changed."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__amount_total
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_allocation_view_form
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_allocation_view_list
+msgid "Total"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/hr_expense.py:0
+msgid "Undo: %(ref)s"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_close__amount_remaining
+msgid "Unspent"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance__balance_amount
+msgid "Unspent Amount"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance__balance_handling
+msgid "Unspent Balance"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields.selection,name:kx_expense_advance_sign.selection__account_move__advance_entry_type__return
+msgid "Unspent Balance Return"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/wizard/advance_close_wizard.py:0
+msgid "Unspent balance of %(name)s returned"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid "Use Request Signature to send it."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense_advance_allocation__department_id
+msgid "Used by Add Department to fill a line for each of its employees."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields.selection,name:kx_expense_advance_sign.selection__hr_expense_advance__acknowledgement_state__waiting
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_view_search_control
+msgid "Waiting for Signature"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,field_description:kx_expense_advance_sign.field_hr_expense_advance_allocation__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense_advance_allocation__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense_advance_policy__settle_days
+msgid ""
+"When an advance is paid, its settle-by date is proposed this many days after"
+" the payment date."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model:ir.model.fields,help:kx_expense_advance_sign.field_hr_expense_advance_policy__clear_expenses
+msgid ""
+"When an employee-paid expense that settles an advance is posted, a second "
+"entry moves the amount from what the company owes the employee to the "
+"advance's holding account, so the employee is not reimbursed twice."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid "Within %(days)s days of payment"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid ""
+"You can only decide the advances of the people whose expenses you approve. "
+"%(name)s is not one of them."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid "Your advance %(name)s has been refused. Reason: %(reason)s"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid "Your advance %(name)s of %(amount)s has been approved."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid "Your advance %(name)s of %(amount)s has been paid."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#. odoo-python
+#: code:addons/kx_expense_advance_sign/models/expense_advance.py:0
+msgid ""
+"Your advance %(name)s of %(amount)s has been paid. Please record your "
+"expenses against it by %(date)s."
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_close_view_form
+msgid "e.g. Cash handed to the office manager"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.advance_allocation_view_form
+msgid "e.g. Trade fair in Hanover, 12-15 May"
+msgstr ""
+
+#. module: kx_expense_advance_sign
+#: model_terms:ir.ui.view,arch_db:kx_expense_advance_sign.expense_advance_report_document_signatures
+msgid ""
+"through Odoo Sign; the signed acknowledgement and its certificate\n"
+"                of completion are filed on this advance."
+msgstr ""

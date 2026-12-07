@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_expense_import"
+              name="Import from Spreadsheet"
+              parent="hr_expense.menu_hr_expense_my_expenses"
+              action="hr_expense_import_action"
+              groups="base.group_user"
+              sequence="20"/>
+
+    <menuitem id="menu_expense_import_batches"
+              name="Import Batches"
+              parent="hr_expense.menu_hr_expense_my_expenses"
+              action="hr_expense_import_batch_action"
+              groups="base.group_user"
+              sequence="21"/>
+
+</odoo>

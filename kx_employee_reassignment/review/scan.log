@@ -1,0 +1,39 @@
+wrote /home/nikunj/Documents/workspace/kx_custom_v19/v19_hr_migrated/kx_employee_reassignment/review/independence.json
+vendor : hr_employee_transfer  (LGPL-3, 9 files, 450 lines)  Odoo 17.0 [declared]
+kx     : kx_employee_reassignment  (OPL-1, 26 files, 2646 lines)  Odoo 19.0 [declared]
+
+  G1     PASS Module technical name is kx_<feature> - directory is 'kx_employee_reassignment'
+  G2     PASS No kx/ks fragment inside identifiers or file names - 0 leaked identifier(s)
+  G3     FAIL No non-standard identifier shared with the vendor - xml_ids=2
+  G4     FAIL No non-skeleton file path shared with the vendor - 2 shared path(s): models/employee_transfer.py, views/employee_transfer_views.xml
+  G5     FAIL No user-facing string survives verbatim - 1 shared string(s)
+  G6     PASS No comment survives verbatim - 0 shared comment(s)
+  G7     PASS No asset shares a content hash with the vendor - 0 identical asset(s)
+  G8     FAIL No file pair above the verbatim near-duplicate band - 3 pair(s) >= 0.25, 17 flagged for review (unrelated-addon control: 7 - see references/plagiarism.md 12.1, this gate still has no usable control and a G8-only BLOCKED is unproven)
+  G9     PASS Structural similarity is no higher than to unrelated addons - vendor 0.424 vs control max 0.363 (lift 1.17, limit 1.60)
+  G10    PASS No vendor-era Odoo syntax survives in the kx module - 0 error-severity hit(s); 0 to verify against 19.0 source
+  G11    PASS kx manifest targets 19.0 with license and author set - version='19.0.1.0.0' license='OPL-1' author='Koderxpert Technologies Private Limited'
+
+VERDICT: BLOCKED
+Explain or fix every FAIL/REVIEW in changes.md before publishing.
+
+=== supplementary (stage 3): G8 core control, dev_docs/kx_employee_reassignment/scripts/g8_core_control.py ===
+G8 core control - containment of each KX file against unrelated Odoo 19 core files of the same kind
+(scanner tokeniser, k=9, window=4; high band >= 0.25)
+
+security/security.xml  vs vendor: 0.453
+  core files of the same kind compared: 102; at or above the high band: 49
+    0.526  l10n_my_edi/security/myinvois_security.xml
+    0.460  hr_holidays/security/hr_holidays_security.xml
+    0.460  hr/security/hr_security.xml
+    0.450  stock_picking_batch/security/stock_picking_batch_security.xml
+    0.432  account_edi_proxy_client/security/account_edi_proxy_client_security.xml
+
+views/employee_transfer_views.xml  vs vendor: 0.269
+  core files of the same kind compared: 1297; at or above the high band: 276
+    0.578  product/views/product_attribute_value_views.xml
+    0.568  l10n_id_efaktur_coretax/views/uom_code.xml
+    0.488  l10n_id_efaktur_coretax/views/product_code.xml
+    0.474  utm/views/utm_tag_views.xml
+    0.451  website/views/website_technical_views.xml
+

@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="employee_transfer_view_list" model="ir.ui.view">
+        <field name="name">hr.employee.transfer.list</field>
+        <field name="model">hr.employee.transfer</field>
+        <field name="arch" type="xml">
+            <list string="Transfers" sample="1">
+                <field name="name" decoration-bf="1"/>
+                <field name="employee_id"/>
+                <field name="transfer_type" widget="badge"
+                       decoration-info="transfer_type == 'internal'"
+                       decoration-primary="transfer_type == 'company'"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="dest_company_id" groups="base.group_multi_company"/>
+                <field name="dest_department_id" optional="show"/>
+                <field name="effective_date"/>
+                <field name="approver_id" optional="hide" widget="many2one_avatar_user"/>
+                <field name="state" widget="badge"
+                       decoration-muted="state in ('draft', 'cancelled')"
+                       decoration-warning="state == 'submitted'"
+                       decoration-info="state == 'approved'"
+                       decoration-success="state == 'done'"
+                       decoration-danger="state == 'refused'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="employee_transfer_view_form" model="ir.ui.view">
+        <field name="name">hr.employee.transfer.form</field>
+        <field name="model">hr.employee.transfer</field>
+        <field name="arch" type="xml">
+            <form string="Transfer">
+                <header>
+                    <button name="action_submit" type="object" string="Submit" class="btn-primary"
+                            invisible="state != 'draft'" groups="hr.group_hr_user"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                            invisible="state != 'submitted'" groups="hr.group_hr_manager"/>
+                    <button name="action_open_refusal" type="object" string="Refuse"
+                            invisible="state != 'submitted'" groups="hr.group_hr_manager"/>
+                    <button name="action_apply_now" type="object" string="Carry Out Now" class="btn-primary"
+                            invisible="not is_due" groups="hr.group_hr_manager"
+                            confirm="Carry out this transfer now?"/>
+                    <button name="action_print_letter" type="object" string="Print Letter"
+                            invisible="state not in ('approved', 'done')"/>
+                    <button name="action_reset_draft" type="object" string="Back to Draft"
+                            invisible="state not in ('refused', 'cancelled')"/>
+                    <button name="action_cancel" type="object" string="Cancel Transfer"
+                            invisible="state not in ('draft', 'submitted', 'approved')"
+                            confirm="Withdraw this transfer?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_new_employee" type="object" class="oe_stat_button"
+                                icon="fa-id-badge" invisible="not new_employee_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">New Employee</span>
+                                <span class="o_stat_text">Record</span>
+                            </div>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Refused" bg_color="text-bg-danger" invisible="state != 'refused'"/>
+                    <widget name="web_ribbon" title="Cancelled" bg_color="text-bg-secondary" invisible="state != 'cancelled'"/>
+                    <widget name="web_ribbon" title="Done" bg_color="text-bg-success" invisible="state != 'done'"/>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <field name="is_due" invisible="1"/>
+                    <field name="can_edit_destination" invisible="1"/>
+                    <field name="dest_currency_id" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="transfer_type" widget="badge"
+                                   decoration-info="transfer_type == 'internal'"
+                                   decoration-primary="transfer_type == 'company'"/>
+                            <field name="effective_date" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="dest_company_id" readonly="state != 'draft'" options="{'no_create': True}"
+                                   groups="base.group_multi_company"/>
+                            <field name="approver_id" readonly="not can_edit_destination"
+                                   options="{'no_create': True}" widget="many2one_avatar_user"/>
+                        </group>
+                    </group>
+                    <group name="from_to">
+                        <group name="from_side" string="From">
+                            <field name="company_id" string="Company" groups="base.group_multi_company"/>
+                            <field name="from_department" string="Department"/>
+                            <field name="from_job" string="Job Position"/>
+                            <field name="from_job_title" string="Job Title"/>
+                            <field name="from_manager" string="Manager"/>
+                            <field name="from_address" string="Work Address"/>
+                            <field name="from_location" string="Work Location"/>
+                            <field name="from_schedule" string="Working Hours"/>
+                        </group>
+                        <group name="to_side" string="To">
+                            <field name="dest_department_id" string="Department" readonly="not can_edit_destination"
+                                   options="{'no_create': True}" placeholder="Unchanged"/>
+                            <field name="dest_job_id" string="Job Position" readonly="not can_edit_destination"
+                                   options="{'no_create': True}" placeholder="Unchanged"/>
+                            <field name="dest_job_title" string="Job Title" readonly="not can_edit_destination"
+                                   placeholder="Unchanged"/>
+                            <field name="dest_manager_id" string="Manager" readonly="not can_edit_destination"
+                                   options="{'no_create': True}" placeholder="Unchanged"/>
+                            <field name="dest_address_id" string="Work Address" readonly="not can_edit_destination"
+                                   options="{'no_create': True}" placeholder="Unchanged"/>
+                            <field name="dest_work_location_id" string="Work Location" readonly="not can_edit_destination"
+                                   options="{'no_create': True}" placeholder="Unchanged"/>
+                            <field name="dest_calendar_id" string="Working Hours" readonly="not can_edit_destination"
+                                   options="{'no_create': True}" placeholder="Unchanged"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group name="contract_terms" string="Contract Terms" groups="hr.group_hr_manager"
+                               invisible="transfer_type == 'company' and not had_contract">
+                            <field name="had_contract" invisible="1"/>
+                            <field name="can_set_pay" invisible="1"/>
+                            <field name="new_contract" readonly="not can_edit_destination"/>
+                            <field name="contract_type_id" readonly="not can_edit_destination or not can_set_pay"
+                                   options="{'no_create': True}" placeholder="Unchanged"/>
+                            <field name="new_wage" readonly="not can_edit_destination or not can_set_pay"/>
+                        </group>
+                        <group name="carry_over" string="Carry Over" invisible="transfer_type != 'company'">
+                            <field name="move_badge_pin" readonly="not can_edit_destination"/>
+                            <field name="employee_user_id" invisible="not employee_user_id"/>
+                            <field name="link_user" readonly="not can_edit_destination" invisible="not employee_user_id"/>
+                            <field name="direct_report_count" invisible="not direct_report_count"/>
+                            <field name="replacement_manager_id" readonly="not can_edit_destination"
+                                   invisible="not direct_report_count" options="{'no_create': True}"/>
+                        </group>
+                        <group name="result" string="Result" invisible="state != 'done'">
+                            <field name="applied_on"/>
+                            <field name="result_version_id" invisible="not result_version_id"/>
+                            <field name="new_employee_id" invisible="not new_employee_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="reason" string="Reason">
+                            <field name="reason" readonly="state != 'draft'"
+                                   placeholder="Why is the person moving? e.g. Opening of the Bristol site, promotion to supervisor..."/>
+                        </page>
+                        <page name="notes" string="Internal Notes">
+                            <field name="note" readonly="state == 'done'"
+                                   placeholder="Notes for HR only, not printed on the letter."/>
+                        </page>
+                        <page name="decision" string="Decision">
+                            <group>
+                                <group>
+                                    <field name="submitted_by_id"/>
+                                    <field name="submitted_on"/>
+                                </group>
+                                <group>
+                                    <field name="decided_by_id"/>
+                                    <field name="decided_on"/>
+                                    <field name="refusal_reason" invisible="not refusal_reason"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="employee_transfer_view_kanban" model="ir.ui.view">
+        <field name="name">hr.employee.transfer.kanban</field>
+        <field name="model">hr.employee.transfer</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column" quick_create="false"
+                    group_create="false" group_delete="false" group_edit="false" records_draggable="false"
+                    sample="1">
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="employee_name" class="fw-bold"/>
+                            <field name="name" class="text-muted small"/>
+                        </div>
+                        <field name="transfer_type" widget="badge"
+                               decoration-info="transfer_type == 'internal'"
+                               decoration-primary="transfer_type == 'company'"/>
+                        <div class="text-muted">
+                            <field name="dest_company_id" groups="base.group_multi_company"/>
+                            <span t-if="record.dest_department_id.raw_value"> · <field name="dest_department_id"/></span>
+                        </div>
+                        <footer>
+                            <field name="effective_date"/>
+                            <div class="ms-auto">
+                                <field name="activity_ids" widget="kanban_activity"/>
+                                <field name="approver_id" widget="many2one_avatar_user"/>
+                            </div>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="employee_transfer_view_search" model="ir.ui.view">
+        <field name="name">hr.employee.transfer.search</field>
+        <field name="model">hr.employee.transfer</field>
+        <field name="arch" type="xml">
+            <search string="Transfers">
+                <field name="employee_id"/>
+                <field name="name"/>
+                <field name="dest_company_id" groups="base.group_multi_company"/>
+                <field name="dest_department_id"/>
+                <filter name="to_approve_mine" string="To Approve (Mine)"
+                        domain="[('state', '=', 'submitted'), ('approver_id', '=', uid)]"/>
+                <filter name="to_approve" string="To Approve" domain="[('state', '=', 'submitted')]"/>
+                <filter name="scheduled" string="Scheduled" domain="[('state', '=', 'approved')]"/>
+                <separator/>
+                <filter name="internal" string="Internal Moves" domain="[('transfer_type', '=', 'internal')]"/>
+                <filter name="company" string="Company Transfers" domain="[('transfer_type', '=', 'company')]"/>
+                <separator/>
+                <filter name="effective_date" string="Effective Date" date="effective_date"/>
+                <group>
+                    <filter name="group_type" string="Kind" context="{'group_by': 'transfer_type'}"/>
+                    <filter name="group_dest_company" string="To Company" context="{'group_by': 'dest_company_id'}"
+                            groups="base.group_multi_company"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_month" string="Effective Month" context="{'group_by': 'effective_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="employee_transfer_view_pivot" model="ir.ui.view">
+        <field name="name">hr.employee.transfer.pivot</field>
+        <field name="model">hr.employee.transfer</field>
+        <field name="arch" type="xml">
+            <pivot string="Transfer Analysis" sample="1">
+                <field name="transfer_type" type="row"/>
+                <field name="effective_date" interval="month" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="employee_transfer_view_graph" model="ir.ui.view">
+        <field name="name">hr.employee.transfer.graph</field>
+        <field name="model">hr.employee.transfer</field>
+        <field name="arch" type="xml">
+            <graph string="Transfer Analysis" type="bar" stacked="1" sample="1">
+                <field name="effective_date" interval="month"/>
+                <field name="transfer_type"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_employee_transfer" model="ir.actions.act_window">
+        <field name="name">Transfers</field>
+        <field name="res_model">hr.employee.transfer</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="employee_transfer_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Plan a move of an employee</p>
+            <p>A transfer moves a person to another department, job, manager or site, or to another
+               company or branch. It is approved by an HR Administrator and carried out on its
+               effective date, keeping the person's history intact.</p>
+        </field>
+    </record>
+
+    <record id="action_employee_transfer_analysis" model="ir.actions.act_window">
+        <field name="name">Transfer Analysis</field>
+        <field name="res_model">hr.employee.transfer</field>
+        <field name="view_mode">pivot,graph</field>
+        <field name="search_view_id" ref="employee_transfer_view_search"/>
+        <field name="domain">[('state', 'in', ('approved', 'done'))]</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No approved transfers yet</p>
+            <p>Approved and completed transfers are counted here by kind, company, department and month.</p>
+        </field>
+    </record>
+</odoo>

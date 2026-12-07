@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="equipment_request_unit_assign_wizard_view_form" model="ir.ui.view">
+        <field name="name">equipment.request.unit.assign.wizard.form</field>
+        <field name="model">equipment.request.unit.assign.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Hand Over a Unit">
+                <field name="line_id" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <group>
+                    <group string="Requested">
+                        <field name="employee_id" options="{'no_open': True}"/>
+                        <field name="category_id" options="{'no_open': True}" readonly="1"/>
+                        <field name="description" invisible="not description"/>
+                        <field name="free_count"/>
+                    </group>
+                    <group string="Unit">
+                        <field name="equipment_id" options="{'no_create': True}"/>
+                        <field name="unit_model" invisible="not equipment_id"/>
+                        <field name="unit_serial" invisible="not equipment_id"/>
+                        <field name="unit_location" invisible="not unit_location"/>
+                    </group>
+                </group>
+                <div class="alert alert-warning" role="alert" invisible="not unit_warning">
+                    <field name="unit_warning"/>
+                </div>
+                <group string="Taken Back" invisible="not replaced_equipment_id">
+                    <field name="replaced_equipment_id" options="{'no_open': True}"/>
+                    <field name="replacement_reason"/>
+                    <field name="confirm_loss" invisible="replacement_reason != 'lost'"/>
+                </group>
+                <div class="text-muted small mb-2" invisible="replacement_reason != 'damaged'">
+                    A corrective maintenance request is raised for the damaged unit.
+                </div>
+                <field name="note" placeholder="Handover note (optional), e.g. Charger and sleeve included."/>
+                <footer>
+                    <button name="action_assign" type="object" string="Hand Over" class="btn-primary" data-hotkey="q"/>
+                    <button special="cancel" string="Discard" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

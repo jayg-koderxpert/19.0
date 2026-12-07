@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Team approvers see the advances they may decide, as they see the
+             expenses of their people in Odoo's own Expenses app. -->
+        <record id="advance_rule_team_approver" model="ir.rule">
+            <field name="name">Advance request: my team's</field>
+            <field name="model_id" ref="kx_expense_advance.model_hr_expense_advance"/>
+            <field name="groups" eval="[(4, ref('hr_expense.group_hr_expense_team_approver'))]"/>
+            <field name="domain_force">['|', '|',
+                ('employee_id.expense_manager_id', '=', user.id),
+                ('employee_id.department_id.manager_id.user_id', '=', user.id),
+                ('employee_id', 'child_of', user.employee_ids.ids)]</field>
+        </record>
+
+        <record id="advance_line_rule_team_approver" model="ir.rule">
+            <field name="name">Advance line: my team's</field>
+            <field name="model_id" ref="kx_expense_advance.model_hr_expense_advance_line"/>
+            <field name="groups" eval="[(4, ref('hr_expense.group_hr_expense_team_approver'))]"/>
+            <field name="domain_force">['|', '|',
+                ('advance_id.employee_id.expense_manager_id', '=', user.id),
+                ('advance_id.employee_id.department_id.manager_id.user_id', '=', user.id),
+                ('advance_id.employee_id', 'child_of', user.employee_ids.ids)]</field>
+        </record>
+
+        <record id="advance_policy_rule_company" model="ir.rule">
+            <field name="name">Advance policy: own companies</field>
+            <field name="model_id" ref="model_hr_expense_advance_policy"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="advance_allocation_rule_company" model="ir.rule">
+            <field name="name">Advance allocation: own companies</field>
+            <field name="model_id" ref="model_hr_expense_advance_allocation"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="advance_allocation_line_rule_company" model="ir.rule">
+            <field name="name">Advance allocation line: own companies</field>
+            <field name="model_id" ref="model_hr_expense_advance_allocation_line"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+    </data>
+</odoo>

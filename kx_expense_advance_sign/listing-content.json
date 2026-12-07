@@ -1,0 +1,257 @@
+{
+  "app_name": "Expense Advance Control & E-Signature",
+  "hero": {
+    "chip": "Sign",
+    "title": "Signed, Dated, Settled",
+    "art": "/kx_expense_advance_sign/static/description/images/art/hero.svg"
+  },
+  "overview": {
+    "text": "takes over where Expense Advance Requests stops: once the money is out. The employee signs an acknowledgement of the advance through Odoo Sign, pre-filled from the request, and payment can be made to wait for that signature. Every paid advance gets a settle-by date and late ones are chased. Expenses recorded against the advance are cleared against it in the books, so nobody is reimbursed twice, and whatever is left comes back in cash or through payroll. Team approvers decide for their own people, managers give a whole team an advance in one document.",
+    "media": "/kx_expense_advance_sign/static/description/images/overview.gif"
+  },
+  "why": {
+    "headline": "An advance is money out of the door before a single receipt",
+    "body": "Handing an employee cash for a trip is easy. Getting it accounted for is not: there is no signed record that they received it, no date by which they owe the receipts, and when the expenses arrive the books treat them as money owed to the employee, so finance can pay the same trip twice. This module closes each of those gaps on the advance itself.",
+    "art": "/kx_expense_advance_sign/static/description/images/art/why.svg",
+    "cards": [
+      {
+        "icon": "/kx_expense_advance_sign/static/description/images/art/why-01-signature.svg",
+        "title": "A signature on file",
+        "body": "The employee signs what they received and by when, through Odoo Sign, and the signed PDF sits on the advance."
+      },
+      {
+        "icon": "/kx_expense_advance_sign/static/description/images/art/why-02-date.svg",
+        "title": "A date that is chased",
+        "body": "Settle-by dates on every paid advance, with reminders on a cadence until it is settled."
+      },
+      {
+        "icon": "/kx_expense_advance_sign/static/description/images/art/why-03-ledger.svg",
+        "title": "Books that agree",
+        "body": "Expenses are set against the advance in the ledger, so the employee is never reimbursed twice."
+      }
+    ]
+  },
+  "features": [
+    {
+      "icon": "/kx_expense_advance_sign/static/description/images/art/feature-01-sign.svg",
+      "title": "Signed acknowledgement",
+      "body": "One click sends the employee an acknowledgement through Odoo Sign, auto-filled from the advance. The signed PDF and its certificate are filed on the advance."
+    },
+    {
+      "icon": "/kx_expense_advance_sign/static/description/images/art/feature-02-pay-waits.svg",
+      "title": "Pay waits for the signature",
+      "body": "Optionally, an advance cannot be paid until the employee has signed. The accountant is told exactly what is missing."
+    },
+    {
+      "icon": "/kx_expense_advance_sign/static/description/images/art/feature-03-settle-by.svg",
+      "title": "Settle-by dates and reminders",
+      "body": "Payment proposes a settle-by date; a daily job reminds the employee and the approver on a cadence until the advance is settled."
+    },
+    {
+      "icon": "/kx_expense_advance_sign/static/description/images/art/feature-04-one-open.svg",
+      "title": "One open advance",
+      "body": "A second advance cannot be submitted while one is still open, with exemptions for the people who need several."
+    },
+    {
+      "icon": "/kx_expense_advance_sign/static/description/images/art/feature-05-allocation.svg",
+      "title": "Advance allocations",
+      "body": "Give a whole team an advance in one document, add a department in one click, approve them all at once."
+    },
+    {
+      "icon": "/kx_expense_advance_sign/static/description/images/art/feature-06-team.svg",
+      "title": "Team approvers and to-dos",
+      "body": "Team leads decide for their own people, never for themselves, as Odoo does for expenses; the right approver gets an activity."
+    },
+    {
+      "icon": "/kx_expense_advance_sign/static/description/images/art/feature-07-clearing.svg",
+      "title": "Expenses cleared in the ledger",
+      "body": "Posting an expense against an advance posts and reconciles a clearing entry, so the employee is not paid twice."
+    },
+    {
+      "icon": "/kx_expense_advance_sign/static/description/images/art/feature-08-close.svg",
+      "title": "Close with cash or salary",
+      "body": "The unspent balance comes back as a posted cash or bank entry, or is left to payroll with a to-do for HR."
+    }
+  ],
+  "walkthrough": {
+    "chip": "How this module works",
+    "slides": [
+      {
+        "screen": "/kx_expense_advance_sign/static/description/images/screens/manager-01-policy.png",
+        "title": "One policy per company",
+        "body": "Expenses > Configuration > Advance Policy, opened by an expense administrator who has no Settings right: 30 days to account for an advance, reminders every 7 days (approver too), one open advance per employee with Marcus Webb exempt, signed acknowledgement before payment with the shipped document, clearing in Miscellaneous Operations, and Lena Fischer and Sofia Marquez for the to-dos."
+      },
+      {
+        "screen": "/kx_expense_advance_sign/static/description/images/screens/hr-01-employee-exemption.png",
+        "title": "Exemptions where HR works",
+        "body": "The HR officer sees the same exemption on the employee form: Marcus Webb, Settings tab, expense approver Owen Hartley and \"May Hold Several Open Advances\" ticked."
+      },
+      {
+        "screen": "/kx_expense_advance_sign/static/description/images/screens/employee-02-one-open-refused.png",
+        "title": "One open advance at a time",
+        "body": "Tomas Okafor still holds a paid advance and asks for another one from My Advance Requests. Submit is refused, and the message names the advance he has to settle first: ADV/2026/0002 (Paid)."
+      },
+      {
+        "screen": "/kx_expense_advance_sign/static/description/images/screens/lead-01-approve-activity.png",
+        "title": "An activity for the right approver",
+        "body": "Owen Hartley is a Team Approver for Field Sales. He opens Marcus Webb's submitted request from Advances to Approve: Approve and Refuse in the header, and the \"Approve Advance\" activity assigned to him in the chatter."
+      },
+      {
+        "screen": "/kx_expense_advance_sign/static/description/images/screens/approver-03-own-advance-refused.png",
+        "title": "Nobody decides their own advance",
+        "body": "Priya Raman can approve anyone's advance, but when she presses Approve on her own ADV/2026/0009 the dialog says somebody else has to decide it. Her to-do went to her manager, Daniel Moreau."
+      },
+      {
+        "screen": "/kx_expense_advance_sign/static/description/images/screens/accountant-03-pay-refused-until-signed.png",
+        "title": "Payment waits for the signature",
+        "body": "Aisha Khan's advance is approved and her acknowledgement shows Waiting for Signature. Pay is refused with a message that says why: she has not signed yet, and the request is waiting for her."
+      },
+      {
+        "screen": "/kx_expense_advance_sign/static/description/images/screens/signer-01-sign-page.png",
+        "title": "The employee signs from the e-mail",
+        "body": "Aisha opens the link from her e-mail, without logging in. Odoo Sign shows the one-page acknowledgement with the company, her name, ADV/2026/0004, $ 520.00, the settle-by terms and the purpose already filled in."
+      },
+      {
+        "screen": "/kx_expense_advance_sign/static/description/images/screens/accountant-12-signed-pdf.png",
+        "title": "The signed copy is filed on the advance",
+        "body": "After Marcus Webb signed (see the overview), Sign filed the signed PDF on his advance. Opened from the advance's attachments: the filled-in fields, his signature and the signing date."
+      },
+      {
+        "screen": "/kx_expense_advance_sign/static/description/images/screens/accountant-01-signed-advance.png",
+        "title": "Signed, paid and dated",
+        "body": "Nadia Brennan's paid advance: the Signed badge, a Settle By date, smart buttons for Expenses, Journal Entry, Acknowledgement and Settlement Entries. The Settlement tab gives the signing date and Sign request; the chatter holds the signed PDF and its certificate."
+      },
+      {
+        "screen": "/kx_expense_advance_sign/static/description/images/screens/employee-01-my-advance.png",
+        "title": "What the employee sees",
+        "body": "Nadia opens the same advance from My Advance Requests: Signed, her settle-by date read-only, the signed documents in the chatter, and no Pay, Close or Request Signature buttons."
+      },
+      {
+        "screen": "/kx_expense_advance_sign/static/description/images/screens/manager-02-printed-request.png",
+        "title": "The printed request says it was signed",
+        "body": "The Advance Request PDF of ADV/2026/0001 with the company logo, the lines, requested, settled and remaining amounts, who submitted, approved and paid it, and the box \"Acknowledged by the employee. Signed electronically on 03 Oct 2026 through Odoo Sign\"."
+      },
+      {
+        "screen": "/kx_expense_advance_sign/static/description/images/screens/accountant-10-expense-cleared.png",
+        "title": "The expense is paid by the advance",
+        "body": "The hotel expense \"Leeds - Hotel Royal, 2 nights\" is Paid without a second payment: it settles ADV/2026/0001, $ 350.00 of the advance remains, and its Advance Clearing Entry is MISC/2026/10/0001."
+      },
+      {
+        "screen": "/kx_expense_advance_sign/static/description/images/screens/accountant-05-settlement-entries.png",
+        "title": "Settlement entries are journal entries",
+        "body": "The Settlement Entries smart button opens Odoo's Journal Entries list: the two posted clearing entries in Miscellaneous Operations, $ 54.00 and $ 196.00, with their dates and references."
+      },
+      {
+        "screen": "/kx_expense_advance_sign/static/description/images/screens/accountant-06-clearing-entry.png",
+        "title": "A plain journal entry",
+        "body": "Clearing entry MISC/2026/10/0001, posted: linked to the advance and the cleared expense, Advance Entry \"Expense Clearing\", debit Account Payable (Nadia Brennan) $ 196.00, credit 141500 Employee Advances."
+      },
+      {
+        "screen": "/kx_expense_advance_sign/static/description/images/screens/accountant-08-overdue-list.png",
+        "title": "Overdue advances in one list",
+        "body": "Advances > Overdue lists paid advances past their settle-by date in red: Tomas Okafor's ADV/2026/0002, due by Sep 19, signed, $ 400.00 still to account for."
+      },
+      {
+        "screen": "/kx_expense_advance_sign/static/description/images/screens/accountant-09-overdue-form.png",
+        "title": "Reminders that keep coming",
+        "body": "The overdue advance carries a red ribbon and a red Settle By. The chatter has the reminder sent to Tomas and an overdue to-do for his approver Owen Hartley."
+      },
+      {
+        "screen": "/kx_expense_advance_sign/static/description/images/screens/accountant-07-close-dialog.png",
+        "title": "Closing with money left",
+        "body": "Close on an advance with $ 350.00 unspent asks how it comes back: Returned in Cash or Bank (received in Bank, with a date and a note) or Recovered from Salary."
+      },
+      {
+        "screen": "/kx_expense_advance_sign/static/description/images/screens/accountant-11-salary-recovery.png",
+        "title": "Recovered from salary",
+        "body": "Elena Rossi's advance was closed with $ 180.00 to be recovered from her salary: Settled, Unspent Balance \"Recovered from Salary\", and a to-do for Sofia Marquez in payroll."
+      },
+      {
+        "screen": "/kx_expense_advance_sign/static/description/images/screens/approver-02-allocation-draft.png",
+        "title": "An advance for a whole team",
+        "body": "A draft allocation for a warehouse stock count: Add Department fills in Warehouse Operations at 150.00 each, two lines with the category Travel & Accommodation, total 300.00, then Confirm."
+      },
+      {
+        "screen": "/kx_expense_advance_sign/static/description/images/screens/approver-01-allocation.png",
+        "title": "One document, several advances",
+        "body": "A confirmed allocation for a trade fair: three employees with Trade Fair Costs, total 1,500.00, an Advances smart button (3), and the chatter note that the three advances were created and approved at once."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "icon": "/kx_expense_advance_sign/static/description/images/art/benefit-01-proof.svg",
+      "title": "Proof the money was received",
+      "body": "A signed acknowledgement with Odoo Sign's certificate, filed on the advance itself.",
+      "accent": "blue"
+    },
+    {
+      "icon": "/kx_expense_advance_sign/static/description/images/art/benefit-02-ledger.svg",
+      "title": "No double reimbursement",
+      "body": "Expenses set against an advance are cleared in the ledger; the employee's balance stays right.",
+      "accent": "orange"
+    },
+    {
+      "icon": "/kx_expense_advance_sign/static/description/images/art/benefit-03-chase.svg",
+      "title": "Nothing left to chase by hand",
+      "body": "Settle-by dates, an Overdue list and reminders on a cadence for employee and approver.",
+      "accent": "blue"
+    },
+    {
+      "icon": "/kx_expense_advance_sign/static/description/images/art/benefit-04-control.svg",
+      "title": "Control without extra roles",
+      "body": "Uses Odoo's own expense roles; every rule is checked on the server, not only hidden on screen.",
+      "accent": "orange"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What do I need to install this?",
+      "a": "Odoo 19 Enterprise (the Sign app is Enterprise) and KoderXpert's \"Expense Advance Requests\" module (kx_expense_advance), which is installed automatically as a dependency. Expenses and Invoicing or Accounting come with that module. It does not work on Odoo Community."
+    },
+    {
+      "q": "How is this different from Expense Advance Requests?",
+      "a": "Expense Advance Requests lets employees ask for an advance, have it approved and paid with a posted entry, and settle expenses against it. This module adds control after payment: the signed acknowledgement, settle-by dates and reminders, the one-open-advance rule, allocations, team-approver routing and the accounting that clears expenses and returns the balance."
+    },
+    {
+      "q": "Does the employee need an Odoo Sign licence or user?",
+      "a": "No. Sign e-mails the signing link to the employee's work e-mail and they sign in the browser, even without an Odoo user. The work contact needs an e-mail address."
+    },
+    {
+      "q": "Can I use my own acknowledgement document?",
+      "a": "Yes. A ready one-page template ships with the module. You can pick any Sign template in the policy, as long as it has an Employee role; an optional Finance role is signed by the person who sends it."
+    },
+    {
+      "q": "Do I have to make payment wait for the signature?",
+      "a": "No, it is a switch on the policy. When it is off you can still request the signature before or after payment."
+    },
+    {
+      "q": "Which journal entries does it post?",
+      "a": "When an employee-paid expense against an advance is posted: debit the employee's payable, credit the advance account, reconciled with the expense. When an advance is closed with cash returned: debit the bank or cash journal, credit the advance account. Recovery from salary posts nothing and leaves a to-do for payroll."
+    },
+    {
+      "q": "What happens if an expense is reset or refused after clearing?",
+      "a": "The clearing entry is reversed before Odoo resets the expense, so the advance's remaining amount and the employee's balance come back exactly. Clearing entries cannot be reset by hand."
+    },
+    {
+      "q": "Who can approve an advance?",
+      "a": "The same people Odoo lets approve expenses: expense approvers for anyone, team approvers for the employees they approve expenses for, manage or lead. Nobody below an expense administrator approves their own advance."
+    },
+    {
+      "q": "Who can change the policy?",
+      "a": "Expense administrators, without needing the Settings right. Approvers and accountants can read it."
+    },
+    {
+      "q": "Does it work with several companies?",
+      "a": "Yes. Each company has its own policy, allocations belong to a company, and reminders follow each company's policy."
+    },
+    {
+      "q": "Can I still export advances to Excel?",
+      "a": "Yes, with Odoo's own export. The module adds filters (overdue, waiting for signature, signed, from an allocation) and group-bys so the export can be cut the way finance needs it."
+    },
+    {
+      "q": "Does it work on Odoo Online, Odoo.sh and On-Premise?",
+      "a": "It needs Enterprise and third-party modules, so Odoo.sh or On-Premise with an Enterprise subscription."
+    }
+  ]
+}

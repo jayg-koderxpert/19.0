@@ -1,0 +1,208 @@
+{
+  "app_name": "Expense Import from Spreadsheets",
+  "hero": {
+    "chip": "Import",
+    "title": "Expenses from Spreadsheets",
+    "art": "/kx_expense_import/static/description/images/art/hero.svg"
+  },
+  "overview": {
+    "text": "turns one spreadsheet of trips, card spend or mileage into Odoo expenses in a single pass. The whole file is checked against the expense rules before anything is saved, every problem is listed with its row and column, and each import is kept together as a batch that can be submitted for approval or undone while it is still draft.",
+    "media": "/kx_expense_import/static/description/images/overview.gif"
+  },
+  "why": {
+    "headline": "Why it matters for expense teams",
+    "body": "After a trade fair or a month of card spend, someone keys sixty lines into the expense form, or learns the generic importer and its field names. A wrong category or a zero total only shows up when the expense is submitted, and a file loaded twice doubles every claim. This module checks the whole file against the expense rules first, creates nothing while anything is wrong, and keeps each import together as a batch.",
+    "art": "/kx_expense_import/static/description/images/art/why.svg",
+    "cards": [
+      {
+        "icon": "/kx_expense_import/static/description/images/art/why-01-one-pass.svg",
+        "title": "One file, one pass",
+        "body": "A coordinator or an employee turns the whole spreadsheet into expenses instead of typing them one by one."
+      },
+      {
+        "icon": "/kx_expense_import/static/description/images/art/why-02-checked.svg",
+        "title": "Errors before saving",
+        "body": "Unknown employees, categories and amounts are listed up front, so nothing wrong reaches an approver."
+      },
+      {
+        "icon": "/kx_expense_import/static/description/images/art/why-03-traceable.svg",
+        "title": "Every import traceable",
+        "body": "Each file becomes a batch with its importer, totals and status, so the set can be found again."
+      }
+    ]
+  },
+  "features": [
+    {
+      "icon": "/kx_expense_import/static/description/images/art/feature-01-formats.svg",
+      "title": "Three file formats",
+      "body": "Reads .xlsx, .xls and .csv. Columns are found by their heading, in any order, with common synonyms."
+    },
+    {
+      "icon": "/kx_expense_import/static/description/images/art/feature-02-problems.svg",
+      "title": "Every problem at once",
+      "body": "The whole file is checked first. Each problem shows its row, column, the value found and the reason."
+    },
+    {
+      "icon": "/kx_expense_import/static/description/images/art/feature-03-all-or-nothing.svg",
+      "title": "Nothing half imported",
+      "body": "While one problem remains nothing is created, and an import Odoo refuses is rolled back in full."
+    },
+    {
+      "icon": "/kx_expense_import/static/description/images/art/feature-04-check.svg",
+      "title": "Check File first",
+      "body": "Validate a file without importing it and see how many expenses, employees and batches it would create."
+    },
+    {
+      "icon": "/kx_expense_import/static/description/images/art/feature-05-template.svg",
+      "title": "Ready-made template",
+      "body": "Download an .xlsx with the headings, an example row and the expense categories you may use."
+    },
+    {
+      "icon": "/kx_expense_import/static/description/images/art/feature-06-rules.svg",
+      "title": "Expense rules up front",
+      "body": "Positive totals, fixed-cost categories, currencies, vendors, analytic and expense accounts checked per row."
+    },
+    {
+      "icon": "/kx_expense_import/static/description/images/art/feature-07-batches.svg",
+      "title": "Import batches",
+      "body": "Each file, or each Group value, becomes a batch with importer, totals per currency, status and chatter."
+    },
+    {
+      "icon": "/kx_expense_import/static/description/images/art/feature-08-undo.svg",
+      "title": "Submit or undo",
+      "body": "Submit a batch for approval through Odoo, or undo the whole import while every expense is draft."
+    },
+    {
+      "icon": "/kx_expense_import/static/description/images/art/feature-09-rights.svg",
+      "title": "Odoo rights decide",
+      "body": "Employees import for themselves, team approvers for their team, all approvers for anyone."
+    },
+    {
+      "icon": "/kx_expense_import/static/description/images/art/feature-10-duplicates.svg",
+      "title": "Duplicate protection",
+      "body": "Repeated rows, matches with existing expenses and the same file imported twice are refused."
+    }
+  ],
+  "walkthrough": {
+    "chip": "How this module works",
+    "slides": [
+      {
+        "screen": "/kx_expense_import/static/description/images/screens/employee-01-import-button.png",
+        "title": "Import from the expense list",
+        "body": "Every expense user gets an Import Spreadsheet button next to Upload and New on the expense lists, and an Import from Spreadsheet menu. Here Maya Lindqvist, a plain employee, opens it from My Expenses."
+      },
+      {
+        "screen": "/kx_expense_import/static/description/images/screens/coordinator-02-problems.png",
+        "title": "Every problem in one list",
+        "body": "Priya Nair checks a trade-fair file. Nothing is imported and all eight problems are listed with row, column and value: an unknown column, a text date, an unknown category, an amount on a fixed-cost category, a missing amount, an ambiguous name, a vendor on an employee-paid row and a likely duplicate."
+      },
+      {
+        "screen": "/kx_expense_import/static/description/images/screens/coordinator-03-ready.png",
+        "title": "Check File before importing",
+        "body": "The corrected file passes the check: four expenses for two employees in two batches, with the amounts per currency. A check creates nothing; Import is the next click."
+      },
+      {
+        "screen": "/kx_expense_import/static/description/images/screens/coordinator-04-batches.png",
+        "title": "Import batches",
+        "body": "Each import is a batch with the importer, the date, the number of expenses, totals by currency and a status: Draft, In Progress or Done. All approvers see every batch of their company; employees see their own."
+      },
+      {
+        "screen": "/kx_expense_import/static/description/images/screens/coordinator-05-batch-form.png",
+        "title": "One batch, its expenses",
+        "body": "The Lyon trade-fair batch holds five expenses for three employees in euros and dollars, each with its own status. The chatter records which file they came from."
+      },
+      {
+        "screen": "/kx_expense_import/static/description/images/screens/employee-06-undo.png",
+        "title": "Submit or undo the import",
+        "body": "Maya's card-statement batch is still all draft, so she can submit its expenses for approval or undo the whole import in one click. Undo is refused once any expense has moved on."
+      },
+      {
+        "screen": "/kx_expense_import/static/description/images/screens/lead-07-refused-outside-team.png",
+        "title": "Rights checked per row",
+        "body": "Owen Achterberg, a team approver, may import for his team but not for Greta Holm in the warehouse. The file is refused with that one row named, before anything is created."
+      },
+      {
+        "screen": "/kx_expense_import/static/description/images/screens/expense-08-group-by-batch.png",
+        "title": "Group expenses by batch",
+        "body": "On the core expense list an Import Batch group-by and filter keep each imported set together, with its count and total, next to expenses entered any other way."
+      },
+      {
+        "screen": "/kx_expense_import/static/description/images/screens/noemployee-09-reason.png",
+        "title": "Clear reason when not allowed",
+        "body": "A user who is not linked to an employee cannot record expenses in Odoo, so the import window says why instead of offering buttons that would fail."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "icon": "/kx_expense_import/static/description/images/art/benefit-01-time.svg",
+      "title": "A morning saved per trip",
+      "body": "A trade-fair or card-statement file becomes draft or submitted expenses in one pass.",
+      "accent": "blue"
+    },
+    {
+      "icon": "/kx_expense_import/static/description/images/art/benefit-02-no-silent.svg",
+      "title": "No silent wrong data",
+      "body": "An unknown employee or category is a listed problem, never a default filled in for you.",
+      "accent": "orange"
+    },
+    {
+      "icon": "/kx_expense_import/static/description/images/art/benefit-03-approval.svg",
+      "title": "Approval chain untouched",
+      "body": "Expenses are created as the importing user and go through the standard approval flow.",
+      "accent": "blue"
+    },
+    {
+      "icon": "/kx_expense_import/static/description/images/art/benefit-04-undo.svg",
+      "title": "Mistakes undone cleanly",
+      "body": "A wrong file is withdrawn in one click while all of its expenses are still draft.",
+      "accent": "orange"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which Odoo apps does this module need?",
+      "a": "Only Expenses. It works on Odoo Community and Enterprise. The spreadsheet libraries it uses (openpyxl, xlrd, xlsxwriter) are already required by Odoo 19."
+    },
+    {
+      "q": "Which Odoo version is supported?",
+      "a": "Odoo 19.0, Community and Enterprise."
+    },
+    {
+      "q": "Which columns can the file have?",
+      "a": "Date, Description, Category and Amount are required (Amount is left empty for fixed-cost categories). Quantity, Currency, Employee, Paid By, Vendor, Analytic, Account, Notes and Group are optional. Headings may be in any order."
+    },
+    {
+      "q": "What happens when a row is wrong?",
+      "a": "Nothing is imported. The window lists every problem with its row, column, value and reason; you fix the file and upload it again."
+    },
+    {
+      "q": "Can employees import their own expenses?",
+      "a": "Yes, for themselves and for the employees whose expense approver they are. Team approvers can import for their team; all approvers and administrators for anyone in the company."
+    },
+    {
+      "q": "How are amounts and taxes handled?",
+      "a": "Amount is the total including taxes, in the row's currency. Taxes come from the expense category, exactly as when an expense is typed by hand. Fixed-cost categories take a Quantity instead of an Amount."
+    },
+    {
+      "q": "What if I import the same file twice?",
+      "a": "It is refused, as are rows that look like expenses already in Odoo, unless you tick Allow Likely Duplicates."
+    },
+    {
+      "q": "Can I undo an import?",
+      "a": "Yes, from the batch, as long as every expense in it is still draft. The person who imported it or an Expenses administrator can do it."
+    },
+    {
+      "q": "Odoo 19 has no expense reports. How are imported lines kept together?",
+      "a": "In an import batch: one per file, or one per value of the optional Group column. The expense list can be filtered and grouped by Import Batch."
+    },
+    {
+      "q": "Is the uploaded spreadsheet stored?",
+      "a": "No. The batch keeps only the file name and a fingerprint to recognise a repeated file. The import window and its problem list are visible only to the person who uploaded the file."
+    },
+    {
+      "q": "How large can a file be?",
+      "a": "Up to 5 MB and 5,000 rows, which keeps the check interactive. Split a larger file into several imports."
+    }
+  ]
+}

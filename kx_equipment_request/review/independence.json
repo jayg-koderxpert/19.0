@@ -1,0 +1,2202 @@
+{
+  "schema": "kx-independence/1",
+  "target_series": "19.0",
+  "verdict": "BLOCKED",
+  "vendor": {
+    "root": "/home/nikunj/Documents/workspace/All Modules/Mdarj-b5492e9a4f6cc4a0e31d7b09ce76f1e9bd1bb99f/17 new just code/hr_it_operations",
+    "module_dir": "hr_it_operations",
+    "manifest_file": "__manifest__.py",
+    "name": "Equipment Request & IT Operations",
+    "author": "Probuse Consulting Service Pvt. Ltd.",
+    "license": "Other proprietary",
+    "version": "8.7.1",
+    "depends": [
+      "stock",
+      "hr_expense"
+    ],
+    "odoo_series": "8.7",
+    "odoo_series_evidence": "manifest version key '8.7.1'",
+    "odoo_series_confidence": "declared",
+    "source_files": 10,
+    "source_lines": 913,
+    "models": [
+      "hr.it.operations",
+      "hr.it.operations.expenses",
+      "hr.it.operations.line"
+    ],
+    "inherits": [
+      "hr.expense",
+      "mail.activity.mixin",
+      "mail.thread",
+      "portal.mixin",
+      "stock.picking"
+    ],
+    "field_count": 37,
+    "method_count": 15,
+    "version_hits": [
+      {
+        "rule": "py_name_get",
+        "file": "models/hr_it_operations.py",
+        "lines": [
+          123
+        ],
+        "count": 1,
+        "removed_in": "17.0",
+        "severity": "error",
+        "note": "name_get() was replaced by the _compute_display_name compute in 17.0"
+      },
+      {
+        "rule": "py_api_one_multi",
+        "file": "models/hr_it_operations.py",
+        "lines": [
+          122,
+          133,
+          147,
+          159,
+          168,
+          192,
+          219,
+          228,
+          232,
+          251,
+          263,
+          271,
+          281
+        ],
+        "count": 13,
+        "removed_in": "13.0",
+        "severity": "error",
+        "note": "@api.one / @api.multi were removed in 13.0"
+      },
+      {
+        "rule": "py_decimal_precision",
+        "file": "models/hr_it_operations.py",
+        "lines": [
+          10,
+          25,
+          27,
+          46
+        ],
+        "count": 4,
+        "removed_in": "13.0",
+        "severity": "error",
+        "note": "dp.get_precision was replaced by digits=\"Product Price\" style declarations"
+      },
+      {
+        "rule": "xml_attrs",
+        "file": "views/hr_it_operations.xml",
+        "lines": [
+          54,
+          60
+        ],
+        "count": 2,
+        "removed_in": "17.0",
+        "severity": "error",
+        "note": "attrs= was removed in 17.0; put invisible/readonly/required directly on the node as a python expression"
+      },
+      {
+        "rule": "xml_tree_tag",
+        "file": "views/hr_it_operations.xml",
+        "lines": [
+          9,
+          82,
+          94,
+          116
+        ],
+        "count": 4,
+        "removed_in": "18.0",
+        "severity": "error",
+        "note": "the list view root tag is <list> from 18.0; <tree> is the vendor era"
+      },
+      {
+        "rule": "xml_view_mode_tree",
+        "file": "views/hr_it_operations.xml",
+        "lines": [
+          186,
+          193,
+          200,
+          207
+        ],
+        "count": 4,
+        "removed_in": "18.0",
+        "severity": "error",
+        "note": "view_mode should read list,form on 18.0+"
+      },
+      {
+        "rule": "xml_chatter_div",
+        "file": "views/hr_it_operations.xml",
+        "lines": [
+          145
+        ],
+        "count": 1,
+        "removed_in": "18.0",
+        "severity": "error",
+        "note": "the chatter is the <chatter/> tag from 18.0, not a div.oe_chatter"
+      }
+    ],
+    "security_counts": {
+      "sudo": 1,
+      "t_raw": 0,
+      "raw_sql_format": 0,
+      "hardcoded_secret": 0,
+      "bare_except": 0
+    }
+  },
+  "kx": {
+    "root": "/home/nikunj/Documents/workspace/kx_custom_v19/v19_hr_migrated/kx_equipment_request",
+    "module_dir": "kx_equipment_request",
+    "manifest_file": "__manifest__.py",
+    "name": "Equipment Requests and Handover",
+    "author": "Koderxpert Technologies Private Limited",
+    "license": "OPL-1",
+    "version": "19.0.1.0.0",
+    "depends": [
+      "hr_maintenance",
+      "stock",
+      "hr_expense"
+    ],
+    "odoo_series": "19.0",
+    "odoo_series_evidence": "manifest version key '19.0.1.0.0'",
+    "odoo_series_confidence": "declared",
+    "source_files": 40,
+    "source_lines": 3976,
+    "models": [
+      "equipment.request",
+      "equipment.request.line",
+      "equipment.request.line.outcome.wizard",
+      "equipment.request.policy",
+      "equipment.request.refuse.wizard",
+      "equipment.request.unit.assign.wizard"
+    ],
+    "inherits": [
+      "hr.employee",
+      "hr.expense",
+      "hr.mixin",
+      "mail.activity.mixin",
+      "mail.thread",
+      "maintenance.equipment",
+      "maintenance.request",
+      "stock.move",
+      "stock.picking"
+    ],
+    "field_count": 92,
+    "method_count": 144,
+    "version_hits": [
+      {
+        "rule": "qweb_t_esc",
+        "file": "report/handover_report.xml",
+        "lines": [
+          97
+        ],
+        "count": 1,
+        "removed_in": "15.0",
+        "severity": "warn",
+        "note": "t-esc is deprecated in favour of t-out"
+      }
+    ],
+    "security_counts": {
+      "sudo": 29,
+      "t_raw": 0,
+      "raw_sql_format": 0,
+      "hardcoded_secret": 0,
+      "bare_except": 0
+    }
+  },
+  "version_skew": {
+    "vendor_series": "8.7",
+    "kx_series": "19.0",
+    "skew": true,
+    "vendor_evidence": "manifest version key '8.7.1'",
+    "vendor_era_hits": [
+      {
+        "rule": "py_name_get",
+        "file": "models/hr_it_operations.py",
+        "lines": [
+          123
+        ],
+        "count": 1,
+        "removed_in": "17.0",
+        "severity": "error",
+        "note": "name_get() was replaced by the _compute_display_name compute in 17.0"
+      },
+      {
+        "rule": "py_api_one_multi",
+        "file": "models/hr_it_operations.py",
+        "lines": [
+          122,
+          133,
+          147,
+          159,
+          168,
+          192,
+          219,
+          228,
+          232,
+          251,
+          263,
+          271,
+          281
+        ],
+        "count": 13,
+        "removed_in": "13.0",
+        "severity": "error",
+        "note": "@api.one / @api.multi were removed in 13.0"
+      },
+      {
+        "rule": "py_decimal_precision",
+        "file": "models/hr_it_operations.py",
+        "lines": [
+          10,
+          25,
+          27,
+          46
+        ],
+        "count": 4,
+        "removed_in": "13.0",
+        "severity": "error",
+        "note": "dp.get_precision was replaced by digits=\"Product Price\" style declarations"
+      },
+      {
+        "rule": "xml_attrs",
+        "file": "views/hr_it_operations.xml",
+        "lines": [
+          54,
+          60
+        ],
+        "count": 2,
+        "removed_in": "17.0",
+        "severity": "error",
+        "note": "attrs= was removed in 17.0; put invisible/readonly/required directly on the node as a python expression"
+      },
+      {
+        "rule": "xml_tree_tag",
+        "file": "views/hr_it_operations.xml",
+        "lines": [
+          9,
+          82,
+          94,
+          116
+        ],
+        "count": 4,
+        "removed_in": "18.0",
+        "severity": "error",
+        "note": "the list view root tag is <list> from 18.0; <tree> is the vendor era"
+      },
+      {
+        "rule": "xml_view_mode_tree",
+        "file": "views/hr_it_operations.xml",
+        "lines": [
+          186,
+          193,
+          200,
+          207
+        ],
+        "count": 4,
+        "removed_in": "18.0",
+        "severity": "error",
+        "note": "view_mode should read list,form on 18.0+"
+      },
+      {
+        "rule": "xml_chatter_div",
+        "file": "views/hr_it_operations.xml",
+        "lines": [
+          145
+        ],
+        "count": 1,
+        "removed_in": "18.0",
+        "severity": "error",
+        "note": "the chatter is the <chatter/> tag from 18.0, not a div.oe_chatter"
+      }
+    ],
+    "kx_era_errors": [],
+    "kx_era_verify": []
+  },
+  "identifier_overlap": {
+    "models": [],
+    "fields": [],
+    "methods": [],
+    "classes": [],
+    "xml_ids": [],
+    "templates": [],
+    "xml_fields": [],
+    "csv_ids": [],
+    "selectors": [],
+    "field_defs": []
+  },
+  "inherited_models_shared": [
+    "hr.expense",
+    "mail.activity.mixin",
+    "mail.thread",
+    "stock.picking"
+  ],
+  "file_path_overlap": [],
+  "string_overlap": [
+    "equipment requests"
+  ],
+  "string_overlap_count": 1,
+  "comment_overlap": [],
+  "comment_overlap_count": 0,
+  "csv_label_overlap": [],
+  "asset_hash_overlap": [],
+  "near_duplicates": {
+    "verbatim": [
+      {
+        "kind": "verbatim",
+        "kx_file": "security/security.xml",
+        "vendor_file": "security/hr_it_operation_security.xml",
+        "containment": 0.386,
+        "jaccard": 0.133,
+        "band": "high",
+        "kx_lines": [
+          [
+            1,
+            22
+          ],
+          [
+            28,
+            64
+          ],
+          [
+            68,
+            94
+          ],
+          [
+            98,
+            102
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            13,
+            45
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "wizard/request_refuse_wizard_views.xml",
+        "vendor_file": "views/hr_it_operations.xml",
+        "containment": 0.2,
+        "jaccard": 0.017,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            6
+          ],
+          [
+            12,
+            15
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            20,
+            23
+          ],
+          [
+            39,
+            39
+          ],
+          [
+            149,
+            149
+          ],
+          [
+            153,
+            156
+          ],
+          [
+            182,
+            182
+          ],
+          [
+            189,
+            189
+          ],
+          [
+            196,
+            196
+          ],
+          [
+            203,
+            203
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/stock_picking_views.xml",
+        "vendor_file": "views/hr_it_operations.xml",
+        "containment": 0.185,
+        "jaccard": 0.01,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            20,
+            23
+          ],
+          [
+            153,
+            156
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/hr_employee_views.xml",
+        "vendor_file": "views/hr_it_operations.xml",
+        "containment": 0.159,
+        "jaccard": 0.011,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            9
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            20,
+            33
+          ],
+          [
+            153,
+            156
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/equipment_request_policy_views.xml",
+        "vendor_file": "views/hr_it_operations.xml",
+        "containment": 0.131,
+        "jaccard": 0.025,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            11
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            35,
+            42
+          ],
+          [
+            48,
+            54
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            14,
+            23
+          ],
+          [
+            34,
+            34
+          ],
+          [
+            48,
+            50
+          ],
+          [
+            71,
+            72
+          ],
+          [
+            120,
+            120
+          ],
+          [
+            149,
+            156
+          ],
+          [
+            182,
+            182
+          ],
+          [
+            189,
+            189
+          ],
+          [
+            196,
+            196
+          ],
+          [
+            203,
+            203
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "report/handover_report.xml",
+        "vendor_file": "report/hr_it_operation_report.xml",
+        "containment": 0.13,
+        "jaccard": 0.059,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            14
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            29,
+            31
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            55,
+            69
+          ],
+          [
+            83,
+            87
+          ],
+          [
+            98,
+            98
+          ],
+          [
+            119,
+            119
+          ],
+          [
+            125,
+            128
+          ],
+          [
+            133,
+            136
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            15,
+            29
+          ],
+          [
+            38,
+            60
+          ],
+          [
+            67,
+            77
+          ],
+          [
+            84,
+            94
+          ],
+          [
+            102,
+            118
+          ],
+          [
+            123,
+            126
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "security/ir.model.access.csv",
+        "vendor_file": "security/ir.model.access.csv",
+        "containment": 0.128,
+        "jaccard": 0.06,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            1
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "wizard/line_outcome_wizard_views.xml",
+        "vendor_file": "views/hr_it_operations.xml",
+        "containment": 0.118,
+        "jaccard": 0.018,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            9
+          ],
+          [
+            28,
+            31
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            20,
+            23
+          ],
+          [
+            39,
+            39
+          ],
+          [
+            68,
+            68
+          ],
+          [
+            149,
+            149
+          ],
+          [
+            153,
+            156
+          ],
+          [
+            182,
+            182
+          ],
+          [
+            189,
+            189
+          ],
+          [
+            196,
+            196
+          ],
+          [
+            203,
+            203
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/equipment_request_views.xml",
+        "vendor_file": "views/hr_it_operations.xml",
+        "containment": 0.117,
+        "jaccard": 0.051,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            19
+          ],
+          [
+            23,
+            28
+          ],
+          [
+            33,
+            33
+          ],
+          [
+            42,
+            42
+          ],
+          [
+            57,
+            58
+          ],
+          [
+            64,
+            70
+          ],
+          [
+            79,
+            79
+          ],
+          [
+            87,
+            88
+          ],
+          [
+            92,
+            92
+          ],
+          [
+            96,
+            96
+          ],
+          [
+            106,
+            106
+          ],
+          [
+            115,
+            115
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            39
+          ],
+          [
+            46,
+            46
+          ],
+          [
+            50,
+            50
+          ],
+          [
+            61,
+            68
+          ],
+          [
+            72,
+            72
+          ],
+          [
+            84,
+            85
+          ],
+          [
+            97,
+            98
+          ],
+          [
+            107,
+            107
+          ],
+          [
+            118,
+            121
+          ],
+          [
+            137,
+            138
+          ],
+          [
+            142,
+            142
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/hr_expense_views.xml",
+        "vendor_file": "views/hr_it_operations.xml",
+        "containment": 0.115,
+        "jaccard": 0.012,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            13,
+            20
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            17,
+            23
+          ],
+          [
+            150,
+            156
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "data/mail_activity_type_data.xml",
+        "vendor_file": "views/hr_it_operations.xml",
+        "containment": 0.11,
+        "jaccard": 0.009,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            20
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            150,
+            153
+          ],
+          [
+            182,
+            183
+          ],
+          [
+            189,
+            190
+          ],
+          [
+            196,
+            197
+          ],
+          [
+            203,
+            204
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "data/mail_activity_type_data.xml",
+        "vendor_file": "views/it_operations_data.xml",
+        "containment": 0.11,
+        "jaccard": 0.049,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            20
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            7,
+            36
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/equipment_request_line_views.xml",
+        "vendor_file": "views/hr_it_operations.xml",
+        "containment": 0.11,
+        "jaccard": 0.04,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            13
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            34,
+            34
+          ],
+          [
+            38,
+            48
+          ],
+          [
+            53,
+            53
+          ],
+          [
+            57,
+            58
+          ],
+          [
+            62,
+            69
+          ],
+          [
+            74,
+            80
+          ],
+          [
+            85,
+            96
+          ],
+          [
+            100,
+            101
+          ],
+          [
+            105,
+            116
+          ],
+          [
+            120,
+            120
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            23
+          ],
+          [
+            34,
+            35
+          ],
+          [
+            61,
+            61
+          ],
+          [
+            65,
+            65
+          ],
+          [
+            72,
+            72
+          ],
+          [
+            82,
+            85
+          ],
+          [
+            94,
+            98
+          ],
+          [
+            107,
+            107
+          ],
+          [
+            118,
+            121
+          ],
+          [
+            137,
+            137
+          ],
+          [
+            149,
+            156
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "security/security.xml",
+        "vendor_file": "views/it_operations_data.xml",
+        "containment": 0.107,
+        "jaccard": 0.029,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            9
+          ],
+          [
+            14,
+            17
+          ],
+          [
+            26,
+            28
+          ],
+          [
+            32,
+            34
+          ],
+          [
+            38,
+            40
+          ],
+          [
+            46,
+            50
+          ],
+          [
+            58,
+            60
+          ],
+          [
+            68,
+            68
+          ],
+          [
+            72,
+            74
+          ],
+          [
+            78,
+            80
+          ],
+          [
+            86,
+            90
+          ],
+          [
+            98,
+            98
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            39
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "wizard/unit_assign_wizard_views.xml",
+        "vendor_file": "views/hr_it_operations.xml",
+        "containment": 0.102,
+        "jaccard": 0.018,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            8
+          ],
+          [
+            21,
+            21
+          ],
+          [
+            37,
+            40
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            20,
+            23
+          ],
+          [
+            39,
+            39
+          ],
+          [
+            68,
+            68
+          ],
+          [
+            72,
+            72
+          ],
+          [
+            149,
+            149
+          ],
+          [
+            153,
+            156
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/maintenance_views.xml",
+        "vendor_file": "views/hr_it_operations.xml",
+        "containment": 0.101,
+        "jaccard": 0.019,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            22,
+            39
+          ],
+          [
+            50,
+            50
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            17,
+            33
+          ],
+          [
+            37,
+            39
+          ],
+          [
+            68,
+            68
+          ],
+          [
+            150,
+            156
+          ]
+        ]
+      }
+    ],
+    "structural": [
+      {
+        "kind": "structural",
+        "kx_file": "security/security.xml",
+        "vendor_file": "security/hr_it_operation_security.xml",
+        "containment": 0.756,
+        "jaccard": 0.4,
+        "band": "high",
+        "kx_lines": [
+          [
+            1,
+            22
+          ],
+          [
+            27,
+            102
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            6,
+            45
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "wizard/request_refuse_wizard_views.xml",
+        "vendor_file": "views/hr_it_operations.xml",
+        "containment": 0.532,
+        "jaccard": 0.064,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            15
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            8
+          ],
+          [
+            18,
+            23
+          ],
+          [
+            39,
+            42
+          ],
+          [
+            60,
+            60
+          ],
+          [
+            67,
+            68
+          ],
+          [
+            82,
+            82
+          ],
+          [
+            94,
+            94
+          ],
+          [
+            132,
+            137
+          ],
+          [
+            142,
+            145
+          ],
+          [
+            149,
+            157
+          ],
+          [
+            174,
+            175
+          ],
+          [
+            182,
+            183
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "security/security.xml",
+        "vendor_file": "views/it_operations_data.xml",
+        "containment": 0.52,
+        "jaccard": 0.151,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            62
+          ],
+          [
+            67,
+            92
+          ],
+          [
+            97,
+            102
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            39
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "data/mail_activity_type_data.xml",
+        "vendor_file": "report/hr_it_operation_report.xml",
+        "containment": 0.487,
+        "jaccard": 0.092,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            21
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            13,
+            22
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "data/mail_activity_type_data.xml",
+        "vendor_file": "views/hr_it_operations.xml",
+        "containment": 0.487,
+        "jaccard": 0.03,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            21
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            17,
+            22
+          ],
+          [
+            82,
+            82
+          ],
+          [
+            94,
+            94
+          ],
+          [
+            145,
+            145
+          ],
+          [
+            150,
+            155
+          ],
+          [
+            182,
+            185
+          ],
+          [
+            189,
+            192
+          ],
+          [
+            196,
+            199
+          ],
+          [
+            203,
+            206
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "data/mail_activity_type_data.xml",
+        "vendor_file": "views/it_operations_data.xml",
+        "containment": 0.487,
+        "jaccard": 0.271,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            21
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            38
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "wizard/unit_assign_wizard_views.xml",
+        "vendor_file": "views/hr_it_operations.xml",
+        "containment": 0.471,
+        "jaccard": 0.097,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            40
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            34
+          ],
+          [
+            39,
+            42
+          ],
+          [
+            50,
+            50
+          ],
+          [
+            60,
+            72
+          ],
+          [
+            82,
+            86
+          ],
+          [
+            94,
+            99
+          ],
+          [
+            117,
+            121
+          ],
+          [
+            127,
+            137
+          ],
+          [
+            141,
+            159
+          ],
+          [
+            164,
+            169
+          ],
+          [
+            174,
+            176
+          ],
+          [
+            182,
+            183
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "data/mail_activity_type_data.xml",
+        "vendor_file": "security/hr_it_operation_security.xml",
+        "containment": 0.462,
+        "jaccard": 0.162,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            21
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            6,
+            36
+          ],
+          [
+            41,
+            44
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "views/hr_expense_views.xml",
+        "vendor_file": "views/hr_it_operations.xml",
+        "containment": 0.448,
+        "jaccard": 0.06,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            23
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            23
+          ],
+          [
+            27,
+            34
+          ],
+          [
+            54,
+            54
+          ],
+          [
+            60,
+            72
+          ],
+          [
+            82,
+            86
+          ],
+          [
+            94,
+            99
+          ],
+          [
+            106,
+            106
+          ],
+          [
+            117,
+            121
+          ],
+          [
+            127,
+            137
+          ],
+          [
+            145,
+            146
+          ],
+          [
+            150,
+            175
+          ],
+          [
+            182,
+            183
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "views/equipment_request_views.xml",
+        "vendor_file": "security/hr_it_operation_security.xml",
+        "containment": 0.433,
+        "jaccard": 0.058,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            5
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            34,
+            34
+          ],
+          [
+            55,
+            66
+          ],
+          [
+            73,
+            73
+          ],
+          [
+            77,
+            87
+          ],
+          [
+            108,
+            110
+          ],
+          [
+            115,
+            115
+          ],
+          [
+            122,
+            131
+          ],
+          [
+            145,
+            158
+          ],
+          [
+            164,
+            169
+          ],
+          [
+            174,
+            179
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            6,
+            36
+          ],
+          [
+            41,
+            45
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "views/equipment_request_views.xml",
+        "vendor_file": "views/it_operations_data.xml",
+        "containment": 0.42,
+        "jaccard": 0.033,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            5
+          ],
+          [
+            34,
+            34
+          ],
+          [
+            55,
+            58
+          ],
+          [
+            63,
+            63
+          ],
+          [
+            73,
+            73
+          ],
+          [
+            77,
+            87
+          ],
+          [
+            108,
+            108
+          ],
+          [
+            115,
+            115
+          ],
+          [
+            127,
+            127
+          ],
+          [
+            145,
+            145
+          ],
+          [
+            154,
+            154
+          ],
+          [
+            174,
+            179
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            38
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "views/menus.xml",
+        "vendor_file": "views/hr_it_operations.xml",
+        "containment": 0.412,
+        "jaccard": 0.022,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            20
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            72,
+            72
+          ],
+          [
+            222,
+            235
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "wizard/line_outcome_wizard_views.xml",
+        "vendor_file": "views/hr_it_operations.xml",
+        "containment": 0.4,
+        "jaccard": 0.079,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            11
+          ],
+          [
+            15,
+            31
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            9
+          ],
+          [
+            18,
+            34
+          ],
+          [
+            39,
+            42
+          ],
+          [
+            61,
+            72
+          ],
+          [
+            80,
+            82
+          ],
+          [
+            92,
+            95
+          ],
+          [
+            99,
+            99
+          ],
+          [
+            110,
+            110
+          ],
+          [
+            131,
+            137
+          ],
+          [
+            141,
+            141
+          ],
+          [
+            145,
+            156
+          ],
+          [
+            164,
+            167
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "views/equipment_request_line_views.xml",
+        "vendor_file": "views/hr_it_operations.xml",
+        "containment": 0.393,
+        "jaccard": 0.133,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            34
+          ],
+          [
+            38,
+            120
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            35
+          ],
+          [
+            50,
+            50
+          ],
+          [
+            60,
+            72
+          ],
+          [
+            80,
+            86
+          ],
+          [
+            92,
+            99
+          ],
+          [
+            106,
+            107
+          ],
+          [
+            117,
+            121
+          ],
+          [
+            127,
+            137
+          ],
+          [
+            141,
+            178
+          ],
+          [
+            182,
+            208
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "views/maintenance_views.xml",
+        "vendor_file": "views/hr_it_operations.xml",
+        "containment": 0.388,
+        "jaccard": 0.076,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            14
+          ],
+          [
+            20,
+            44
+          ],
+          [
+            50,
+            51
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            42
+          ],
+          [
+            61,
+            63
+          ],
+          [
+            67,
+            71
+          ],
+          [
+            82,
+            85
+          ],
+          [
+            94,
+            99
+          ],
+          [
+            117,
+            120
+          ],
+          [
+            128,
+            137
+          ],
+          [
+            145,
+            156
+          ],
+          [
+            171,
+            176
+          ],
+          [
+            182,
+            183
+          ],
+          [
+            189,
+            190
+          ],
+          [
+            196,
+            197
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "report/handover_report.xml",
+        "vendor_file": "views/it_operations_data.xml",
+        "containment": 0.38,
+        "jaccard": 0.049,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            11
+          ],
+          [
+            31,
+            31
+          ],
+          [
+            36,
+            38
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            39
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "views/equipment_request_policy_views.xml",
+        "vendor_file": "views/it_operations_data.xml",
+        "containment": 0.38,
+        "jaccard": 0.1,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            5
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            36,
+            55
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            38
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "views/equipment_request_line_views.xml",
+        "vendor_file": "views/it_operations_data.xml",
+        "containment": 0.36,
+        "jaccard": 0.062,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            5
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            20,
+            20
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            39,
+            57
+          ],
+          [
+            63,
+            96
+          ],
+          [
+            112,
+            119
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            38
+          ]
+        ]
+      }
+    ]
+  },
+  "convergence_control": {
+    "structural_similarity_to_vendor": 0.347,
+    "baselines": [
+      {
+        "addon": "fleet",
+        "similarity": 0.26
+      },
+      {
+        "addon": "lunch",
+        "similarity": 0.228
+      },
+      {
+        "addon": "survey",
+        "similarity": 0.381
+      },
+      {
+        "addon": "sale_margin",
+        "similarity": 0.429
+      }
+    ],
+    "baseline_max": 0.429,
+    "lift": 0.81,
+    "missing_baselines": [],
+    "common_vocabulary_size": 5344
+  },
+  "kx_identifier_leaks": [],
+  "gates": [
+    {
+      "id": "G1",
+      "title": "Module technical name is kx_<feature>",
+      "status": "PASS",
+      "detail": "directory is 'kx_equipment_request'"
+    },
+    {
+      "id": "G2",
+      "title": "No kx/ks fragment inside identifiers or file names",
+      "status": "PASS",
+      "detail": "0 leaked identifier(s)"
+    },
+    {
+      "id": "G3",
+      "title": "No non-standard identifier shared with the vendor",
+      "status": "PASS",
+      "detail": "none"
+    },
+    {
+      "id": "G4",
+      "title": "No non-skeleton file path shared with the vendor",
+      "status": "PASS",
+      "detail": "0 shared path(s)"
+    },
+    {
+      "id": "G5",
+      "title": "No user-facing string survives verbatim",
+      "status": "FAIL",
+      "detail": "1 shared string(s)"
+    },
+    {
+      "id": "G6",
+      "title": "No comment survives verbatim",
+      "status": "PASS",
+      "detail": "0 shared comment(s)"
+    },
+    {
+      "id": "G7",
+      "title": "No asset shares a content hash with the vendor",
+      "status": "PASS",
+      "detail": "0 identical asset(s)"
+    },
+    {
+      "id": "G8",
+      "title": "No file pair above the verbatim near-duplicate band",
+      "status": "FAIL",
+      "detail": "1 pair(s) >= 0.25, 16 flagged for review (unrelated-addon control: 17 - see references/plagiarism.md 12.1, this gate still has no usable control and a G8-only BLOCKED is unproven)"
+    },
+    {
+      "id": "G9",
+      "title": "Structural similarity is no higher than to unrelated addons",
+      "status": "PASS",
+      "detail": "vendor 0.347 vs control max 0.429 (lift 0.81, limit 1.60)"
+    },
+    {
+      "id": "G10",
+      "title": "No vendor-era Odoo syntax survives in the kx module",
+      "status": "PASS",
+      "detail": "0 error-severity hit(s); 0 to verify against 19.0 source"
+    },
+    {
+      "id": "G11",
+      "title": "kx manifest targets 19.0 with license and author set",
+      "status": "PASS",
+      "detail": "version='19.0.1.0.0' license='OPL-1' author='Koderxpert Technologies Private Limited'"
+    }
+  ],
+  "thresholds": {
+    "k_gram": 9,
+    "window": 4,
+    "verbatim_investigate": 0.1,
+    "verbatim_high": 0.25,
+    "structural_investigate": 0.35,
+    "structural_high": 0.6,
+    "lift_high": 1.6
+  }
+}

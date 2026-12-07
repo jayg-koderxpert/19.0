@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="advance_view_form_control" model="ir.ui.view">
+        <field name="name">hr.expense.advance.form.control</field>
+        <field name="model">hr.expense.advance</field>
+        <field name="inherit_id" ref="kx_expense_advance.expense_advance_view_form"/>
+        <field name="arch" type="xml">
+            <!-- team approvers decide for their own people (rules in the model) -->
+            <xpath expr="//header/button[@name='action_approve']" position="attributes">
+                <attribute name="groups">hr_expense.group_hr_expense_team_approver</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_refuse_wizard']" position="attributes">
+                <attribute name="groups">hr_expense.group_hr_expense_team_approver</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_pay']" position="before">
+                <button name="action_request_acknowledgement" type="object"
+                        string="Request Signature"
+                        invisible="state not in ('approved', 'paid') or acknowledgement_state in ('waiting', 'signed')"
+                        groups="hr_expense.group_hr_expense_team_approver,account.group_account_user"
+                        data-hotkey="g"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_acknowledgement" type="object"
+                        class="oe_stat_button" icon="fa-pencil-square-o"
+                        invisible="not acknowledgement_reference"
+                        groups="sign.group_sign_user">
+                    <span class="o_stat_text">Acknowledgement</span>
+                </button>
+                <button name="action_open_settlement_moves" type="object"
+                        class="oe_stat_button" icon="fa-exchange"
+                        invisible="settlement_move_count == 0"
+                        groups="account.group_account_invoice">
+                    <field name="settlement_move_count" widget="statinfo" string="Settlement Entries"/>
+                </button>
+                <button name="action_open_allocation" type="object"
+                        class="oe_stat_button" icon="fa-users"
+                        invisible="not allocation_id"
+                        groups="hr_expense.group_hr_expense_user,account.group_account_user">
+                    <span class="o_stat_text">Allocation</span>
+                </button>
+            </xpath>
+            <xpath expr="//div[hasclass('oe_title')]" position="before">
+                <widget name="web_ribbon" title="Overdue" bg_color="text-bg-danger"
+                        invisible="not is_overdue"/>
+            </xpath>
+            <xpath expr="//field[@name='date_request']" position="after">
+                <field name="can_edit_settle_by" invisible="1"/>
+                <field name="is_overdue" invisible="1"/>
+                <field name="acknowledgement_reference" invisible="1"/>
+                <field name="allocation_id" invisible="1"
+                       groups="hr_expense.group_hr_expense_user,account.group_account_user"/>
+                <field name="settle_by_date"
+                       invisible="state in ('draft', 'submitted', 'refused', 'cancelled') and not settle_by_date"
+                       readonly="not can_edit_settle_by"
+                       decoration-danger="is_overdue"/>
+                <field name="acknowledgement_state" widget="badge"
+                       invisible="acknowledgement_state == 'none' and state not in ('approved', 'paid')"
+                       decoration-warning="acknowledgement_state == 'waiting'"
+                       decoration-success="acknowledgement_state == 'signed'"
+                       decoration-danger="acknowledgement_state == 'cancelled'"/>
+            </xpath>
+            <xpath expr="//page[@name='trail']" position="after">
+                <page string="Settlement" name="settlement"
+                      invisible="state not in ('approved', 'paid', 'settled')">
+                    <group>
+                        <group string="Acknowledgement">
+                            <field name="acknowledgement_state" string="Status"/>
+                            <field name="acknowledgement_date"
+                                   invisible="acknowledgement_state != 'signed'"/>
+                            <field name="acknowledgement_reference"
+                                   invisible="not acknowledgement_reference"/>
+                        </group>
+                        <group string="Closing">
+                            <field name="settle_by_date" string="Settle By" readonly="1"/>
+                            <field name="last_reminder_date" invisible="not last_reminder_date"/>
+                            <field name="balance_handling" invisible="not balance_handling"/>
+                            <field name="balance_amount" invisible="not balance_handling"/>
+                            <field name="balance_move_id" invisible="not balance_move_id"
+                                   groups="account.group_account_invoice"/>
+                            <field name="allocation_id"
+                                   invisible="not allocation_id"
+                                   groups="hr_expense.group_hr_expense_user,account.group_account_user"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="advance_view_list_control" model="ir.ui.view">
+        <field name="name">hr.expense.advance.list.control</field>
+        <field name="model">hr.expense.advance</field>
+        <field name="inherit_id" ref="kx_expense_advance.expense_advance_view_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="decoration-danger">is_overdue</attribute>
+            </xpath>
+            <xpath expr="//field[@name='date_request']" position="after">
+                <field name="is_overdue" column_invisible="True"/>
+                <field name="settle_by_date" optional="show"/>
+                <field name="acknowledgement_state" optional="show" widget="badge"
+                       decoration-warning="acknowledgement_state == 'waiting'"
+                       decoration-success="acknowledgement_state == 'signed'"
+                       decoration-danger="acknowledgement_state == 'cancelled'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="advance_view_search_control" model="ir.ui.view">
+        <field name="name">hr.expense.advance.search.control</field>
+        <field name="model">hr.expense.advance</field>
+        <field name="inherit_id" ref="kx_expense_advance.expense_advance_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='filter_outstanding']" position="after">
+                <filter name="filter_overdue" string="Overdue"
+                        domain="[('is_overdue', '=', True)]"/>
+                <separator/>
+                <filter name="filter_ack_waiting" string="Waiting for Signature"
+                        domain="[('acknowledgement_state', '=', 'waiting')]"/>
+                <filter name="filter_ack_signed" string="Signed"
+                        domain="[('acknowledgement_state', '=', 'signed')]"/>
+                <separator/>
+                <filter name="filter_from_allocation" string="From an Allocation"
+                        domain="[('allocation_id', '!=', False)]"/>
+                <filter name="filter_settle_by" string="Settle By" date="settle_by_date"/>
+            </xpath>
+            <xpath expr="//filter[@name='groupby_state']" position="after">
+                <filter name="groupby_allocation" string="Allocation"
+                        context="{'group_by': 'allocation_id'}"/>
+                <filter name="groupby_acknowledgement" string="Acknowledgement"
+                        context="{'group_by': 'acknowledgement_state'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="advance_action_overdue" model="ir.actions.act_window">
+        <field name="name">Overdue Advances</field>
+        <field name="res_model">hr.expense.advance</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="kx_expense_advance.expense_advance_view_search"/>
+        <field name="context">{'search_default_filter_overdue': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing overdue</p>
+            <p>Paid advances whose settle-by date has passed show up here.</p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- No country: the reason must be visible in every company. -->
+    <record id="departure_reason_transfer" model="hr.departure.reason">
+        <field name="name">Transfer</field>
+        <field name="sequence">5</field>
+        <field name="country_id" eval="False"/>
+    </record>
+</odoo>

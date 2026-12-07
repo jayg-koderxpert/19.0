@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_employee_transfer"
+              name="Transfers"
+              action="action_employee_transfer"
+              parent="hr.menu_hr_root"
+              groups="hr.group_hr_user"
+              sequence="6"/>
+
+    <menuitem id="menu_employee_transfer_analysis"
+              name="Transfers"
+              action="action_employee_transfer_analysis"
+              parent="hr.hr_menu_hr_reports"
+              groups="hr.group_hr_manager"
+              sequence="40"/>
+</odoo>

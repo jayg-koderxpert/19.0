@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="expense_advance_report_document_signatures"
+              inherit_id="kx_expense_advance.expense_advance_report_document">
+        <xpath expr="//div[hasclass('page')]" position="inside">
+            <div t-if="doc.acknowledgement_state == 'signed'" class="mt-4 p-2 border rounded">
+                <strong>Acknowledged by the employee.</strong>
+                Signed electronically on <span t-out="acknowledgement_date_label"/>
+                through Odoo Sign; the signed acknowledgement and its certificate
+                of completion are filed on this advance.
+            </div>
+            <t t-set="signature_rows" t-value="doc._report_signature_rows()"/>
+            <div t-if="signature_rows" class="row mt-5">
+                <div t-foreach="signature_rows" t-as="row" class="col-4">
+                    <div style="height: 60px;">
+                        <img t-if="row['image']" t-att-src="image_data_uri(row['image'])"
+                             style="max-height: 60px; max-width: 100%;"/>
+                    </div>
+                    <div class="border-top pt-1">
+                        <strong t-out="row['label']"/><br/>
+                        <span t-out="row['name']"/>
+                        <t t-if="row['job']"><br/><span t-out="row['job']"/></t>
+                        <t t-if="row['date']"><br/><span t-out="row['date']"/></t>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="expense_advance_report_signature_labels"
+              inherit_id="kx_expense_advance.expense_advance_report">
+        <xpath expr="//t[@t-call='kx_expense_advance.expense_advance_report_document']" position="before">
+            <t t-set="acknowledgement_date_label"
+               t-value="doc.acknowledgement_date and doc.acknowledgement_date.strftime('%d %b %Y') or ''"/>
+        </xpath>
+    </template>
+
+</odoo>

@@ -1,0 +1,2202 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* kx_equipment_request
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-14 12:04+0000\n"
+"PO-Revision-Date: 2026-10-14 12:04+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid "%(done)s of %(total)s settled"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "%(item)s closed at %(issued)s of %(asked)s: %(note)s"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "%(item)s has already been handled."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid ""
+"%(item)s is on a transfer that is still open. Validate or cancel the "
+"transfer first."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "%(item)s not provided: %(note)s"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid ""
+"%(product)s is not tracked in inventory, so it cannot be issued from stock. "
+"Ask for it as equipment or access instead."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "%(qty)s %(unit)s on hand"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid ""
+"%(request)s cannot be cancelled: items have already been handed over. Mark "
+"the remaining lines as not provided instead."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid "%(request)s cannot be deleted; only draft or cancelled requests can."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid ""
+"%(request)s has been submitted and can no longer be changed. Cancel it and "
+"reset it to draft first."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid ""
+"%(request)s has no approver in the reporting line; only an equipment request"
+" officer can decide it."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid "%(request)s is \"%(state)s\"; this step is not possible now."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid ""
+"%(unit)s is no longer free (assigned, archived, scrapped, of another "
+"category or company). Choose another unit."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid ""
+"%(unit)s is not assigned to %(employee)s, so it cannot be replaced on this "
+"request."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "%(unit)s taken back from %(employee)s (%(reason)s)."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "%s free"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/wizard/unit_assign_wizard.py:0
+msgid "%s maintenance request(s) still open"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "%s provided."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.actions.report,print_report_name:kx_equipment_request.action_report_equipment_handover
+msgid "'Handover - %s' % (object.name)"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "(status:"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_line_outcome_wizard_view_form
+msgid ""
+").\n"
+"                    The line is closed with what was issued."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid ", who has no user account"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "; not yet completed)"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid ""
+"<br/>\n"
+"                            <small class=\"text-muted\">Signature and date</small>"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.maintenance_equipment_view_form_requests
+msgid "<span class=\"o_stat_text\">Repair Costs</span>"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.maintenance_request_view_form_expense
+msgid "<span class=\"o_stat_text\">Repair Expenses</span>"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "<strong>Receipt confirmed in Odoo</strong> by"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_unit_assign_wizard_view_form
+msgid "A corrective maintenance request is raised for the damaged unit."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid "A new equipment request always starts as a draft."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request_line__replaced_equipment_id
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request_unit_assign_wizard__replaced_equipment_id
+msgid ""
+"A unit the employee holds now and gives back when the new one is handed "
+"over."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "Access"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields.selection,name:kx_equipment_request.selection__equipment_request_line__kind__access
+msgid "Access / Software"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "Access / software"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "Access Provided"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid "Add at least one item before submitting %(request)s."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:res.groups,name:kx_equipment_request.group_equipment_request_admin
+msgid "Administrator"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.ui.menu,name:kx_equipment_request.menu_equipment_requests_all
+msgid "All Requests"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid "An equipment request officer"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "An item cannot be moved to another request."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.ui.menu,name:kx_equipment_request.menu_equipment_requests_analysis
+msgid "Analysis"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_policy_view_form
+msgid "Approval"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid "Approve"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:mail.activity.type,summary:kx_equipment_request.mail_activity_type_request_decision
+msgid "Approve or refuse the equipment request"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields.selection,name:kx_equipment_request.selection__equipment_request__state__approved
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_search
+msgid "Approved"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__approved_by_id
+msgid "Approved By"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__approved_on
+msgid "Approved On"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "Approved by"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "Approved on"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.actions.act_window,help:kx_equipment_request.equipment_request_action_to_fulfil
+msgid ""
+"Approved requests wait here until each item is handed over or marked as not "
+"provided."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__approver_id
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_search
+msgid "Approver"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.actions.act_window,help:kx_equipment_request.equipment_request_action_all
+msgid ""
+"Approvers see the requests of the people who report to them; equipment\n"
+"               request officers see every request."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.actions.act_window,help:kx_equipment_request.equipment_request_action_mine
+msgid "Ask for the equipment you need"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__equipment_ids
+msgid "Assigned Equipment"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_maintenance_equipment__assigned_request_id
+msgid "Assigned Through"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__availability
+msgid "Available"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid ""
+"By signing, the employee confirms receiving the items above in working order and\n"
+"                    agrees to look after them and return them on request or when leaving the company."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__can_cancel
+msgid "Can Cancel"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__can_confirm_receipt
+msgid "Can Confirm Receipt"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__can_decide
+msgid "Can Decide"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__can_fulfil
+msgid "Can Fulfil"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__can_issue_stock
+msgid "Can Issue Stock"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__can_reset
+msgid "Can Reset"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid "Cancel Request"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid "Cancel this equipment request?"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields.selection,name:kx_equipment_request.selection__equipment_request__state__cancelled
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid "Cancelled"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__cancelled_by_id
+msgid "Cancelled By"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__cancelled_on
+msgid "Cancelled On"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_unit_assign_wizard__category_id
+msgid "Category"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/wizard/unit_assign_wizard.py:0
+msgid "Check before handing over: %s."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "Choose an equipment category for each equipment item."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "Choose the product for each stock item."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "Choose the unit to hand over."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__company_id
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__company_id
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_policy__company_id
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_unit_assign_wizard__company_id
+msgid "Company"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "Completed on"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_line_outcome_wizard_view_form
+msgid "Confirm"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:mail.activity.type,name:kx_equipment_request.mail_activity_type_request_receipt
+msgid "Confirm Equipment Receipt"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid "Confirm Receipt"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "Confirm that %(unit)s is lost or stolen; it will be archived."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:mail.activity.type,summary:kx_equipment_request.mail_activity_type_request_receipt
+msgid "Confirm you received the equipment"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid "Confirm you received your equipment"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__received_on_behalf
+msgid "Confirmed on Behalf"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request_line__maintenance_request_id
+msgid ""
+"Corrective maintenance request raised for the damaged unit this line "
+"replaced."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__create_uid
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__create_uid
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line_outcome_wizard__create_uid
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_policy__create_uid
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_refuse_wizard__create_uid
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_unit_assign_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__create_date
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__create_date
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line_outcome_wizard__create_date
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_policy__create_date
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_refuse_wizard__create_date
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_unit_assign_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_policy_view_form
+msgid "Created on first issue: Issued to employees"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields.selection,name:kx_equipment_request.selection__equipment_request_line__replacement_reason__damaged
+msgid "Damaged"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "Damaged: %s"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request_line__replacement_reason
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request_unit_assign_wizard__replacement_reason
+msgid ""
+"Damaged: a corrective maintenance request is raised for the old unit. Lost "
+"or Stolen: the old unit is archived. Upgrade: the old unit simply returns to"
+" the pool."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request__delivery_days
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request_line__delivery_days
+msgid "Days from submission until the last item was settled."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__delivery_days
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__delivery_days
+msgid "Days to Deliver"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid "Decide on equipment for %s"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request__approver_id
+msgid ""
+"Decides the request: the user of the employee's manager, or else of the "
+"department manager. Empty when nobody in the reporting line can decide; an "
+"equipment request officer decides then."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid "Decision"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid "Decision and Receipt"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid ""
+"Decision and receipt details are recorded by the workflow buttons and cannot"
+" be entered by hand."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_policy__default_it_user_id
+msgid "Default IT Contact"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields.selection,name:kx_equipment_request.selection__equipment_request__state__delivered
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_line_view_search
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_search
+msgid "Delivered"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__delivered_on
+msgid "Delivered On"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__department_id
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__department_id
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_line_view_search
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_search
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "Department"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "Describe the access or software that is needed."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "Description"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__description
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_unit_assign_wizard__description
+msgid "Details"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_line_outcome_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_refuse_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_unit_assign_wizard_view_form
+msgid "Discard"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__display_name
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__display_name
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line_outcome_wizard__display_name
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_policy__display_name
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_refuse_wizard__display_name
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_unit_assign_wizard__display_name
+#: model:ir.model.fields,field_description:kx_equipment_request.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:kx_equipment_request.field_hr_expense__display_name
+#: model:ir.model.fields,field_description:kx_equipment_request.field_maintenance_equipment__display_name
+#: model:ir.model.fields,field_description:kx_equipment_request.field_maintenance_request__display_name
+#: model:ir.model.fields,field_description:kx_equipment_request.field_stock_move__display_name
+#: model:ir.model.fields,field_description:kx_equipment_request.field_stock_picking__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields.selection,name:kx_equipment_request.selection__equipment_request__state__draft
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_search
+msgid "Draft"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.constraint,message:kx_equipment_request.constraint_equipment_request_policy_company_unique
+msgid "Each company has a single equipment request policy."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model,name:kx_equipment_request.model_hr_employee
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__employee_id
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__employee_id
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_unit_assign_wizard__employee_id
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_search
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "Employee"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__user_id
+msgid "Employee User"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "Employee:"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields.selection,name:kx_equipment_request.selection__equipment_request_line__kind__equipment
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid "Equipment"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__category_id
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_line_view_search
+msgid "Equipment Category"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__equipment_count
+msgid "Equipment Count"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:mail.activity.type,name:kx_equipment_request.mail_activity_type_request_fulfilment
+msgid "Equipment Handover"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "Equipment Handover Form"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model,name:kx_equipment_request.model_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_stock_picking__equipment_request_id
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid "Equipment Request"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.actions.act_window,name:kx_equipment_request.equipment_request_line_action_analysis
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_line_view_graph
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_line_view_pivot
+msgid "Equipment Request Analysis"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:mail.activity.type,name:kx_equipment_request.mail_activity_type_request_decision
+msgid "Equipment Request Decision"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model,name:kx_equipment_request.model_equipment_request_line
+#: model:ir.model.fields,field_description:kx_equipment_request.field_stock_move__equipment_request_line_id
+msgid "Equipment Request Item"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_policy_view_list
+msgid "Equipment Request Policies"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_policy.py:0
+#: model:ir.actions.server,name:kx_equipment_request.equipment_request_policy_action_current
+#: model:ir.model,name:kx_equipment_request.model_equipment_request_policy
+#: model:ir.ui.menu,name:kx_equipment_request.menu_equipment_request_policy
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_policy_view_form
+msgid "Equipment Request Policy"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.actions.act_window,name:kx_equipment_request.equipment_request_action_all
+#: model:ir.model.fields,field_description:kx_equipment_request.field_hr_employee__equipment_request_count
+#: model:ir.ui.menu,name:kx_equipment_request.menu_equipment_requests
+#: model:res.groups.privilege,name:kx_equipment_request.res_groups_privilege_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_list
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_search
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.hr_employee_view_form_equipment_requests
+msgid "Equipment Requests"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.actions.act_window,name:kx_equipment_request.equipment_request_action_to_approve
+msgid "Equipment Requests to Approve"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.actions.act_window,name:kx_equipment_request.equipment_request_action_to_fulfil
+msgid "Equipment Requests to Fulfil"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request_line__kind
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request_line_outcome_wizard__kind
+msgid ""
+"Equipment: a unit from the equipment register (laptop, monitor, phone), one "
+"unit per line. Stock Item: a product kept in inventory (mouse, headset, "
+"cables). Access / Software: an account, licence seat or permission."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid ""
+"Equipment: a unit from the equipment register, one per line, so each keeps\n"
+"                                        its own serial number. Stock Item: a product kept in inventory. Access /\n"
+"                                        Software: an account or licence seat. Never write passwords or licence keys."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.actions.act_window,help:kx_equipment_request.equipment_request_action_to_fulfil
+msgid "Every approved request has been handled"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.actions.act_window,help:kx_equipment_request.equipment_request_line_action_analysis
+msgid ""
+"Every item of every submitted request, by department, category, type, month and status,\n"
+"               with the average number of days from submission to delivery."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:res.groups,comment:kx_equipment_request.group_equipment_request_admin
+msgid ""
+"Everything an officer does, plus the per-company Equipment Request Policy "
+"and deleting draft or cancelled requests of anyone."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid ""
+"Everything on this request has been handled. %(employee)s has no user "
+"account, so an officer confirms receipt on their behalf."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid ""
+"Everything on this request has been handled. Check the items and\n"
+"                        click <strong>Confirm Receipt</strong>."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid ""
+"Everything on this request has been handled. Please check the items and "
+"confirm receipt."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model,name:kx_equipment_request.model_hr_expense
+msgid "Expense"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_maintenance_request__expense_currency_id
+msgid "Expense Currency"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid "Explain why the equipment is needed before submitting."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_unit_assign_wizard__free_count
+msgid "Free Units"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request_line__availability
+msgid ""
+"Free register units of this category, or the quantity on hand where stock "
+"items are taken from."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields.selection,name:kx_equipment_request.selection__equipment_request_line__state__fulfilled
+msgid "Fulfilled"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid "Give a reason for the refusal."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "Give the reason why the item is not provided."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_unit_assign_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid "Hand Over"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model,name:kx_equipment_request.model_equipment_request_unit_assign_wizard
+msgid "Hand Over a Register Unit"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_unit_assign_wizard_view_form
+msgid "Hand Over a Unit"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid "Hand over equipment to %s"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:mail.activity.type,summary:kx_equipment_request.mail_activity_type_request_fulfilment
+msgid "Hand over the approved equipment"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid ""
+"Handed over by (IT)<br/>\n"
+"                            <small class=\"text-muted\">Name, signature and date</small>"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "Handed over to %(employee)s on %(request)s."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__settled_by_id
+msgid "Handled By"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__settled_on
+msgid "Handled On"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid "Handover"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.actions.report,name:kx_equipment_request.action_report_equipment_handover
+msgid "Handover Form"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_unit_assign_wizard__note
+msgid "Handover Note"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "Handover details are recorded by the fulfilment buttons."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_unit_assign_wizard_view_form
+msgid "Handover note (optional), e.g. Charger and sleeve included."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__has_pending_stock
+msgid "Has Pending Stock"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_unit_assign_wizard__confirm_loss
+msgid "I confirm the old unit is lost or stolen"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__id
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__id
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line_outcome_wizard__id
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_policy__id
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_refuse_wizard__id
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_unit_assign_wizard__id
+#: model:ir.model.fields,field_description:kx_equipment_request.field_hr_employee__id
+#: model:ir.model.fields,field_description:kx_equipment_request.field_hr_expense__id
+#: model:ir.model.fields,field_description:kx_equipment_request.field_maintenance_equipment__id
+#: model:ir.model.fields,field_description:kx_equipment_request.field_maintenance_request__id
+#: model:ir.model.fields,field_description:kx_equipment_request.field_stock_move__id
+#: model:ir.model.fields,field_description:kx_equipment_request.field_stock_picking__id
+msgid "ID"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:res.groups,comment:kx_equipment_request.group_equipment_request_officer
+msgid ""
+"IT staff who fulfil approved equipment requests: assign register units, mark"
+" access as provided or lines as not provided, and decide requests nobody in "
+"the reporting line can approve. Issuing stock items also needs Inventory / "
+"User."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request__message_has_error
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request_policy__picking_type_id
+msgid ""
+"Internal transfer type used when stock items are issued to an employee. "
+"Empty: the internal transfer type of the company's first warehouse."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_policy_view_form
+msgid "Internal transfers of the first warehouse"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__is_requester
+msgid "Is Requester"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid "Issue Stock Items"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__issued_qty
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line_outcome_wizard__issued_qty
+msgid "Issued"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_policy__issue_location_id
+msgid "Issued Items Location"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_policy.py:0
+msgid "Issued to employees"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_policy_view_form
+msgid "Issuing Stock Items"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid "Issuing stock items needs the Inventory / User right as well."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line_outcome_wizard__line_id
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_unit_assign_wizard__line_id
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "Item"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "Item Not Provided"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_line_outcome_wizard_view_form
+msgid "Item Outcome"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__state
+msgid "Item Status"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__line_ids
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid "Items"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__line_count
+msgid "Items Requested"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__settled_count
+msgid "Items Settled"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "Items handed over"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "Items not provided"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "Items taken back"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__write_uid
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__write_uid
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line_outcome_wizard__write_uid
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_policy__write_uid
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_refuse_wizard__write_uid
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_unit_assign_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__write_date
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__write_date
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line_outcome_wizard__write_date
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_policy__write_date
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_refuse_wizard__write_date
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_unit_assign_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.actions.act_window,help:kx_equipment_request.equipment_request_action_mine
+msgid ""
+"List the laptop, accessories or software access you need, say why, and submit.\n"
+"               Your manager approves and IT hands the items over."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_unit_assign_wizard__unit_location
+msgid "Location"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/maintenance_request.py:0
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.maintenance_request_view_form_expense
+msgid "Log Repair Expense"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/maintenance_request.py:0
+msgid "Logged from maintenance request \"%s\"."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields.selection,name:kx_equipment_request.selection__equipment_request_line__replacement_reason__lost
+msgid "Lost or Stolen"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model,name:kx_equipment_request.model_maintenance_equipment
+msgid "Maintenance Equipment"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model,name:kx_equipment_request.model_maintenance_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_hr_expense__maintenance_request_id
+msgid "Maintenance Request"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_policy__approval_required
+msgid "Manager Approval"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid ""
+"Manager approval is switched off for this company, so the request went "
+"straight to IT."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_unit_assign_wizard__unit_model
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "Model"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__handed_model
+msgid "Model at Handover"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_line_view_search
+msgid "Month"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.actions.act_window,name:kx_equipment_request.equipment_request_action_mine
+msgid "My Equipment Requests"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.ui.menu,name:kx_equipment_request.menu_equipment_requests_mine
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_search
+msgid "My Requests"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__date_needed
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_search
+msgid "Needed By"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_line_outcome_wizard_view_form
+msgid ""
+"Never write passwords, licence keys or other secrets here: the note is\n"
+"                    visible on the request and in its history."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid "New"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "New item"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_search
+msgid "No Approver"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.actions.act_window,help:kx_equipment_request.equipment_request_action_all
+msgid "No equipment requests yet"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.actions.act_window,help:kx_equipment_request.equipment_request_line_action_analysis
+msgid "No requested items yet"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_policy_view_form
+msgid "Nobody (officers use the To Fulfil menu)"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid ""
+"Nobody in the reporting line other than the requester can approve this "
+"request, so an equipment request officer will decide it."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid ""
+"Nobody in this employee's reporting line can approve the request,\n"
+"                        so an equipment request officer will decide it."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields.selection,name:kx_equipment_request.selection__equipment_request_line__resolution__not_provided
+#: model:ir.model.fields.selection,name:kx_equipment_request.selection__equipment_request_line__state__not_provided
+#: model:ir.model.fields.selection,name:kx_equipment_request.selection__equipment_request_line_outcome_wizard__outcome__not_provided
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_line_view_search
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid "Not Provided"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.hr_expense_view_form_maintenance
+msgid "Not a repair"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line_outcome_wizard__note
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_line_outcome_wizard_view_form
+msgid "Note"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "Nothing has been handed over on this request."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.actions.act_window,help:kx_equipment_request.equipment_request_action_to_approve
+msgid "Nothing waiting for your decision"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:res.groups,name:kx_equipment_request.group_equipment_request_officer
+msgid "Officer"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid ""
+"Only %(approver)s or an equipment request officer can decide %(request)s."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid "Only %(employee)s can confirm receiving these items."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "Only access and software items are marked as provided."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid ""
+"Only an equipment request officer can confirm receipt for an employee "
+"without a user account."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid "Only an equipment request officer can do this."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "Only an equipment request officer can hand items over."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "Only equipment items can replace a unit."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid ""
+"Only the employee, whoever raised the request, or an officer can reopen "
+"%(request)s."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid ""
+"Only the employee, whoever raised the request, or an officer can submit "
+"%(request)s."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_policy__picking_type_id
+msgid "Operation Type for Stock Issues"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__resolution
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line_outcome_wizard__outcome
+msgid "Outcome"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__outcome_note
+msgid "Outcome Note"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_line_outcome_wizard_view_form
+msgid "Part of this item was already issued ("
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields.selection,name:kx_equipment_request.selection__equipment_request_line__state__pending
+msgid "Pending"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_line_view_search
+msgid "Pending Items"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid "Print Handover Form"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__product_id
+msgid "Product"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__progress_label
+msgid "Progress"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields.selection,name:kx_equipment_request.selection__equipment_request_line__resolution__provided
+#: model:ir.model.fields.selection,name:kx_equipment_request.selection__equipment_request_line_outcome_wizard__outcome__provided
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "Provided"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__quantity
+msgid "Quantity"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request_line__issued_qty
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request_line_outcome_wizard__issued_qty
+msgid "Quantity actually moved on validated transfers."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__reason
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_refuse_wizard__reason
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_line_outcome_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "Reason"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__received_by_id
+msgid "Receipt Confirmed By"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__received_on
+msgid "Receipt Confirmed On"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid "Receipt confirmed on behalf of %s."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid "Receipt of %(request)s was already confirmed."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid "Received"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request_policy__default_it_user_id
+msgid ""
+"Receives the handover to-do for lines whose equipment category has no "
+"responsible person, and for stock and access lines. Empty: officers work "
+"from the To Fulfil menu."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model,name:kx_equipment_request.model_equipment_request_line_outcome_wizard
+msgid "Record the Outcome of a Requested Item"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__name
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "Reference"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__refusal_reason
+msgid "Refusal Reason"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_refuse_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid "Refuse"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_refuse_wizard_view_form
+msgid "Refuse Equipment Request"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model,name:kx_equipment_request.model_equipment_request_refuse_wizard
+msgid "Refuse an Equipment Request"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields.selection,name:kx_equipment_request.selection__equipment_request__state__refused
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid "Refused"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__refused_by_id
+msgid "Refused By"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__refused_on
+msgid "Refused On"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_search
+msgid "Refused or Cancelled"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid "Refused: %s"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request__user_id
+msgid "Related user name for the resource to manage its access."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_maintenance_equipment__repair_expense_total
+#: model:ir.model.fields,field_description:kx_equipment_request.field_maintenance_request__expense_total
+msgid "Repair Costs"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_maintenance_equipment__repair_currency_id
+msgid "Repair Currency"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_maintenance_equipment__repair_expense_ids
+#: model:ir.model.fields,field_description:kx_equipment_request.field_maintenance_request__expense_ids
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.hr_expense_view_search_maintenance
+msgid "Repair Expenses"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_maintenance_equipment__repair_expense_count
+#: model:ir.model.fields,field_description:kx_equipment_request.field_maintenance_request__expense_count
+msgid "Repair Expenses Count"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__maintenance_request_id
+msgid "Repair Request"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/maintenance_request.py:0
+msgid "Repair of %(equipment)s: %(subject)s"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_hr_expense__equipment_id
+msgid "Repaired Equipment"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__replaced_equipment_id
+msgid "Replaces"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "Reported lost or stolen on %(request)s and archived."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__request_id
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_refuse_wizard__request_id
+msgid "Request"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__request_state
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_line_view_search
+msgid "Request Status"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_unit_assign_wizard_view_form
+msgid "Requested"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__requested_by_id
+msgid "Requested By"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_line_view_form
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid "Requested Item"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_line_view_list
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_line_view_search
+msgid "Requested Items"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "Requested on"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.actions.act_window,help:kx_equipment_request.equipment_request_action_to_approve
+msgid ""
+"Requests from the people who report to you appear here once they are "
+"submitted."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid "Reset to Draft"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "Returned as damaged on %(request)s; repair %(repair)s raised."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "Returned to the pool (%(reason)s) on %(request)s."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "Say why %(unit)s is being replaced."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_unit_assign_wizard__unit_serial
+msgid "Serial Number"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__handed_serial
+msgid "Serial at Handover"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "Serial number / quantity"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_policy.py:0
+msgid ""
+"Set \"Issued Items Location\" in the Equipment Request Policy of "
+"%(company)s."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_policy.py:0
+msgid "Set \"Take Items From\" in the Equipment Request Policy of %(company)s."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__state
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_search
+msgid "Status"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__remaining_qty
+msgid "Still to Issue"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields.selection,name:kx_equipment_request.selection__equipment_request_line__kind__stock
+msgid "Stock Item"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model,name:kx_equipment_request.model_stock_move
+msgid "Stock Move"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__move_ids
+msgid "Stock Moves"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_policy.py:0
+msgid "Stock issues must use an internal transfer type."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid "Stock items are being issued on %s."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_policy.py:0
+msgid ""
+"Stock items cannot be issued yet: %(company)s has no warehouse. Set "
+"\"Operation Type for Stock Issues\" in Maintenance > Configuration > "
+"Equipment Request Policy."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid "Submit"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_line_view_search
+msgid "Submitted"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__submitted_on
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__submitted_on
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_line_view_search
+msgid "Submitted On"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_policy__source_location_id
+msgid "Take Items From"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_unit_assign_wizard_view_form
+msgid "Taken Back"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_unit_assign_wizard__replaced_equipment_id
+msgid "Takes Back"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid "The \"Needed By\" date is in the past. Pick today or a later date."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request__received_on_behalf
+msgid ""
+"The employee has no user account, so an officer confirmed the receipt for "
+"them."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_refuse_wizard_view_form
+msgid "The employee sees this reason on the request."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_maintenance_equipment__assigned_request_id
+msgid "The equipment request on which this unit was last handed over."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_policy_view_form
+msgid ""
+"The handover to-do goes to the responsible person of each equipment category\n"
+"                        (Maintenance &gt; Configuration &gt; Equipment Categories) and to the Default IT\n"
+"                        Contact for everything else. Issuing stock items needs the Inventory / User\n"
+"                        right on top of the Equipment Requests: Officer role."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "The items of %(request)s cannot be changed once it has been submitted."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request_line__category_id
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request_unit_assign_wizard__category_id
+msgid ""
+"The kind of register unit wanted. IT picks a free unit of this category."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request_unit_assign_wizard__confirm_loss
+msgid "The old unit is archived when the new one is handed over."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_policy_view_form
+msgid "The operation type's source"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "The quantity of an item must be greater than zero."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_hr_expense__maintenance_request_id
+msgid ""
+"The repair this expense pays for. Its equipment is filled in for reporting."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid ""
+"The status, decision and receipt details of an equipment request change only"
+" through its buttons."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid "There are no stock items left to issue on %(request)s."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "This step does not apply to %(item)s."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields.selection,name:kx_equipment_request.selection__equipment_request__state__to_approve
+#: model:ir.ui.menu,name:kx_equipment_request.menu_equipment_requests_to_approve
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_search
+msgid "To Approve"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.ui.menu,name:kx_equipment_request.menu_equipment_requests_to_fulfil
+msgid "To Fulfil"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_maintenance_equipment__repair_expense_total
+msgid ""
+"Total of the repair expenses you can see that were logged on maintenance "
+"requests of this unit."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model,name:kx_equipment_request.model_stock_picking
+msgid "Transfer"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__picking_ids
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid "Transfers"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__picking_count
+msgid "Transfers Count"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__open_move_count
+msgid "Transfers in Progress"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__kind
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line_outcome_wizard__kind
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_line_view_search
+msgid "Type"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__uom_id
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_unit_assign_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "Unit"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__assigned_equipment_id
+msgid "Unit Handed Over"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__returned_name
+msgid "Unit Taken Back"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_unit_assign_wizard__unit_warning
+msgid "Unit Warning"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__handed_name
+msgid "Unit at Handover"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_unit_assign_wizard__equipment_id
+msgid "Unit to Hand Over"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields.selection,name:kx_equipment_request.selection__equipment_request_line__replacement_reason__upgrade
+msgid "Upgrade"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request_line.py:0
+msgid "Validate or cancel the open transfer first."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_search
+msgid "Waiting for My Confirmation"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_search
+msgid "Waiting for My Decision"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request_line__description
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request_unit_assign_wizard__description
+msgid "What exactly is needed, e.g. \"15-inch laptop, Linux\"."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request_policy__approval_required
+msgid ""
+"When on, a submitted request waits for the reporting manager. When off, it "
+"is approved as soon as it is submitted and goes straight to IT."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request_policy__issue_location_id
+msgid ""
+"Where issued stock items are moved to, so they no longer count as free "
+"stock. Empty: an 'Issued to employees' location is created in the warehouse "
+"the first time stock is issued."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,help:kx_equipment_request.field_equipment_request_policy__source_location_id
+msgid ""
+"Where issued stock items are taken from. Empty: the operation type's default"
+" source location."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_line__replacement_reason
+#: model:ir.model.fields,field_description:kx_equipment_request.field_equipment_request_unit_assign_wizard__replacement_reason
+msgid "Why Replace"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid ""
+"Why is this needed? e.g. New starter in the design team on Monday; needs a "
+"laptop, a second screen and the design tool."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid "You are not allowed to cancel %(request)s."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid "You can only request equipment for yourself."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid ""
+"You can only request equipment for yourself. Ask IT to raise a request for "
+"%(employees)s."
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/models/equipment_request.py:0
+msgid ""
+"You cannot approve or refuse an equipment request that you raised or that is"
+" for yourself."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_view_form
+msgid "e.g. 14-inch, Linux / Design tool seat"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_line_outcome_wizard_view_form
+msgid "e.g. Out of stock until next month; ordered separately."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_line_outcome_wizard_view_form
+msgid "e.g. Seat assigned to the work e-mail address."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.equipment_request_refuse_wizard_view_form
+msgid "e.g. The team already has a spare monitor; please use that one."
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "on"
+msgstr ""
+
+#. module: kx_equipment_request
+#: model_terms:ir.ui.view,arch_db:kx_equipment_request.report_equipment_handover_document
+msgid "on behalf of"
+msgstr ""
+
+#. module: kx_equipment_request
+#. odoo-python
+#: code:addons/kx_equipment_request/wizard/unit_assign_wizard.py:0
+msgid "warranty expired on %s"
+msgstr ""

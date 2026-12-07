@@ -1,0 +1,52 @@
+G8 core control - containment of each KX file against unrelated Odoo 19 Community files of the same kind
+(scanner tokeniser, k=9, window=4; high band >= 0.25)
+"vs vendor" is the best containment the scan found for that KX file against ANY vendor file.
+
+data/ir_cron_data.xml  vs vendor: 0.456
+  core scheduled-action records compared: 47; at or above the high band: 46; at or above the vendor score: 16
+    0.581  mail/data/ir_cron_data.xml
+    0.541  l10n_pl_edi/data/ir_cron_data.xml
+    0.533  hr_work_entry/data/ir_cron_data.xml
+    0.527  gamification/data/ir_cron_data.xml
+    0.519  website/data/website_visitor_cron.xml
+
+data/ir_sequence_data.xml  vs vendor: 0.489
+  core sequence records compared: 6; at or above the high band: 6; at or above the vendor score: 0
+    0.489  stock/data/stock_sequence_data.xml
+    0.489  crm_iap_mine/data/ir_sequence_data.xml
+    0.425  hr_expense/data/hr_expense_sequence.xml
+    0.422  sale/data/ir_sequence_data.xml
+    0.395  account/data/ir_sequence.xml
+
+views/account_move_views.xml  vs vendor: 0.420
+  core inherited view files compared: 1192; at or above the high band: 819; at or above the vendor score: 79
+    0.607  l10n_rs/views/account_move.xml
+    0.549  l10n_ro_edi_stock/views/delivery_carrier_views.xml
+    0.538  mrp_subcontracting/views/supplier_info_views.xml
+    0.528  partner_autocomplete/views/res_company_views.xml
+    0.524  l10n_es/views/account_move_views.xml
+
+views/expense_advance_views.xml  vs vendor: 0.319
+  core inherited view files compared: 1192; at or above the high band: 524; at or above the vendor score: 301
+    0.592  l10n_id_efaktur_coretax/views/uom_uom.xml
+    0.569  l10n_ro_edi_stock/views/delivery_carrier_views.xml
+    0.566  partner_autocomplete/views/res_company_views.xml
+    0.558  stock_delivery/views/stock_rule_views.xml
+    0.558  pos_pine_labs/views/pos_payment_views.xml
+
+views/hr_employee_views.xml  vs vendor: 0.491
+  core inherited view files compared: 1192; at or above the high band: 948; at or above the vendor score: 20
+    0.745  hr_attendance/views/hr_employee_view.xml
+    0.636  hr_holidays/views/hr_views.xml
+    0.600  hr_homeworking/views/hr_employee_views.xml
+    0.582  hr_org_chart/views/hr_views.xml
+    0.582  hr_holidays_attendance/views/hr_employee_views.xml
+
+views/hr_expense_views.xml  vs vendor: 0.415
+  core inherited view files compared: 1192; at or above the high band: 902; at or above the vendor score: 151
+    0.491  website_slides_forum/views/forum_forum_views.xml
+    0.491  website_sale_comparison/views/website_sale_comparison_view.xml
+    0.491  sale_expense/views/hr_expense_views.xml
+    0.491  l10n_ro_edi_stock/views/stock_picking_views.xml
+    0.491  l10n_it_stock_ddt/views/stock_picking_views.xml
+

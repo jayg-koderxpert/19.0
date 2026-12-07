@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="maintenance_equipment_view_form_requests" model="ir.ui.view">
+        <field name="name">maintenance.equipment.form.equipment.request</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="hr_maintenance.maintenance_equipment_view_form_inherit_hr"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_repair_expenses" type="object" class="oe_stat_button"
+                        icon="fa-money" invisible="not repair_expense_count">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="repair_expense_total" widget="monetary"
+                                   options="{'currency_field': 'repair_currency_id'}"/>
+                        </span>
+                        <span class="o_stat_text">Repair Costs</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='equipment_assign_to']/../field[@name='department_id']" position="after">
+                <field name="assigned_request_id" invisible="not assigned_request_id"/>
+                <field name="repair_expense_count" invisible="1"/>
+                <field name="repair_currency_id" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="maintenance_request_view_form_expense" model="ir.ui.view">
+        <field name="name">maintenance.request.form.repair.expense</field>
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='stage_id']" position="before">
+                <button name="action_log_repair_expense" type="object" string="Log Repair Expense"
+                        invisible="archive"/>
+            </xpath>
+            <xpath expr="//sheet/field[@name='kanban_state']" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_view_expenses" type="object" class="oe_stat_button"
+                            icon="fa-money" invisible="not expense_count">
+                        <div class="o_field_widget o_stat_info">
+                            <span class="o_stat_value">
+                                <field name="expense_total" widget="monetary"
+                                       options="{'currency_field': 'expense_currency_id'}"/>
+                            </span>
+                            <span class="o_stat_text">Repair Expenses</span>
+                        </div>
+                    </button>
+                </div>
+                <field name="expense_count" invisible="1"/>
+                <field name="expense_currency_id" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

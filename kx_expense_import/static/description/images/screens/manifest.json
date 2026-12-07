@@ -1,0 +1,88 @@
+{
+ "database": "kx_expense_import_test_capture (copy of kx_expense_import_test incl. filestore, prepared by dev_docs/kx_expense_import/scripts/prepare_capture_db.py, dropped after capture)",
+ "server": "http://localhost:8416 (gevent 8417), Odoo 19.0 with the Enterprise addons path, --workers=0, no cron threads",
+ "captured": "2026-10-22, TZ=Europe/London, viewport 1440x1002 at device scale 2, system Google Chrome via dev_docs/kx_expense_import/scripts/capture_shots.py; whole browser content area, cover-cropped (skill cover_crop, lossless) to exactly 1030x717 RGB PNG; overview.gif = listing skill scripts/make_gif.py, 900x626",
+ "order": "file order of shots.json; the stills only look or check files, the overview GIF runs last and imports october_trips.xlsx (batches Hamburg customer visit, Leeds depot audit)",
+ "frames": [
+  {
+   "file": "images/screens/employee-01-import-button.png",
+   "login": "exp_employee",
+   "url": "/odoo/expenses",
+   "shows": "Expenses > My Expenses for Maya Lindqvist (plain employee): the new 'Import Spreadsheet' button next to core's Upload and New",
+   "bytes": 160904,
+   "sha256": "dec59f1b1736fb6c5e613db03091c1a8502b81ff8f7a22221389791c234dc663"
+  },
+  {
+   "file": "images/screens/coordinator-02-problems.png",
+   "login": "exp_coordinator",
+   "url": "/odoo/expenses",
+   "shows": "Expenses > My Expenses > Import from Spreadsheet, Priya Nair (All Approver) checks lyon_fair_with_problems.xlsx: 'Nothing was imported' and all 8 problems at once with row, column, value and reason (unknown column, text date, unknown category, amount on a fixed-cost category, missing amount, ambiguous employee name, vendor on an employee-paid row, likely duplicate of an existing expense)",
+   "bytes": 181388,
+   "sha256": "83d11dd10175f12cbedd131435a2285abb4b22437c0d73593caac6c4d77c11a8"
+  },
+  {
+   "file": "images/screens/coordinator-03-ready.png",
+   "login": "exp_coordinator",
+   "url": "/odoo/expenses",
+   "shows": "Check File on october_trips.xlsx: no problems, summary of 4 expenses for 2 employees in 2 batches with the amounts per currency (nothing created by a check)",
+   "bytes": 122983,
+   "sha256": "ab9e31795ebe421e735808540ebffc047684c4d8f6e8b25284f1a13908bddcd3"
+  },
+  {
+   "file": "images/screens/coordinator-04-batches.png",
+   "login": "exp_coordinator",
+   "url": "/odoo/action-kx_expense_import.hr_expense_import_batch_action",
+   "shows": "Expenses > My Expenses > Import Batches as an All Approver: every batch of the company with importer, date, number of expenses, totals by currency and status (Draft / In Progress / Done)",
+   "bytes": 67699,
+   "sha256": "0b4bc33d573116920d5e17d850702f57d62ac4e0bae7f1c950aa79395b33a828"
+  },
+  {
+   "file": "images/screens/coordinator-05-batch-form.png",
+   "login": "exp_coordinator",
+   "url": "/odoo/action-kx_expense_import.hr_expense_import_batch_action/1",
+   "shows": "Batch 'Lyon trade fair, September': status In Progress, 5 expenses for 3 employees, totals in EUR and USD, the expense lines with their own status, chatter line '5 expenses imported from lyon_fair.xlsx'",
+   "bytes": 134425,
+   "sha256": "60355a576c438fa90ed25f56aaf76a679dca390b7169f70c73911790a991976d"
+  },
+  {
+   "file": "images/screens/employee-06-undo.png",
+   "login": "exp_employee",
+   "url": "/odoo/action-kx_expense_import.hr_expense_import_batch_action/2",
+   "shows": "Maya's own batch 'Card statement September' (all drafts, day-first CSV with decimal commas, one line for her trainee Leo Brandt): Submit Expenses and Undo Import offered",
+   "bytes": 116917,
+   "sha256": "4fae953abe4b02dbd92eb4891ee7ba4ab8d427d9af75e75394b7286ab7e22174"
+  },
+  {
+   "file": "images/screens/lead-07-refused-outside-team.png",
+   "login": "exp_lead",
+   "url": "/odoo/expenses",
+   "shows": "Owen Achterberg (Team Approver) checks team_taxis.csv: Maya and Jonas are his team, Greta Holm (Warehouse) is not - one problem, 'You may not record expenses for Greta Holm...'",
+   "bytes": 134435,
+   "sha256": "33354f494b26dcdbcfa7acf68453b1a9e6ab98cb0862ed2240f823ef3ea71ba2"
+  },
+  {
+   "file": "images/screens/expense-08-group-by-batch.png",
+   "login": "exp_coordinator",
+   "url": "/odoo/expenses",
+   "shows": "Core expense list (My Expenses facet removed) grouped by the new 'Import Batch' group-by: one group per batch with its count and total",
+   "bytes": 70542,
+   "sha256": "38726869ee1c91112f2a30b8b9f726693e16e354bca06fb46fc6b24104143760"
+  },
+  {
+   "file": "images/screens/noemployee-09-reason.png",
+   "login": "exp_noemployee",
+   "url": "/odoo/expenses",
+   "shows": "Sam Porter, internal user with no employee record: the import window explains why it is not available, no Import/Check buttons",
+   "bytes": 110127,
+   "sha256": "e5125a49928cac9b9e8cd19dd343c1a07a16e8506692846835050ce82a8089f5"
+  },
+  {
+   "file": "images/overview.gif",
+   "login": "exp_coordinator",
+   "url": "/odoo/expenses",
+   "shows": "Primary workflow, one loop: Import Spreadsheet from the expense list, a file with problems is refused with every problem listed, the corrected file is checked clean, imported with Submit after Import, two batches (one per Group value) appear, the Hamburg batch opens In Progress with its submitted expenses",
+   "bytes": 286297,
+   "sha256": "b31e945f118fa285011f6855eea96364ae59c7c9c380f665bd8bc09458b45149"
+  }
+ ]
+}
