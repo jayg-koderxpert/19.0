@@ -1,0 +1,55 @@
+{
+ "_comment": "Inputs for build_banner.py. Every module is this file with different paths and content; the script is shared.",
+ "module": "kx_expense_import",
+ "display_name": "Expense Import from Spreadsheets",
+ "_display_name_source": "__manifest__.py 'name'",
+ "reference_gif": "/home/nikunj/Documents/workspace/.claude/skills/kx-banner-logo-kit/assets/banner-reference.gif",
+ "geometry": "banner-geometry.json",
+ "report": "banner-report.json",
+ "logo_png": "logo.png",
+ "output_gif": "banner-full.gif",
+ "backup_gif": "banner.gif.bak",
+ "_features_source": "listing-content.json features[].title / [].icon",
+ "features": [
+  {
+   "title": "Three file formats",
+   "glyph": "../../static/description/images/art/feature-01-formats.svg"
+  },
+  {
+   "title": "Every problem at once",
+   "glyph": "../../static/description/images/art/feature-02-problems.svg"
+  },
+  {
+   "title": "Nothing half imported",
+   "glyph": "../../static/description/images/art/feature-03-all-or-nothing.svg"
+  },
+  {
+   "title": "Check File first",
+   "glyph": "../../static/description/images/art/feature-04-check.svg"
+  },
+  {
+   "title": "Ready-made template",
+   "glyph": "../../static/description/images/art/feature-05-template.svg"
+  },
+  {
+   "title": "Expense rules up front",
+   "glyph": "../../static/description/images/art/feature-06-rules.svg"
+  },
+  {
+   "title": "Import batches",
+   "glyph": "../../static/description/images/art/feature-07-batches.svg"
+  },
+  {
+   "title": "Submit or undo",
+   "glyph": "../../static/description/images/art/feature-08-undo.svg"
+  },
+  {
+   "title": "Odoo rights decide",
+   "glyph": "../../static/description/images/art/feature-09-rights.svg"
+  },
+  {
+   "title": "Duplicate protection",
+   "glyph": "../../static/description/images/art/feature-10-duplicates.svg"
+  }
+ ]
+}

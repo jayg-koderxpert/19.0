@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_equipment_requests" name="Equipment Requests"
+              parent="maintenance.menu_maintenance_title" sequence="2"/>
+    <menuitem id="menu_equipment_requests_mine" name="My Requests"
+              parent="menu_equipment_requests" action="equipment_request_action_mine" sequence="10"/>
+    <menuitem id="menu_equipment_requests_to_approve" name="To Approve"
+              parent="menu_equipment_requests" action="equipment_request_action_to_approve" sequence="20"/>
+    <menuitem id="menu_equipment_requests_to_fulfil" name="To Fulfil"
+              parent="menu_equipment_requests" action="equipment_request_action_to_fulfil" sequence="30"
+              groups="group_equipment_request_officer"/>
+    <menuitem id="menu_equipment_requests_all" name="All Requests"
+              parent="menu_equipment_requests" action="equipment_request_action_all" sequence="40"/>
+    <menuitem id="menu_equipment_requests_analysis" name="Analysis"
+              parent="menu_equipment_requests" action="equipment_request_line_action_analysis" sequence="50"
+              groups="group_equipment_request_officer"/>
+
+    <menuitem id="menu_equipment_request_policy" name="Equipment Request Policy"
+              parent="maintenance.menu_maintenance_configuration"
+              action="equipment_request_policy_action_current" sequence="50"
+              groups="group_equipment_request_admin"/>
+</odoo>

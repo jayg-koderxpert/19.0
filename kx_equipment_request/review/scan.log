@@ -1,0 +1,31 @@
+wrote /home/nikunj/Documents/workspace/kx_custom_v19/v19_hr_migrated/kx_equipment_request/review/independence.json
+vendor : hr_it_operations  (Other proprietary, 10 files, 913 lines)  Odoo 8.7 [declared]
+kx     : kx_equipment_request  (OPL-1, 40 files, 3976 lines)  Odoo 19.0 [declared]
+
+  G1     PASS Module technical name is kx_<feature> - directory is 'kx_equipment_request'
+  G2     PASS No kx/ks fragment inside identifiers or file names - 0 leaked identifier(s)
+  G3     PASS No non-standard identifier shared with the vendor - none
+  G4     PASS No non-skeleton file path shared with the vendor - 0 shared path(s)
+  G5     FAIL No user-facing string survives verbatim - 1 shared string(s)
+  G6     PASS No comment survives verbatim - 0 shared comment(s)
+  G7     PASS No asset shares a content hash with the vendor - 0 identical asset(s)
+  G8     FAIL No file pair above the verbatim near-duplicate band - 1 pair(s) >= 0.25, 16 flagged for review (unrelated-addon control: 17 - see references/plagiarism.md 12.1, this gate still has no usable control and a G8-only BLOCKED is unproven)
+  G9     PASS Structural similarity is no higher than to unrelated addons - vendor 0.347 vs control max 0.429 (lift 0.81, limit 1.60)
+  G10    PASS No vendor-era Odoo syntax survives in the kx module - 0 error-severity hit(s); 0 to verify against 19.0 source
+  G11    PASS kx manifest targets 19.0 with license and author set - version='19.0.1.0.0' license='OPL-1' author='Koderxpert Technologies Private Limited'
+
+VERDICT: BLOCKED
+Explain or fix every FAIL/REVIEW in changes.md before publishing.
+
+=== supplementary (stage 3): G8 core control, dev_docs/kx_equipment_request/scripts/g8_core_control.py ===
+G8 core control - containment of each KX file against unrelated Odoo 19 core files of the same kind
+(scanner tokeniser, k=9, window=4; high band >= 0.25)
+
+security/security.xml  vs vendor: 0.386
+  core files of the same kind compared: 102; at or above the high band: 82
+    0.587  sms/security/sms_security.xml
+    0.571  website_event_booth/security/event_booth_security.xml
+    0.553  l10n_my_edi/security/myinvois_security.xml
+    0.534  hr_fleet/security/hr_fleet_security.xml
+    0.531  l10n_id_efaktur_coretax/security/ir_rule.xml
+

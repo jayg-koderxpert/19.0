@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  kx_equipment_request - original app icon.
+  An open laptop with a handover arrow beneath it and a tick badge:
+  equipment that was asked for, approved and received.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>Equipment Requests and Handover</title>
+  <rect x="4" y="4" width="120" height="120" rx="27" ry="27" fill="#2b5f73"/>
+  <!-- laptop screen -->
+  <rect x="31" y="26" width="58" height="38" rx="5" ry="5" fill="none" stroke="#ffffff" stroke-width="7"/>
+  <!-- laptop base -->
+  <path d="M22 72 H98 L93 80 H27 Z" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+  <!-- handover arrow underneath -->
+  <path d="M20 92 C34 104 54 106 70 100" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M60 92 L72 99.5 L62 110" fill="none" stroke="#ffffff" stroke-width="7"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- tick badge -->
+  <circle cx="95" cy="96" r="19" fill="#f2a516" stroke="#2b5f73" stroke-width="5"/>
+  <path d="M86 96 L92.5 102.5 L104 90" fill="none" stroke="#ffffff" stroke-width="6"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_expense_view_form_maintenance" model="ir.ui.view">
+        <field name="name">hr.expense.form.maintenance.request</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='payment_mode']" position="after">
+                <field name="maintenance_request_id" readonly="not is_editable"
+                       options="{'no_create': True}" placeholder="Not a repair"/>
+                <field name="equipment_id" invisible="not equipment_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_expense_view_search_maintenance" model="ir.ui.view">
+        <field name="name">hr.expense.search.maintenance</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="equipment_id"/>
+                <filter name="repairs" string="Repair Expenses" domain="[('maintenance_request_id', '!=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

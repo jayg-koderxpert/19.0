@@ -1,0 +1,11 @@
+G8 core control - containment of each KX file against unrelated Odoo 19 core files of the same kind
+(scanner tokeniser, k=9, window=4; high band >= 0.25)
+
+security/security.xml  vs vendor: 0.386
+  core files of the same kind compared: 102; at or above the high band: 82
+    0.587  sms/security/sms_security.xml
+    0.571  website_event_booth/security/event_booth_security.xml
+    0.553  l10n_my_edi/security/myinvois_security.xml
+    0.534  hr_fleet/security/hr_fleet_security.xml
+    0.531  l10n_id_efaktur_coretax/security/ir_rule.xml
+

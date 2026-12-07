@@ -1,0 +1,23 @@
+Supplementary control scan (stage 3): KoderXpert's BASE module kx_expense_advance (built 2026-08-21 from Probuse employee_expense_advance, before this vendor was read) scanned against the same vendor hr_expense_advance_omax with the same baselines (maintenance, fleet, lunch, sale_margin). Output kept outside the base module, which was not modified.
+
+wrote /tmp/claude-1000/-home-nikunj-Documents-workspace/0e0ea7c8-5623-476a-b7fd-b54a3dc9f81e/scratchpad/kx_expense_advance_sign/basescan/independence.json
+vendor : hr_expense_advance_omax  (OPL-1, 26 files, 1689 lines)  Odoo ? [unknown]
+kx     : kx_expense_advance  (OPL-1, 17 files, 2248 lines)  Odoo 19.0 [declared]
+
+  G1     PASS Module technical name is kx_<feature> - directory is 'kx_expense_advance'
+  G2     PASS No kx/ks fragment inside identifiers or file names - 0 leaked identifier(s)
+  G3     FAIL No non-standard identifier shared with the vendor - field_defs=1; fields=1; xml_fields=1
+  G4     PASS No non-skeleton file path shared with the vendor - 0 shared path(s)
+  G5     FAIL No user-facing string survives verbatim - 2 shared string(s)
+  G6     PASS No comment survives verbatim - 0 shared comment(s)
+  G7     PASS No asset shares a content hash with the vendor - 0 identical asset(s)
+  G8     FAIL No file pair above the verbatim near-duplicate band - 5 pair(s) >= 0.25, 50 flagged for review (unrelated-addon control: 6 - see references/plagiarism.md 12.1, this gate still has no usable control and a G8-only BLOCKED is unproven)
+  G9     PASS Structural similarity is no higher than to unrelated addons - vendor 0.196 vs control max 0.286 (lift 0.69, limit 1.60)
+  G10    PASS No vendor-era Odoo syntax survives in the kx module - 0 error-severity hit(s); 0 to verify against 19.0 source
+  G11    PASS kx manifest targets 19.0 with license and author set - version='19.0.1.0.0' license='OPL-1' author='Koderxpert Technologies Private Limited'
+
+VERDICT: BLOCKED
+Explain or fix every FAIL/REVIEW in changes.md before publishing.
+
+shared identifiers: {"fields": ["job_id"], "xml_fields": ["job_id"], "field_defs": ["job_id:Many2one"]}
+shared strings: ['job position', 'submitted by']

@@ -1,0 +1,457 @@
+{
+  "_note": "Listing screenshots + overview GIF of kx_expense_advance_sign. Run with dev_docs/kx_expense_advance_sign/scripts/capture_shots.py (system Google Chrome, Playwright). Shots run in FILE ORDER: the stills only look, except 'employee-02-one-open-refused' (leaves an unsaved draft for Tomas Okafor) and the dialogs, which are closed again; 'overview' runs last because it approves ADV/2026/0003 (Marcus Webb), has him sign the acknowledgement from the e-mailed link and pays it. The page order of the walkthrough is set in dev_docs/kx_expense_advance_sign/scripts/build_index_page.py, not here. SKILL MODE since 2026-10-16 (user decision, listing skill SKILL.md 14.2-14.4): viewport 1440x1002 at device scale 2, the whole browser content area (navbar included, no clip, no trim), cover-cropped to exactly 1030x717 (lossless, same 1.437 aspect); overview.gif = the skill's scripts/make_gif.py (900x626, full width, top-aligned) over full-viewport frames.",
+  "_recapture": [
+    "1. Copy the test DB, never capture on it: createdb -T kx_expense_advance_sign_test kx_expense_advance_sign_test_capture; cp -a ~/.local/share/Odoo/filestore/kx_expense_advance_sign_test ~/.local/share/Odoo/filestore/kx_expense_advance_sign_test_capture",
+    "2. Prepare the copy (fictional company logo, HR Responsible instead of OdooBot, category on the draft allocation, Priya's own submitted advance ADV/2026/0009, inbox read): odoo-bin shell -d kx_expense_advance_sign_test_capture --no-http < dev_docs/kx_expense_advance_sign/scripts/prepare_capture_db.py",
+    "3. Serve it with a local SMTP sink on any free port (18150 on 2026-10-16) (no delivery-failure counters): python3 dev_docs/kx_expense_advance_sign/scripts/smtp_sink.py 18150 & TZ=Europe/London ./odoo19e/bin/python odoo-bin --addons-path=$AP -d kx_expense_advance_sign_test_capture --db-filter=^kx_expense_advance_sign_test_capture$ --http-port=8150 --gevent-port=8151 --workers=0 --max-cron-threads=0 --smtp=127.0.0.1 --smtp-port=18150 --email-from=notifications@harbourline.example (--email-from: without a sender address the 'fully signed' mail Sign sends from the Public user fails, and a red envelope shows in the GIF's last frame.)",
+    "4. TZ=Europe/London python3 dev_docs/kx_expense_advance_sign/scripts/capture_shots.py --password <TEST_PLAN.md shared test password>",
+    "5. python3 dev_docs/kx_expense_advance_sign/scripts/screens_manifest.py; stop the server and the SMTP sink; dropdb kx_expense_advance_sign_test_capture; rm -rf ~/.local/share/Odoo/filestore/kx_expense_advance_sign_test_capture",
+    "Record ids: hr.expense.advance 1 = ADV/2026/0001 Nadia Brennan (paid, signed, 2 cleared expenses), 2 = ADV/2026/0002 Tomas Okafor (paid, overdue), 3 = ADV/2026/0003 Marcus Webb (submitted; the GIF takes it to Paid), 4 = ADV/2026/0004 Aisha Khan (approved, waiting for her signature), 5 = ADV/2026/0005 Elena Rossi (settled, salary recovery), 9 = ADV/2026/0009 Priya Raman (her own, submitted; added by the prepare script); allocation 1 confirmed, 2 draft; account.move 3 = first clearing entry; hr.expense 1 = Leeds hotel; hr.employee 9 = Marcus Webb (exempt). Sign request 3 = Aisha's acknowledgement. Overdue is relative to the capture day (seeded 14 Oct 2026)."
+  ],
+  "base_url": "http://localhost:8150",
+  "db": "kx_expense_advance_sign_test_capture",
+  "viewport": [
+    1440,
+    1002
+  ],
+  "device_scale_factor": 2,
+  "trim_bottom": false,
+  "timezone": "Europe/London",
+  "out_dir": "images/screens",
+  "gif_dir": "images",
+  "shots": [
+    {
+      "name": "manager-01-policy",
+      "login": "ea_manager",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_expense_advance_sign.advance_policy_action/1",
+          "wait": ".o_form_view .o_field_widget[name=settle_days]"
+        }
+      ],
+      "_shows": "Expenses > Configuration > Advance Policy of Harbourline Trading Ltd, edited by the expense administrator (no Settings right): 30 days to settle, reminders every 7 days to employee and approver, one open advance with Marcus Webb exempt, signature before payment with the shipped acknowledgement template, clearing in Miscellaneous Operations, Lena Fischer and Sofia Marquez for the to-dos"
+    },
+    {
+      "name": "hr-01-employee-exemption",
+      "login": "ea_hr",
+      "steps": [
+        {
+          "url": "/odoo/action-hr.open_view_employee_list_my/9",
+          "wait": ".o_form_view .o_notebook"
+        },
+        {
+          "click": ".o_notebook .nav-link:has-text('Settings')",
+          "wait": ".o_field_widget[name=several_open_advances]",
+          "highlight": ".o_field_widget[name=several_open_advances]"
+        }
+      ],
+      "_shows": "Employee Marcus Webb opened by the HR officer, Settings tab: Expense approver Owen Hartley and 'May Hold Several Open Advances' ticked (the same exemption list as on the policy)"
+    },
+    {
+      "name": "employee-02-one-open-refused",
+      "login": "ea_colleague",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_expense_advance.expense_advance_action_mine",
+          "wait": ".o_list_view"
+        },
+        {
+          "click": ".o_control_panel_main_buttons .o_list_button_add",
+          "wait": ".o_form_view .o_field_widget[name=line_ids]"
+        },
+        {
+          "click": ".o_field_widget[name=line_ids] .o_field_x2many_list_row_add a",
+          "wait": ".o_field_widget[name=line_ids] .o_data_row [name=description] input"
+        },
+        {
+          "fill": [
+            ".o_field_widget[name=line_ids] .o_data_row [name=description] input",
+            "Taxi to the airport, Dublin trip"
+          ]
+        },
+        {
+          "fill": [
+            ".o_field_widget[name=line_ids] .o_data_row [name=price_unit] input",
+            "60"
+          ]
+        },
+        {
+          "click": ".o_form_view button[name=action_submit]",
+          "wait": ".modal .modal-body",
+          "settle_ms": 1200
+        }
+      ],
+      "after": [
+        {
+          "click": ".modal .modal-footer .btn-primary",
+          "settle_ms": 600
+        }
+      ],
+      "_shows": "Tomas Okafor (no exemption) asks for a second advance from My Advance Requests and presses Submit: the dialog says he already has an open advance, ADV/2026/0002 (Paid), and must settle it first"
+    },
+    {
+      "name": "lead-01-approve-activity",
+      "login": "ea_lead",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_expense_advance.expense_advance_action_to_approve/3",
+          "wait": ".o_form_view button[name=action_approve]"
+        },
+        {
+          "click": ".o-mail-Activity .fa-info-circle",
+          "settle_ms": 900
+        }
+      ],
+      "_shows": "Owen Hartley (Team Approver of Field Sales) opens Marcus Webb's submitted advance from Advances to Approve: Approve / Refuse in the header, and in the chatter the 'Approve Advance' activity assigned to him, details expanded"
+    },
+    {
+      "name": "approver-03-own-advance-refused",
+      "login": "ea_approver",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_expense_advance.expense_advance_action_to_approve/9",
+          "wait": ".o_form_view button[name=action_approve]"
+        },
+        {
+          "click": ".o_form_view button[name=action_approve]",
+          "wait": ".modal .modal-body",
+          "settle_ms": 1200
+        }
+      ],
+      "after": [
+        {
+          "click": ".modal .modal-footer .btn-primary",
+          "settle_ms": 600
+        }
+      ],
+      "_shows": "Priya Raman (All Approver) presses Approve on her own advance ADV/2026/0009: refused, somebody else has to decide it"
+    },
+    {
+      "name": "accountant-03-pay-refused-until-signed",
+      "login": "ea_accountant",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_expense_advance.expense_advance_action_to_pay/4",
+          "wait": ".o_form_view button[name=action_pay]"
+        },
+        {
+          "click": ".o_form_view button[name=action_pay]",
+          "wait": ".modal .modal-body",
+          "settle_ms": 1200
+        }
+      ],
+      "after": [
+        {
+          "click": ".modal .modal-footer .btn-primary",
+          "settle_ms": 600
+        }
+      ],
+      "_shows": "Aisha Khan's approved advance ADV/2026/0004, acknowledgement Waiting for Signature: Pay is refused until she has signed"
+    },
+    {
+      "name": "signer-01-sign-page",
+      "login": "public",
+      "steps": [
+        {
+          "url_sql": "SELECT substring(body_html from '(/sign/document/mail/3/[^\"]*)') FROM mail_mail WHERE body_html LIKE '%/sign/document/mail/3/%' ORDER BY id DESC LIMIT 1",
+          "wait_view": false,
+          "wait": "iframe",
+          "settle_ms": 5000
+        }
+      ],
+      "_shows": "The signing link of the e-mail opened by Aisha Khan, not logged in, in Odoo Sign: the one-page 'Acknowledgement of an Expense Advance' with company, employee, ADV/2026/0004, $520.00, 'Within 30 days of payment' and the purpose already filled in from the advance, and Sign's 'Click to start'"
+    },
+    {
+      "name": "accountant-01-signed-advance",
+      "login": "ea_accountant",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_expense_advance.expense_advance_action_all/1",
+          "wait": ".o_form_view .o_field_widget[name=acknowledgement_state]"
+        },
+        {
+          "click": ".o_notebook .nav-link:has-text('Settlement')",
+          "wait": ".o_field_widget[name=acknowledgement_date]"
+        }
+      ],
+      "_shows": "Nadia Brennan's paid advance ADV/2026/0001 from All Advance Requests: Signed badge, Settle By, smart buttons (Expenses, Journal Entry, Acknowledgement, Settlement Entries), Settlement tab with the acknowledgement status, signing date and Sign request, and in the chatter Sign's 'fully signed' note with the signed PDF and certificate"
+    },
+    {
+      "name": "accountant-05-settlement-entries",
+      "login": "ea_accountant",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_expense_advance.expense_advance_action_all/1",
+          "wait": ".o_form_view button[name=action_open_settlement_moves]"
+        },
+        {
+          "click": ".o_form_view button[name=action_open_settlement_moves]",
+          "wait": ".o_list_view .o_data_row"
+        }
+      ],
+      "_shows": "Settlement Entries smart button of ADV/2026/0001: core's Journal Entries list (account.view_move_tree) with the two posted clearing entries in Miscellaneous Operations, their dates, references and totals"
+    },
+    {
+      "name": "accountant-06-clearing-entry",
+      "login": "ea_accountant",
+      "steps": [
+        {
+          "url": "/odoo/action-account.action_move_journal_line/3",
+          "wait": ".o_form_view .o_field_widget[name=advance_entry_type]"
+        }
+      ],
+      "_shows": "Clearing entry MISC/2026/10/0001, posted: Expense Advance ADV/2026/0001, Advance Entry 'Expense Clearing', Cleared Expense; debit Account Payable (Nadia Brennan) 196.00, credit 141500 Employee Advances 196.00"
+    },
+    {
+      "name": "accountant-10-expense-cleared",
+      "login": "ea_accountant",
+      "steps": [
+        {
+          "url": "/odoo/action-hr_expense.hr_expense_actions_all/1",
+          "wait": ".o_form_view .o_field_widget[name=advance_clearing_move_id]",
+          "highlight": ".o_form_view .o_field_widget[name=advance_clearing_move_id]"
+        }
+      ],
+      "_shows": "The expense 'Leeds - Hotel Royal, 2 nights': Paid, against advance ADV/2026/0001, Advance Clearing Entry MISC/2026/10/0001"
+    },
+    {
+      "name": "accountant-07-close-dialog",
+      "login": "ea_accountant",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_expense_advance.expense_advance_action_all/1",
+          "wait": ".o_form_view button[name=action_mark_settled]"
+        },
+        {
+          "click": ".o_form_view button[name=action_mark_settled]",
+          "wait": ".modal .o_field_widget[name=handling]"
+        },
+        {
+          "click": ".modal .modal-title",
+          "mouse": [
+            1430,
+            995
+          ],
+          "settle_ms": 900
+        }
+      ],
+      "after": [
+        {
+          "click": ".modal .modal-footer .btn-secondary, .modal .btn-close",
+          "settle_ms": 600
+        }
+      ],
+      "_shows": "Close ADV/2026/0001 dialog: 350.00 unspent, Returned in Cash or Bank (chosen) or Recovered from Salary, Received In Bank, date and note"
+    },
+    {
+      "name": "accountant-11-salary-recovery",
+      "login": "ea_accountant",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_expense_advance.expense_advance_action_all/5",
+          "wait": ".o_form_view .o_field_widget[name=acknowledgement_state]"
+        },
+        {
+          "click": ".o_notebook .nav-link:has-text('Settlement')",
+          "settle_ms": 900
+        }
+      ],
+      "_shows": "Elena Rossi's ADV/2026/0005 closed with salary recovery: Settled, unspent balance recovered from salary, and the 'Recover Advance from Salary' to-do for Sofia Marquez (payroll) in the chatter"
+    },
+    {
+      "name": "accountant-08-overdue-list",
+      "login": "ea_accountant",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_expense_advance_sign.advance_action_overdue",
+          "wait": ".o_list_view .o_data_row"
+        }
+      ],
+      "_shows": "Advances > Overdue: Tomas Okafor's ADV/2026/0002 in red, settle by 09/19/2026, Signed, Paid"
+    },
+    {
+      "name": "accountant-09-overdue-form",
+      "login": "ea_accountant",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_expense_advance_sign.advance_action_overdue/2",
+          "wait": ".o_form_view .ribbon"
+        }
+      ],
+      "_shows": "ADV/2026/0002 with the red Overdue ribbon and Settle By in red; chatter: the reminder to Tomas and the '7 days overdue' to-do for his approver Owen Hartley"
+    },
+    {
+      "name": "approver-02-allocation-draft",
+      "login": "ea_approver",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_expense_advance_sign.advance_allocation_action/2",
+          "wait": ".o_form_view button[name=action_add_department]"
+        }
+      ],
+      "_shows": "Draft allocation 'Warehouse stock count, Felixstowe': Add a Whole Department (Warehouse Operations, 150.00 each), two lines (Aisha Khan, Greta Lund) with category Travel & Accommodation, total 300.00, Confirm"
+    },
+    {
+      "name": "approver-01-allocation",
+      "login": "ea_approver",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_expense_advance_sign.advance_allocation_action/1",
+          "wait": ".o_form_view .o_field_widget[name=line_ids] .o_data_row"
+        }
+      ],
+      "_shows": "Confirmed allocation ALLOC/2026/0001 'Retail Expo Birmingham': three employees with Trade Fair Costs, total 1,500.00, Advances smart button (3), chatter '3 advance(s) created ... 3 approved now'"
+    },
+    {
+      "name": "employee-01-my-advance",
+      "login": "ea_employee",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_expense_advance.expense_advance_action_mine/1",
+          "wait": ".o_form_view .o_field_widget[name=acknowledgement_state]"
+        }
+      ],
+      "_shows": "Nadia Brennan's own paid advance from My Advance Requests: Signed, Settle By read-only, only the Expenses smart button, no Pay / Close / Request Signature"
+    },
+    {
+      "name": "manager-02-printed-request",
+      "login": "ea_manager",
+      "steps": [
+        {
+          "url": "/report/html/kx_expense_advance.expense_advance_report/1",
+          "wait": ".page",
+          "settle_ms": 1500
+        }
+      ],
+      "_shows": "Expense Advance Request PDF of ADV/2026/0001 (HTML render of the same report): company logo, the request lines and the box 'Acknowledged by the employee. Signed electronically on 03 Oct 2026 through Odoo Sign ...'"
+    },
+    {
+      "name": "overview",
+      "login": "ea_lead",
+      "gif": {
+        "duration": 1500,
+        "frames": [
+          {
+            "url": "/odoo/action-kx_expense_advance.expense_advance_action_to_approve",
+            "wait": ".o_list_view .o_data_row",
+            "highlight": ".o_data_row:has-text('Marcus Webb')",
+            "duration": 1800
+          },
+          {
+            "click": ".o_data_row:has-text('Marcus Webb') .o_data_cell",
+            "wait": ".o_form_view button[name=action_approve]",
+            "highlight": ".o_form_view button[name=action_approve]",
+            "duration": 1800
+          },
+          {
+            "click": ".o_form_view button[name=action_approve]",
+            "wait": ".o_form_view button[name=action_request_acknowledgement]",
+            "highlight": ".o_form_view button[name=action_request_acknowledgement]",
+            "duration": 1800
+          },
+          {
+            "click": ".o_form_view button[name=action_request_acknowledgement]",
+            "wait": ".o_field_widget[name=acknowledgement_state]:has-text('Waiting for Signature')",
+            "highlight": ".o_field_widget[name=acknowledgement_state]",
+            "duration": 2000
+          },
+          {
+            "login": "public",
+            "url_sql": "SELECT substring(mm.body_html from '(/sign/document/mail/[0-9]+/[^\"]*)') FROM mail_mail mm WHERE mm.body_html LIKE '%/sign/document/mail/' || (SELECT acknowledgement_request_id FROM hr_expense_advance WHERE name = 'ADV/2026/0003') || '/%' ORDER BY mm.id DESC LIMIT 1",
+            "wait_view": false,
+            "wait": "iframe",
+            "settle_ms": 5000,
+            "grab": false
+          },
+          {
+            "login": "public",
+            "frame_click": ".o_sign_sign_item_navigator",
+            "settle_ms": 1500,
+            "frame_highlight": ".o_sign_sign_item_required",
+            "duration": 1800
+          },
+          {
+            "login": "public",
+            "frame_click": ".o_sign_sign_item_navigator",
+            "wait": ".modal button:has-text('Sign all')",
+            "settle_ms": 1500,
+            "highlight": ".modal button:has-text('Sign all')",
+            "duration": 2200
+          },
+          {
+            "login": "public",
+            "click": ".modal button:has-text('Sign all')",
+            "settle_ms": 1500,
+            "duration": 1200
+          },
+          {
+            "login": "public",
+            "frame_click": ".o_sign_sign_item_navigator",
+            "settle_ms": 1500,
+            "highlight": ".o_validate_button",
+            "duration": 2000
+          },
+          {
+            "login": "public",
+            "click": ".o_validate_button",
+            "wait": ".modal .modal-title:has-text('signed')",
+            "settle_ms": 1500,
+            "duration": 2200
+          },
+          {
+            "login": "ea_accountant",
+            "url": "/odoo/action-kx_expense_advance.expense_advance_action_to_pay/3",
+            "wait": ".o_field_widget[name=acknowledgement_state]:has-text('Signed')",
+            "settle_ms": 1500,
+            "highlight": ".o_form_view button[name=action_pay]",
+            "duration": 2600
+          },
+          {
+            "login": "ea_accountant",
+            "click": ".o_form_view button[name=action_pay]",
+            "wait": ".o_form_view .o_field_widget[name=settle_by_date]:not(:empty)",
+            "settle_ms": 1500,
+            "highlight": ".o_form_view .o_field_widget[name=settle_by_date]",
+            "duration": 3600
+          }
+        ]
+      },
+      "_shows": "The primary workflow end to end on ADV/2026/0003 (Marcus Webb, Field Sales): the team lead opens Advances to Approve, approves and presses Request Signature (Waiting for Signature); Marcus opens the e-mailed link without logging in (the opened page is not a frame: the readable still signer-01 shows it), goes to the signature field, signs the auto-filled acknowledgement in Odoo Sign and validates (It's signed!); the accountant opens the advance from Advances to Pay, now Signed with the signed copy filed in the chatter, presses Pay and the advance is Paid with its Settle By date. Mutates the database: last.",
+      "make_gif": {
+        "seconds": 2.5
+      }
+    },
+    {
+      "name": "accountant-12-signed-pdf",
+      "login": "ea_accountant",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_expense_advance.expense_advance_action_all/3",
+          "wait": ".o_form_view .o_field_widget[name=acknowledgement_state]"
+        },
+        {
+          "click": ".o-mail-Chatter-topbar button:has(.fa-paperclip)",
+          "wait": ".o-mail-AttachmentBox .o-mail-AttachmentContainer.o-viewable",
+          "settle_ms": 1200
+        },
+        {
+          "force_click": ".o-mail-AttachmentBox .o-mail-AttachmentContainer.o-viewable",
+          "wait": ".o-FileViewer",
+          "frame_eval": "PDFViewerApplication.pdfViewer.currentScaleValue = 'page-fit'",
+          "settle_ms": 2500
+        }
+      ],
+      "after": [
+        {
+          "press": "Escape",
+          "settle_ms": 500
+        }
+      ],
+      "_shows": "After the overview run: the signed acknowledgement that Odoo Sign filed on ADV/2026/0003 (Marcus Webb), opened from the advance's attachments in Odoo's viewer: the auto-filled fields, Marcus's signature from the signing page and the signing date"
+    }
+  ],
+  "output_size": [
+    1030,
+    717
+  ]
+}

@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="equipment_request_view_form" model="ir.ui.view">
+        <field name="name">equipment.request.form</field>
+        <field name="model">equipment.request</field>
+        <field name="arch" type="xml">
+            <form string="Equipment Request">
+                <header>
+                    <button name="action_submit" type="object" string="Submit" class="btn-primary"
+                            invisible="state != 'draft'" data-hotkey="v"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                            invisible="not can_decide" data-hotkey="q"/>
+                    <button name="action_open_refuse" type="object" string="Refuse"
+                            invisible="not can_decide" data-hotkey="x"/>
+                    <button name="action_issue_stock" type="object" string="Issue Stock Items" class="btn-primary"
+                            invisible="not can_issue_stock or not has_pending_stock"/>
+                    <button name="action_confirm_receipt" type="object" string="Confirm Receipt" class="btn-primary"
+                            invisible="not can_confirm_receipt"/>
+                    <button name="action_print_handover" type="object" string="Print Handover Form"
+                            invisible="state != 'delivered'"/>
+                    <button name="action_cancel" type="object" string="Cancel Request"
+                            invisible="not can_cancel" confirm="Cancel this equipment request?"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft"
+                            invisible="not can_reset"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,to_approve,approved,delivered"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_equipment" type="object" class="oe_stat_button"
+                                icon="fa-laptop" invisible="not equipment_count">
+                            <field name="equipment_count" widget="statinfo" string="Equipment"/>
+                        </button>
+                        <button name="action_view_pickings" type="object" class="oe_stat_button"
+                                icon="fa-truck" invisible="not picking_count" groups="stock.group_stock_user">
+                            <field name="picking_count" widget="statinfo" string="Transfers"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Refused" bg_color="text-bg-danger" invisible="state != 'refused'"/>
+                    <widget name="web_ribbon" title="Cancelled" bg_color="text-bg-secondary" invisible="state != 'cancelled'"/>
+                    <widget name="web_ribbon" title="Received" bg_color="text-bg-success" invisible="not received_on"/>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <div class="alert alert-info mb-3" role="status"
+                         invisible="state not in ('draft', 'to_approve') or approver_id">
+                        Nobody in this employee's reporting line can approve the request,
+                        so an equipment request officer will decide it.
+                    </div>
+                    <div class="alert alert-success mb-3" role="status"
+                         invisible="not can_confirm_receipt">
+                        Everything on this request has been handled. Check the items and
+                        click <strong>Confirm Receipt</strong>.
+                    </div>
+                    <group>
+                        <group name="who">
+                            <field name="employee_id" readonly="state != 'draft'"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                            <field name="department_id"/>
+                            <field name="approver_id" options="{'no_open': True}"
+                                   placeholder="An equipment request officer"/>
+                            <field name="requested_by_id" options="{'no_open': True}"/>
+                        </group>
+                        <group name="when">
+                            <field name="date_needed" readonly="state != 'draft'"/>
+                            <field name="submitted_on" invisible="not submitted_on"/>
+                            <field name="progress_label" invisible="state in ('draft', 'refused', 'cancelled')"/>
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_open': True}"/>
+                        </group>
+                    </group>
+                    <field name="reason" readonly="state != 'draft'" nolabel="1"
+                           placeholder="Why is this needed? e.g. New starter in the design team on Monday; needs a laptop, a second screen and the design tool."/>
+                    <notebook>
+                        <page string="Items" name="items">
+                            <field name="line_ids" readonly="state != 'draft'"
+                                   context="{'default_kind': 'equipment'}">
+                                <list decoration-muted="state == 'not_provided'">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="kind"/>
+                                    <field name="display_name" string="Item"/>
+                                    <field name="quantity" invisible="kind != 'stock'" optional="show"/>
+                                    <field name="uom_id" invisible="kind != 'stock'" optional="hide"/>
+                                    <field name="replaced_equipment_id" optional="show"/>
+                                    <field name="replacement_reason" optional="hide"/>
+                                    <field name="availability" optional="show"/>
+                                    <field name="assigned_equipment_id" optional="show"/>
+                                    <field name="issued_qty" invisible="kind != 'stock'" optional="hide"/>
+                                    <field name="open_move_count" column_invisible="True"/>
+                                    <field name="state" widget="badge"
+                                           decoration-info="state == 'pending'"
+                                           decoration-success="state == 'fulfilled'"
+                                           decoration-warning="state == 'not_provided'"/>
+                                    <button name="action_open_assign" type="object" string="Hand Over"
+                                            icon="fa-laptop" class="btn-link"
+                                            groups="kx_equipment_request.group_equipment_request_officer"
+                                            invisible="not parent.can_fulfil or kind != 'equipment' or state != 'pending'"/>
+                                    <button name="action_open_provided" type="object" string="Provided"
+                                            icon="fa-check" class="btn-link"
+                                            groups="kx_equipment_request.group_equipment_request_officer"
+                                            invisible="not parent.can_fulfil or kind != 'access' or state != 'pending'"/>
+                                    <button name="action_open_not_provided" type="object" title="Not Provided"
+                                            icon="fa-ban" class="btn-link text-danger"
+                                            groups="kx_equipment_request.group_equipment_request_officer"
+                                            invisible="not parent.can_fulfil or state != 'pending' or open_move_count"/>
+                                </list>
+                                <form string="Requested Item">
+                                    <group>
+                                        <group>
+                                            <field name="kind" widget="radio"/>
+                                            <field name="category_id" invisible="kind != 'equipment'"
+                                                   required="kind == 'equipment'" options="{'no_create': True}"/>
+                                            <field name="product_id" invisible="kind != 'stock'"
+                                                   required="kind == 'stock'" options="{'no_create': True}"/>
+                                            <label for="quantity" invisible="kind != 'stock'"/>
+                                            <div class="o_row" invisible="kind != 'stock'">
+                                                <field name="quantity"/>
+                                                <field name="uom_id" options="{'no_create': True}"/>
+                                            </div>
+                                            <field name="description" required="kind == 'access'"
+                                                   placeholder="e.g. 14-inch, Linux / Design tool seat"/>
+                                        </group>
+                                        <group>
+                                            <field name="availability" invisible="not availability"/>
+                                            <field name="replaced_equipment_id" invisible="kind != 'equipment'"
+                                                   domain="[('employee_id', '=', parent.employee_id)]"
+                                                   options="{'no_create': True}"/>
+                                            <field name="replacement_reason" invisible="not replaced_equipment_id"
+                                                   required="replaced_equipment_id" widget="radio"/>
+                                            <field name="state" invisible="state == 'pending'"/>
+                                            <field name="assigned_equipment_id" invisible="not assigned_equipment_id"/>
+                                            <field name="issued_qty" invisible="kind != 'stock' or not issued_qty"/>
+                                            <field name="outcome_note" invisible="not outcome_note"/>
+                                            <field name="maintenance_request_id" invisible="not maintenance_request_id"/>
+                                        </group>
+                                    </group>
+                                    <div class="text-muted small">
+                                        Equipment: a unit from the equipment register, one per line, so each keeps
+                                        its own serial number. Stock Item: a product kept in inventory. Access /
+                                        Software: an account or licence seat. Never write passwords or licence keys.
+                                    </div>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Decision and Receipt" name="trail">
+                            <group>
+                                <group string="Decision">
+                                    <field name="approved_by_id" invisible="not approved_by_id"/>
+                                    <field name="approved_on" invisible="not approved_on"/>
+                                    <field name="refused_by_id" invisible="not refused_by_id"/>
+                                    <field name="refused_on" invisible="not refused_on"/>
+                                    <field name="refusal_reason" invisible="not refusal_reason"/>
+                                    <field name="cancelled_by_id" invisible="not cancelled_by_id"/>
+                                    <field name="cancelled_on" invisible="not cancelled_on"/>
+                                </group>
+                                <group string="Handover">
+                                    <field name="delivered_on" invisible="not delivered_on"/>
+                                    <field name="delivery_days" invisible="not delivered_on"/>
+                                    <field name="received_by_id" invisible="not received_by_id"/>
+                                    <field name="received_on" invisible="not received_on"/>
+                                    <field name="received_on_behalf" invisible="not received_on_behalf"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                    <field name="can_decide" invisible="1"/>
+                    <field name="can_fulfil" invisible="1"/>
+                    <field name="can_issue_stock" invisible="1"/>
+                    <field name="can_confirm_receipt" invisible="1"/>
+                    <field name="can_cancel" invisible="1"/>
+                    <field name="can_reset" invisible="1"/>
+                    <field name="has_pending_stock" invisible="1"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="equipment_request_view_list" model="ir.ui.view">
+        <field name="name">equipment.request.list</field>
+        <field name="model">equipment.request</field>
+        <field name="arch" type="xml">
+            <list string="Equipment Requests" decoration-muted="state in ('refused', 'cancelled')"
+                  decoration-info="state == 'to_approve'">
+                <field name="name"/>
+                <field name="employee_id" widget="many2one_avatar_employee"/>
+                <field name="department_id" optional="show"/>
+                <field name="approver_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="date_needed" optional="show"/>
+                <field name="submitted_on" optional="hide"/>
+                <field name="progress_label" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="activity_ids" widget="list_activity" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'to_approve'"
+                       decoration-warning="state == 'approved'"
+                       decoration-success="state == 'delivered'"
+                       decoration-danger="state == 'refused'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="equipment_request_view_kanban" model="ir.ui.view">
+        <field name="name">equipment.request.kanban</field>
+        <field name="model">equipment.request</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column" group_create="false"
+                    group_delete="false" group_edit="false" records_draggable="false" quick_create="false">
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold"/>
+                            <field name="date_needed"/>
+                        </div>
+                        <field name="employee_id" class="fw-semibold"/>
+                        <field name="department_id" class="text-muted"/>
+                        <footer>
+                            <field name="progress_label" class="text-muted small"/>
+                            <div class="ms-auto">
+                                <field name="activity_ids" widget="kanban_activity"/>
+                            </div>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="equipment_request_view_search" model="ir.ui.view">
+        <field name="name">equipment.request.search</field>
+        <field name="model">equipment.request</field>
+        <field name="arch" type="xml">
+            <search string="Equipment Requests">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="approver_id"/>
+                <filter name="mine" string="My Requests"
+                        domain="['|', ('user_id', '=', uid), ('requested_by_id', '=', uid)]"/>
+                <filter name="waiting_my_decision" string="Waiting for My Decision"
+                        domain="[('can_decide', '=', True)]"/>
+                <filter name="waiting_my_receipt" string="Waiting for My Confirmation"
+                        domain="[('state', '=', 'delivered'), ('received_on', '=', False), ('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="to_approve" string="To Approve" domain="[('state', '=', 'to_approve')]"/>
+                <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <filter name="delivered" string="Delivered" domain="[('state', '=', 'delivered')]"/>
+                <filter name="closed" string="Refused or Cancelled" domain="[('state', 'in', ('refused', 'cancelled'))]"/>
+                <separator/>
+                <filter name="no_approver" string="No Approver" domain="[('approver_id', '=', False)]"/>
+                <filter name="filter_date_needed" string="Needed By" date="date_needed"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_approver" string="Approver" context="{'group_by': 'approver_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="equipment_request_action_mine" model="ir.actions.act_window">
+        <field name="name">My Equipment Requests</field>
+        <field name="res_model">equipment.request</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">['|', ('user_id', '=', uid), ('requested_by_id', '=', uid)]</field>
+        <field name="search_view_id" ref="equipment_request_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Ask for the equipment you need</p>
+            <p>List the laptop, accessories or software access you need, say why, and submit.
+               Your manager approves and IT hands the items over.</p>
+        </field>
+    </record>
+
+    <record id="equipment_request_action_to_approve" model="ir.actions.act_window">
+        <field name="name">Equipment Requests to Approve</field>
+        <field name="res_model">equipment.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('can_decide', '=', True)]</field>
+        <field name="context">{'create': False}</field>
+        <field name="search_view_id" ref="equipment_request_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing waiting for your decision</p>
+            <p>Requests from the people who report to you appear here once they are submitted.</p>
+        </field>
+    </record>
+
+    <record id="equipment_request_action_to_fulfil" model="ir.actions.act_window">
+        <field name="name">Equipment Requests to Fulfil</field>
+        <field name="res_model">equipment.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '=', 'approved')]</field>
+        <field name="context">{'create': False}</field>
+        <field name="search_view_id" ref="equipment_request_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Every approved request has been handled</p>
+            <p>Approved requests wait here until each item is handed over or marked as not provided.</p>
+        </field>
+    </record>
+
+    <record id="equipment_request_action_all" model="ir.actions.act_window">
+        <field name="name">Equipment Requests</field>
+        <field name="res_model">equipment.request</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="equipment_request_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No equipment requests yet</p>
+            <p>Approvers see the requests of the people who report to them; equipment
+               request officers see every request.</p>
+        </field>
+    </record>
+</odoo>

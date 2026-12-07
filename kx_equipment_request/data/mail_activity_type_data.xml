@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_activity_type_request_decision" model="mail.activity.type">
+        <field name="name">Equipment Request Decision</field>
+        <field name="summary">Approve or refuse the equipment request</field>
+        <field name="icon">fa-check-square-o</field>
+        <field name="res_model">equipment.request</field>
+        <field name="delay_count">2</field>
+    </record>
+    <record id="mail_activity_type_request_fulfilment" model="mail.activity.type">
+        <field name="name">Equipment Handover</field>
+        <field name="summary">Hand over the approved equipment</field>
+        <field name="icon">fa-laptop</field>
+        <field name="res_model">equipment.request</field>
+        <field name="delay_count">3</field>
+    </record>
+    <record id="mail_activity_type_request_receipt" model="mail.activity.type">
+        <field name="name">Confirm Equipment Receipt</field>
+        <field name="summary">Confirm you received the equipment</field>
+        <field name="icon">fa-handshake-o</field>
+        <field name="res_model">equipment.request</field>
+        <field name="delay_count">2</field>
+    </record>
+</odoo>

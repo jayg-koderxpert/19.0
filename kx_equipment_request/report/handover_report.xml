@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_equipment_handover" model="ir.actions.report">
+        <field name="name">Handover Form</field>
+        <field name="model">equipment.request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kx_equipment_request.report_equipment_handover</field>
+        <field name="report_file">kx_equipment_request.report_equipment_handover</field>
+        <field name="print_report_name">'Handover - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_equipment_request"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_equipment_handover_document">
+        <t t-call="web.external_layout">
+            <t t-set="handed" t-value="doc.line_ids.filtered(lambda l: l.state == 'fulfilled')"/>
+            <t t-set="missing" t-value="doc.line_ids.filtered(lambda l: l.state == 'not_provided')"/>
+            <t t-set="returned" t-value="doc.line_ids.filtered(lambda l: l.returned_name)"/>
+            <div class="page">
+                <h2 class="mb-1">Equipment Handover Form</h2>
+                <p class="text-muted mb-4">
+                    Reference <strong t-field="doc.name"/>
+                    <t t-if="doc.state != 'delivered'"> (status: <span t-field="doc.state"/>; not yet completed)</t>
+                </p>
+
+                <div class="row mb-4">
+                    <div class="col-6">
+                        <table class="table table-sm table-borderless">
+                            <tr><td class="text-muted">Employee</td><td><strong t-field="doc.employee_id"/></td></tr>
+                            <tr t-if="doc.department_id"><td class="text-muted">Department</td><td><span t-field="doc.department_id"/></td></tr>
+                            <tr t-if="doc.approved_by_id"><td class="text-muted">Approved by</td><td><span t-field="doc.approved_by_id"/></td></tr>
+                        </table>
+                    </div>
+                    <div class="col-6">
+                        <table class="table table-sm table-borderless">
+                            <tr t-if="doc.submitted_on"><td class="text-muted">Requested on</td><td><span t-field="doc.submitted_on" t-options="{'widget': 'date'}"/></td></tr>
+                            <tr t-if="doc.approved_on"><td class="text-muted">Approved on</td><td><span t-field="doc.approved_on" t-options="{'widget': 'date'}"/></td></tr>
+                            <tr t-if="doc.delivered_on"><td class="text-muted">Completed on</td><td><span t-field="doc.delivered_on" t-options="{'widget': 'date'}"/></td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <h5>Items handed over</h5>
+                <table class="table table-sm o_main_table mb-4" t-if="handed">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Description</th>
+                            <th>Model</th>
+                            <th>Serial number / quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="handed" t-as="line">
+                            <t t-if="line.kind == 'equipment'">
+                                <td><span t-field="line.handed_name"/><br/><small class="text-muted"><span t-field="line.category_id"/></small></td>
+                                <td><span t-field="line.description"/></td>
+                                <td><span t-field="line.handed_model"/></td>
+                                <td><span t-field="line.handed_serial"/></td>
+                            </t>
+                            <t t-elif="line.kind == 'stock'">
+                                <td><span t-field="line.product_id"/></td>
+                                <td><span t-field="line.description"/></td>
+                                <td/>
+                                <td><span t-field="line.issued_qty"/> <span t-field="line.uom_id"/></td>
+                            </t>
+                            <t t-else="">
+                                <td>Access / software</td>
+                                <td><span t-field="line.description"/></td>
+                                <td/>
+                                <td>Provided</td>
+                            </t>
+                        </tr>
+                    </tbody>
+                </table>
+                <p t-else="" class="text-muted mb-4">Nothing has been handed over on this request.</p>
+
+                <t t-if="returned">
+                    <h5>Items taken back</h5>
+                    <table class="table table-sm mb-4">
+                        <thead><tr><th>Unit</th><th>Reason</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="returned" t-as="line">
+                                <td><span t-field="line.returned_name"/></td>
+                                <td><span t-field="line.replacement_reason"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+
+                <t t-if="missing">
+                    <h5>Items not provided</h5>
+                    <table class="table table-sm mb-4">
+                        <thead><tr><th>Item</th><th>Reason</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="missing" t-as="line">
+                                <td t-esc="line.display_name"/>
+                                <td><span t-field="line.outcome_note"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+
+                <p class="mb-4">
+                    By signing, the employee confirms receiving the items above in working order and
+                    agrees to look after them and return them on request or when leaving the company.
+                </p>
+                <p t-if="doc.received_on" class="mb-4">
+                    <strong>Receipt confirmed in Odoo</strong> by <span t-field="doc.received_by_id"/>
+                    on <span t-field="doc.received_on"/><t t-if="doc.received_on_behalf"> on behalf of
+                    <span t-field="doc.employee_id"/>, who has no user account</t>.
+                </p>
+
+                <div class="row mt-5" style="page-break-inside: avoid;">
+                    <div class="col-6">
+                        <div style="border-top: 1px solid #333; width: 85%; padding-top: 4px;">
+                            Employee: <span t-field="doc.employee_id"/><br/>
+                            <small class="text-muted">Signature and date</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div style="border-top: 1px solid #333; width: 85%; padding-top: 4px;">
+                            Handed over by (IT)<br/>
+                            <small class="text-muted">Name, signature and date</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_equipment_handover">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="kx_equipment_request.report_equipment_handover_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

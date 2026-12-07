@@ -1,0 +1,275 @@
+{
+  "_note": "Listing screenshots + overview GIF of kx_expense_import, for stage 3. Same format as kx_expense_advance_sign/static/description/shots.json (capture_shots.py: viewport 1440x1002 at device scale 2, whole browser content area, cover-cropped to 1030x717; overview.gif via the listing skill's make_gif.py at 900x626). ONE NEW STEP KEY: \"upload\": [selector, file] must be run as page.set_input_files(selector, file) (the file input is hidden; Playwright sets it anyway); files are in dev_docs/kx_expense_import/sample_files (written by scripts/make_sample_files.py). Shots run in FILE ORDER: the stills only look, except 'coordinator-03-ready' and the overview, which only CHECK files (nothing is created), and 'overview', which runs LAST and imports october_trips.xlsx (creates the two batches 'Hamburg customer visit' and 'Leeds depot audit').",
+  "_recapture": [
+    "1. Copy the test DB, never capture on it: createdb -T kx_expense_import_test kx_expense_import_test_capture; cp -a ~/.local/share/Odoo/filestore/kx_expense_import_test ~/.local/share/Odoo/filestore/kx_expense_import_test_capture",
+    "2. Prepare the copy (no stale counters, OdooBot chats off): TZ=Europe/London ./odoo19e/bin/python odoo-bin shell --addons-path=$AP -d kx_expense_import_test_capture --no-http < dev_docs/kx_expense_import/scripts/prepare_capture_db.py",
+    "3. Serve it: TZ=Europe/London ./odoo19e/bin/python odoo-bin --addons-path=$AP -d kx_expense_import_test_capture --db-filter=^kx_expense_import_test_capture$ --http-port=8416 --gevent-port=8417 --workers=0 --max-cron-threads=0",
+    "4. TZ=Europe/London python3 dev_docs/kx_expense_import/scripts/capture_shots.py --password <TEST_PLAN.md shared test password>; python3 dev_docs/kx_expense_import/scripts/write_screen_manifest.py",
+    "5. Stop the server; dropdb kx_expense_import_test_capture; rm -rf ~/.local/share/Odoo/filestore/kx_expense_import_test_capture",
+    "Record ids (seeded by dev_docs/kx_expense_import/scripts/seed_test_db.py): hr.expense.import.batch 1 = 'Lyon trade fair, September' (Priya Nair, 5 expenses, In Progress, EUR + USD), 2 = 'Card statement September' (Maya Lindqvist, 3, Draft), 3 = 'Team taxis, week 39' (Owen Achterberg, 3, In Progress), 4 = 'Mileage claims, August' (Daniel Rocha, 2, Done/refused). Company 'Calder & Finch Trading', currency USD, EUR active."
+  ],
+  "base_url": "http://localhost:8416",
+  "db": "kx_expense_import_test_capture",
+  "viewport": [
+    1440,
+    1002
+  ],
+  "device_scale_factor": 2,
+  "trim_bottom": false,
+  "timezone": "Europe/London",
+  "out_dir": "images/screens",
+  "gif_dir": "images",
+  "output_size": [
+    1030,
+    717
+  ],
+  "shots": [
+    {
+      "name": "employee-01-import-button",
+      "login": "exp_employee",
+      "steps": [
+        {
+          "url": "/odoo/expenses",
+          "wait": ".o_list_view",
+          "highlight": ".o_control_panel button:has-text('Import Spreadsheet')",
+          "settle_ms": 800
+        }
+      ],
+      "_shows": "Expenses > My Expenses for Maya Lindqvist (plain employee): the new 'Import Spreadsheet' button next to core's Upload and New"
+    },
+    {
+      "name": "coordinator-02-problems",
+      "login": "exp_coordinator",
+      "steps": [
+        {
+          "url": "/odoo/expenses",
+          "wait": ".o_list_view"
+        },
+        {
+          "click": ".o_control_panel button:has-text('Import Spreadsheet')",
+          "wait": ".modal .o_field_widget[name=data_file]"
+        },
+        {
+          "upload": [
+            ".modal .o_field_widget[name=data_file] input[type=file]",
+            "dev_docs/kx_expense_import/sample_files/lyon_fair_with_problems.xlsx"
+          ],
+          "wait": ".modal .o_field_widget[name=data_file] input.o_input"
+        },
+        {
+          "click": ".modal button[name=action_check]",
+          "wait": ".modal .o_field_widget[name=issue_ids] .o_data_row",
+          "highlight": ".modal .o_field_widget[name=issue_ids]",
+          "settle_ms": 600
+        }
+      ],
+      "_shows": "Expenses > My Expenses > Import from Spreadsheet, Priya Nair (All Approver) checks lyon_fair_with_problems.xlsx: 'Nothing was imported' and all 8 problems at once with row, column, value and reason (unknown column, text date, unknown category, amount on a fixed-cost category, missing amount, ambiguous employee name, vendor on an employee-paid row, likely duplicate of an existing expense)"
+    },
+    {
+      "name": "coordinator-03-ready",
+      "login": "exp_coordinator",
+      "steps": [
+        {
+          "url": "/odoo/expenses",
+          "wait": ".o_list_view"
+        },
+        {
+          "click": ".o_control_panel button:has-text('Import Spreadsheet')",
+          "wait": ".modal .o_field_widget[name=data_file]"
+        },
+        {
+          "upload": [
+            ".modal .o_field_widget[name=data_file] input[type=file]",
+            "dev_docs/kx_expense_import/sample_files/october_trips.xlsx"
+          ],
+          "wait": ".modal .o_field_widget[name=data_file] input.o_input"
+        },
+        {
+          "click": ".modal button[name=action_check]",
+          "wait": ".modal .alert-success",
+          "highlight": ".modal .alert-success",
+          "settle_ms": 600
+        }
+      ],
+      "_shows": "Check File on october_trips.xlsx: no problems, summary of 4 expenses for 2 employees in 2 batches with the amounts per currency (nothing created by a check)"
+    },
+    {
+      "name": "coordinator-04-batches",
+      "login": "exp_coordinator",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_expense_import.hr_expense_import_batch_action",
+          "wait": ".o_list_view .o_data_row",
+          "settle_ms": 600
+        }
+      ],
+      "_shows": "Expenses > My Expenses > Import Batches as an All Approver: every batch of the company with importer, date, number of expenses, totals by currency and status (Draft / In Progress / Done)"
+    },
+    {
+      "name": "coordinator-05-batch-form",
+      "login": "exp_coordinator",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_expense_import.hr_expense_import_batch_action/1",
+          "wait": ".o_form_view .o_field_widget[name=expense_ids] .o_data_row",
+          "settle_ms": 800
+        }
+      ],
+      "_shows": "Batch 'Lyon trade fair, September': status In Progress, 5 expenses for 3 employees, totals in EUR and USD, the expense lines with their own status, chatter line '5 expenses imported from lyon_fair.xlsx'"
+    },
+    {
+      "name": "employee-06-undo",
+      "login": "exp_employee",
+      "steps": [
+        {
+          "url": "/odoo/action-kx_expense_import.hr_expense_import_batch_action/2",
+          "wait": ".o_form_view button[name=action_undo_import]",
+          "highlight": ".o_form_view button[name=action_undo_import]",
+          "settle_ms": 600
+        }
+      ],
+      "_shows": "Maya's own batch 'Card statement September' (all drafts, day-first CSV with decimal commas, one line for her trainee Leo Brandt): Submit Expenses and Undo Import offered"
+    },
+    {
+      "name": "lead-07-refused-outside-team",
+      "login": "exp_lead",
+      "steps": [
+        {
+          "url": "/odoo/expenses",
+          "wait": ".o_list_view"
+        },
+        {
+          "click": ".o_control_panel button:has-text('Import Spreadsheet')",
+          "wait": ".modal .o_field_widget[name=data_file]"
+        },
+        {
+          "upload": [
+            ".modal .o_field_widget[name=data_file] input[type=file]",
+            "dev_docs/kx_expense_import/sample_files/team_taxis.csv"
+          ],
+          "wait": ".modal .o_field_widget[name=data_file] input.o_input"
+        },
+        {
+          "click": ".modal button[name=action_check]",
+          "wait": ".modal .o_field_widget[name=issue_ids] .o_data_row",
+          "highlight": ".modal .o_field_widget[name=issue_ids] .o_data_row",
+          "settle_ms": 600
+        }
+      ],
+      "_shows": "Owen Achterberg (Team Approver) checks team_taxis.csv: Maya and Jonas are his team, Greta Holm (Warehouse) is not - one problem, 'You may not record expenses for Greta Holm...'"
+    },
+    {
+      "name": "expense-08-group-by-batch",
+      "login": "exp_coordinator",
+      "steps": [
+        {
+          "url": "/odoo/expenses",
+          "wait": ".o_list_view"
+        },
+        {
+          "click": ".o_searchview_facet .o_facet_remove",
+          "wait": ".o_list_view .o_data_row",
+          "settle_ms": 400
+        },
+        {
+          "click": ".o_searchview_dropdown_toggler",
+          "wait": ".o_group_by_menu"
+        },
+        {
+          "click": ".o_group_by_menu .o-dropdown-item:has-text('Import Batch')",
+          "wait": ".o_group_header",
+          "settle_ms": 400
+        },
+        {
+          "press": "Escape",
+          "settle_ms": 400
+        }
+      ],
+      "_shows": "Core expense list (My Expenses facet removed) grouped by the new 'Import Batch' group-by: one group per batch with its count and total"
+    },
+    {
+      "name": "noemployee-09-reason",
+      "login": "exp_noemployee",
+      "steps": [
+        {
+          "url": "/odoo/expenses",
+          "wait": ".o_list_view"
+        },
+        {
+          "click": ".o_control_panel button:has-text('Import Spreadsheet')",
+          "wait": ".modal .alert-warning",
+          "settle_ms": 600
+        }
+      ],
+      "_shows": "Sam Porter, internal user with no employee record: the import window explains why it is not available, no Import/Check buttons"
+    },
+    {
+      "name": "overview",
+      "login": "exp_coordinator",
+      "gif": {
+        "duration": 1600,
+        "frames": [
+          {
+            "url": "/odoo/expenses",
+            "wait": ".o_list_view",
+            "highlight": ".o_control_panel button:has-text('Import Spreadsheet')",
+            "duration": 1600
+          },
+          {
+            "click": ".o_control_panel button:has-text('Import Spreadsheet')",
+            "wait": ".modal .o_field_widget[name=data_file]",
+            "duration": 1400
+          },
+          {
+            "upload": [
+              ".modal .o_field_widget[name=data_file] input[type=file]",
+              "dev_docs/kx_expense_import/sample_files/lyon_fair_with_problems.xlsx"
+            ],
+            "wait": ".modal .o_field_widget[name=data_file] input.o_input",
+            "duration": 1000
+          },
+          {
+            "click": ".modal button[name=action_check]",
+            "wait": ".modal .o_field_widget[name=issue_ids] .o_data_row",
+            "highlight": ".modal .o_field_widget[name=issue_ids]",
+            "duration": 2600
+          },
+          {
+            "upload": [
+              ".modal .o_field_widget[name=data_file] input[type=file]",
+              "dev_docs/kx_expense_import/sample_files/october_trips.xlsx"
+            ],
+            "duration": 1000,
+            "settle_ms": 1500
+          },
+          {
+            "click": ".modal .o_field_widget[name=submit_after_import] input",
+            "duration": 900
+          },
+          {
+            "click": ".modal button[name=action_check]",
+            "wait": ".modal .alert-success",
+            "highlight": ".modal .alert-success",
+            "duration": 2200
+          },
+          {
+            "click": ".modal button[name=action_import]",
+            "wait": ".o_list_view .o_data_row:has-text('Hamburg customer visit')",
+            "highlight": ".o_list_view .o_data_row:has-text('Hamburg customer visit')",
+            "duration": 2000
+          },
+          {
+            "click": ".o_list_view .o_data_row:has-text('Hamburg customer visit') .o_data_cell",
+            "wait": ".o_form_view .o_field_widget[name=expense_ids] .o_data_row",
+            "highlight": ".o_statusbar_status",
+            "duration": 2400
+          }
+        ]
+      },
+      "_shows": "Primary workflow, one loop: Import Spreadsheet from the expense list, a file with problems is refused with every problem listed, the corrected file is checked clean, imported with Submit after Import, two batches (one per Group value) appear, the Hamburg batch opens In Progress with its submitted expenses",
+      "make_gif": {
+        "seconds": 2.5
+      }
+    }
+  ]
+}

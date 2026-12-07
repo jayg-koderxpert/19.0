@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_advance_allocation" model="ir.sequence">
+            <field name="name">Expense Advance Allocation</field>
+            <field name="code">hr.expense.advance.allocation</field>
+            <field name="prefix">ALLOC/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

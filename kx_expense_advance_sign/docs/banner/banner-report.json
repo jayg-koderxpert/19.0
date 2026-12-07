@@ -1,0 +1,43 @@
+{
+ "gap_before_ms": 3900,
+ "gap_after_ms": 800,
+ "trimmed_frames": [
+  85,
+  86,
+  100
+ ],
+ "total_ms": 29150,
+ "frames": 403,
+ "seconds": 19.9,
+ "edited_frames": 224,
+ "spliced_frames": 179,
+ "mb": 6.89,
+ "colours": 256,
+ "lossy": 16,
+ "worst_frame": 85,
+ "worst_max_error": 24,
+ "worst_mean_error": 2.65721,
+ "max_error_histogram": {
+  "0": 179,
+  "15": 3,
+  "16": 2,
+  "17": 1,
+  "18": 51,
+  "20": 9,
+  "21": 30,
+  "22": 125,
+  "24": 3
+ },
+ "cross_epoch_patches": 43,
+ "logo_source": "logo.png (single block - used as is)",
+ "feature_titles": [
+  "Signed acknowledgement",
+  "Pay waits for the signature",
+  "Settle-by dates and reminders",
+  "One open advance",
+  "Advance allocations",
+  "Team approvers and to-dos",
+  "Expenses cleared in the ledger",
+  "Close with cash or salary"
+ ]
+}

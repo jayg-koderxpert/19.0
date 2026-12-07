@@ -1,0 +1,313 @@
+{
+ "module": {
+  "kx": "kx_equipment_request",
+  "vendor": "hr_it_operations",
+  "vendor_series_resolved": "8.0-era code hand-patched to load on 17.0 (manifest version '8.7.1' names no series)",
+  "reviewer": "Claude (HR batch, stage 3 agent) for Nikunj L, KoderXpert",
+  "date": "2026-10-14"
+ },
+ "summary": "The vendor module (Probuse 'Equipment Request & IT Operations', manifest version 8.7.1, 'Other proprietary', depends stock + hr_expense) lets an employee raise one request flagged hardware or software with a list of products, passes it through a department approval and then an HR approval, after which a stock user creates an internal transfer for the products; separately, HR can generate expense lines for 'damage' on the employee's behalf, and a PDF prints the request. Its transitions are guarded only by hidden buttons, every internal user gets full rights on the request and read access to all stock transfers, and several steps no longer work on 17.0 (an employee rule on a field nothing fills, old-API tracking). KX keeps only the problem - an employee asks for equipment and someone approves and hands it over - and rebuilds it as a request-and-handover layer in front of Odoo 19's own equipment register (hr_maintenance): one approval by the reporting manager (derived through hr.employee.public, switchable per company) with officers as fallback and no self-approval for anyone; lines of three kinds fulfilled differently - a specific free unit from the core register assigned through core's own assignment fields (live free-unit check, serial search, warranty / open-repair warning), stock items issued on one confirmed, company-correct internal transfer with backorder and cancel handling, access marked provided; replacement of a held unit (damaged -> core corrective maintenance request, lost -> archived, upgrade -> back to the pool); receipt confirmation and a handover form with signature lines; handover to-dos routed to the category's responsible technician; a per-company policy record the module administrator edits without Settings rights; 'Log Repair Expense' on the core maintenance request pre-filling a normal core expense; and an analysis view. The two modules share no model, field, method, class, XML id, file path, comment, asset or CSV label (G3, G4, G6, G7 pass). The scan flags one two-word string, 'Equipment Requests' - the plain name of the object and the module's own title - and one file pair, security/security.xml against the vendor's security file, whose overlap is ir.rule XML grammar that 82 of 102 unrelated Odoo 19 core rule files match at least as closely (review/g8_core_control.txt). Structural similarity to the vendor is lower than to two of the four unrelated core baselines (G9 lift 0.81). Scan verdict: BLOCKED on G5 and G8. Reviewer reading: REVIEW (justified) - section 8 explains both; nothing was renamed or resplit to move a number.",
+ "process": {
+  "source_opened": "2026-10-14",
+  "source_opened_note": "read once by the stage 1 (extract) agent for dev_docs/kx_equipment_request/spec.md, SECURITY_NOTES.md and ENHANCEMENT_IDEAS.md (Phase 0 + 1 only)",
+  "source_closed": "2026-10-14",
+  "source_closed_note": "closed after the three documents were written. The stage 2 (build + test) agent was a separate session that never opened, listed or grepped the vendor directory (MIGRATION_RUN_LOG.md, stage 2 entry) and built from the three documents only. The vendor directory was reopened only by this stage 3 agent, for this scan and the parity rows below, after the build was frozen; no module code was changed after the scan (stage 3 touched only README.md, review/, docs/banner/ and static/description/).",
+  "spec_files": [
+   "dev_docs/kx_equipment_request/spec.md",
+   "dev_docs/kx_equipment_request/SECURITY_NOTES.md",
+   "dev_docs/kx_equipment_request/ENHANCEMENT_IDEAS.md"
+  ],
+  "notes": "Vendor series: the manifest key is '8.7.1', which the scan reads as '8.7' because it names no Odoo series. Resolved from evidence (spec.md section 0): a stale __openerp__.py beside the manifest (OpenERP era), decimal_precision imports (gone after 13.0), @api.one / @api.multi decorators (removed in 13.0), a name_get override (not called from 17.0), attrs= and <tree> in the views, a div.oe_chatter, while visibility uses 17.0 inline invisible= expressions. Conclusion: 8.0-era code hand-patched to load on 17.0, matching the folder it came from ('17 new just code'). The batch table proposed kx_it_operations - the vendor's technical name with the prefix swapped - and stage 1 rejected it for kx_equipment_request before anything was built (spec.md, 'Name'). The scan was re-run after the listing assets, logo and banner were added (result unchanged), and a SHA-256 comparison of every file in both trees (including the vendor's description page, backup files and the KX images) found 0 identical files."
+ },
+ "version_migration": [
+  {
+   "area": "Where equipment lives",
+   "before": "no equipment register: 'equipment' is a product on a transfer; core maintenance was not a dependency",
+   "after": "units come from the core register (maintenance.equipment) and are assigned through hr_maintenance's own fields equipment_assign_to / employee_id / assign_date (models/equipment_request_line.py:363-404)",
+   "reason": "in 19.0 the equipment register and its employee assignment are core (hr_maintenance auto-installs with hr + maintenance); rebuilding a parallel register would duplicate it"
+  },
+  {
+   "area": "Storable products and units",
+   "before": "product type 'product', purchase unit / UoM category defaults",
+   "after": "stock lines require is_storable products; the unit defaults from uom_id (models/equipment_request_line.py:114-118, 207-229)",
+   "reason": "19.0 dropped the 'product' type (is_storable on consumables) and UoM categories / uom_po_id"
+  },
+  {
+   "area": "Stock moves",
+   "before": "moves created with a name and left in draft",
+   "after": "moves without a name on one picking, then action_confirm (models/equipment_request.py:517-548)",
+   "reason": "stock.move.name is no longer required in 19.0; the picking API confirms explicitly"
+  },
+  {
+   "area": "Expense fields",
+   "before": "unit price used as the total, 17.0-era states",
+   "after": "the module never writes amounts or states; it pre-fills a draft through the form context (models/maintenance_request.py:33-60)",
+   "reason": "19.0 hr.expense uses price_unit / quantity / total_amount_currency and approval_state"
+  },
+  {
+   "area": "Employee data",
+   "before": "an employee code field and the work address as transfer partner",
+   "after": "work_contact_id as partner; department from the employee (stored on hr.version in 19.0); reporting line read through hr.employee.public (models/hr_employee.py:24-38)",
+   "reason": "19.0 has no address_home_id, keeps department/job on hr.version and restricts hr.employee details to HR"
+  },
+  {
+   "area": "Groups",
+   "before": "res.groups with category_id",
+   "after": "res.groups.privilege + groups with privilege_id, user_ids (security/security.xml:3-24)",
+   "reason": "19.0 group shape"
+  },
+  {
+   "area": "Views, display name, report",
+   "before": "<tree>, attrs=, div.oe_chatter, name_get, view_mode tree,form, report under <openerp> with the container inside the layout",
+   "after": "<list>, inline invisible/readonly, <chatter/>, _compute_display_name, list,kanban,form, ir.actions.report with web.html_container around web.external_layout (report/handover_report.xml)",
+   "reason": "18.0+ view grammar; name_get removed in 17.0"
+  },
+  {
+   "area": "create / defaults",
+   "before": "single-record create, employee default searched with limit 1 and no company",
+   "after": "@api.model_create_multi with a sequence (models/equipment_request.py:239-260), callable date default, employee default from the current company",
+   "reason": "batch create is the 19.0 API"
+  }
+ ],
+ "version_migration_notes": {
+  "vendor_era_none": "The vendor code carries pre-19.0 patterns the scan flags (name_get, 13 @api.one/@api.multi, 4 decimal_precision uses in models/hr_it_operations.py; attrs=, <tree>, tree view modes and div.oe_chatter in views/hr_it_operations.xml). The KX module has 0 vendor-era hits (G10). Every row in the table above is forced by 19.0 and is not claimed as a KX improvement."
+ },
+ "parity": [
+  {
+   "capability": "Employee raises an equipment request",
+   "vendor": "yes; one request typed hardware or software with product lines",
+   "kx": "yes; each line has its own kind (register equipment / stock item / access or software), reason and Needed By date required at submit",
+   "status": "improved",
+   "note": "E3, S3"
+  },
+  {
+   "capability": "Approval",
+   "vendor": "department approval then HR approval, both only hidden buttons",
+   "kx": "one approval by the reporting manager (employee manager, else department manager) or an officer; never the requester; checked on the server; the policy can switch approval off per company",
+   "status": "improved",
+   "note": "E1, E7, E11, S2, S4"
+  },
+  {
+   "capability": "Refuse / reject",
+   "vendor": "two look-alike states, no reason asked",
+   "kx": "one Refused state with a mandatory reason posted on the request; Reset to Draft clears the decision trail",
+   "status": "improved",
+   "note": "E13, S16"
+  },
+  {
+   "capability": "Issue items from stock",
+   "vendor": "a stock user creates an internal transfer (draft, any company's operation type)",
+   "kx": "one confirmed internal transfer with the policy's company-correct operation type and locations, partner = employee's work contact; lines fulfilled from the quantity moved; backorder and cancellation handled; needs Inventory User",
+   "status": "improved",
+   "note": "E5, S6-S9"
+  },
+  {
+   "capability": "Damage handling",
+   "vendor": "HR generates expense lines for damage on the employee's behalf",
+   "kx": "a line can replace a held unit as damaged (core corrective maintenance request raised), lost (archived after confirmation) or upgrade (back to the pool); repair costs logged by the employee through a pre-filled normal expense from the maintenance request",
+   "status": "improved",
+   "note": "E4, E10, S10"
+  },
+  {
+   "capability": "Printed document",
+   "vendor": "PDF of the request with audit dates",
+   "kx": "handover form: items handed over with model and serial, items taken back, receipt stamp, signature lines",
+   "status": "improved",
+   "note": "E6, S17"
+  },
+  {
+   "capability": "Separate top-level menu",
+   "vendor": "its own 'Equipments' menu tree with one list per approval stage",
+   "kx": "not built: menus sit inside the core Maintenance app next to the equipment register",
+   "status": "dropped",
+   "note": "spec section 5"
+  },
+  {
+   "capability": "Second (HR) approval stage",
+   "vendor": "yes",
+   "kx": "not built: one decision by the reporting line, with officers as fallback",
+   "status": "dropped",
+   "note": "no customer workflow needed two sign-offs for a mouse; the policy toggle covers the opposite case"
+  },
+  {
+   "capability": "Expenses created by HR for the employee",
+   "vendor": "yes, without receipt or state check",
+   "kx": "not built: the module never creates expenses; core expense approval does its job",
+   "status": "dropped",
+   "note": "S10, spec section 10"
+  },
+  {
+   "capability": "Portal mixin on the request",
+   "vendor": "inherited, unused",
+   "kx": "not built",
+   "status": "dropped",
+   "note": "S19"
+  },
+  {
+   "capability": "Assign a specific register unit (serial, model) to the employee",
+   "vendor": "no",
+   "kx": "yes, through core assignment fields, with live free-unit check, serial search and warranty / open-repair warning",
+   "status": "new",
+   "note": "E2, E19"
+  },
+  {
+   "capability": "Receipt confirmation, handover to-dos, availability hint, per-company policy, analysis, employee / equipment / transfer links",
+   "vendor": "no",
+   "kx": "yes",
+   "status": "new",
+   "note": "E6, E8, E9, E11, E12"
+  }
+ ],
+ "enhancements": [
+  {
+   "title": "Rights checked on the server for every step, no self-approval",
+   "detail": "Submit, approve, refuse, fulfil, cancel, reset and confirm receipt each check the caller in Python; the requester (as employee or creator) can never decide, whatever their group; workflow and decision fields cannot be written directly (fixes S1-S4).",
+   "evidence": "models/equipment_request.py:199-237 (_is_requester, _may_decide, _may_cancel, _check_officer), 262-293 (write guard, unlink rule), 357-369 (_check_decider); tests/test_access.py (9), tests/test_request_workflow.py test_nobody_approves_their_own_request, test_workflow_fields_are_not_editable"
+  },
+  {
+   "title": "Stock issue that is company-correct and confirmed",
+   "detail": "One internal transfer per request from the company's policy (operation type, source, 'Issued to employees' destination created once), confirmed, partner = employee's work contact; lines follow the quantity actually moved, backorders keep the request open, cancellation returns lines to Pending (fixes S6-S9).",
+   "evidence": "models/equipment_request.py:517-573 (action_issue_stock, _sync_delivery); models/stock_move.py:11-32; models/equipment_request_policy.py:81-132; tests/test_stock_issue.py (9)"
+  },
+  {
+   "title": "Replacement instead of a damage flag",
+   "detail": "A line can name a unit the employee holds and why it is replaced; on handover the old unit is unassigned and, by reason, sent to repair through a core corrective maintenance request, archived after confirmation, or returned to the pool.",
+   "evidence": "models/equipment_request_line.py:231-242 (_check_replaced_unit_held), 363-439 (_assign_unit, _take_back); tests/test_handover.py test_replacing_a_damaged_unit_raises_a_repair, test_replacing_a_lost_unit_archives_it_after_confirmation, test_upgrade_returns_the_old_unit_to_the_pool"
+  },
+  {
+   "title": "Repair expenses through core expense approval",
+   "detail": "'Log Repair Expense' on a maintenance request opens a normal expense pre-filled with the employee, description and link; totals on the request and the equipment follow the reader's expense rights (fixes S10).",
+   "evidence": "models/maintenance_request.py:19-67; models/maintenance_equipment.py:27-46; models/hr_expense.py; tests/test_repair_expense.py"
+  },
+  {
+   "title": "Mandatory reasons and partial completion",
+   "detail": "Refusal and Not Provided ask for a reason posted on the request; a request completes when every line is Fulfilled or Not Provided (fixes S16; E13, E14).",
+   "evidence": "wizard/request_refuse_wizard.py, wizard/line_outcome_wizard.py; models/equipment_request.py:415-431; models/equipment_request_line.py:336-361"
+  }
+ ],
+ "new_features": [
+  {
+   "title": "Fulfil from the core equipment register",
+   "detail": "The Hand Over dialog offers only free units of the line's category in the request's company, finds them by name or serial, shows model / serial / location and warns about expired warranty or open repairs; the assignment is re-checked against the live register.",
+   "evidence": "wizard/unit_assign_wizard.py:33-57; models/equipment_request_line.py:180-190 (_free_unit_domain), 363-404; tests/test_handover.py test_unit_is_assigned_through_core_fields, test_only_free_units_of_the_category"
+  },
+  {
+   "title": "Receipt confirmation and handover form",
+   "detail": "The employee (or an officer on behalf of an employee without login) confirms receipt; the handover form lists items with snapshots of name, model and serial at handover, items taken back and signature lines.",
+   "evidence": "models/equipment_request.py:481-511; report/handover_report.xml; tests/test_handover.py test_receipt_on_behalf_of_an_employee_without_login, test_handover_form_lists_given_and_returned_items"
+  },
+  {
+   "title": "Reporting-line approver and routed handover to-dos",
+   "detail": "The approver is derived from the employee's manager, else the department manager, read through hr.employee.public and stored for record rules; after approval one to-do goes to each category responsible, else the policy's default IT contact.",
+   "evidence": "models/hr_employee.py:24-38; models/equipment_request.py:123-127, 381-399; tests/test_request_workflow.py test_manager_approves_and_handover_todos_are_routed"
+  },
+  {
+   "title": "Per-company policy without Settings rights",
+   "detail": "Manager approval on/off, stock operation type and locations, default IT contact, on a record the module administrator edits.",
+   "evidence": "models/equipment_request_policy.py; views/equipment_request_policy_views.xml; tests/test_request_workflow.py test_policy_is_for_administrators_without_settings_rights"
+  },
+  {
+   "title": "Availability hint and analysis",
+   "detail": "Each line shows free register units or on-hand quantity; officers get a pivot/graph of items by department, type, category, month and days to deliver.",
+   "evidence": "models/equipment_request_line.py:156-178; views/equipment_request_line_views.xml (analysis views)"
+  }
+ ],
+ "residual_similarity": [
+  {
+   "item": "G5: the string 'Equipment Requests'",
+   "why_unavoidable": "The plain English name of the object, and the first two words of the module's own title 'Equipment Requests and Handover'. KX uses it as the privilege (group section) name, the list and search view titles and the action names; the vendor uses it as its model description and in its action names. Neither Odoo core nor the vendor owns the phrase, and no other string of either module is shared (G5 counts 1: the vendor's menus, states, buttons and help texts appear nowhere in KX). Renaming the object to dodge the gate would make the product worse and is what section 8 of the skill forbids."
+  },
+  {
+   "item": "G8: security/security.xml against the vendor's security file (containment 0.386, high band)",
+   "why_unavoidable": "Both files declare groups and ir.rule records; the shared fingerprints are the record grammar (<record model=\"ir.rule\">, name, model_id, domain_force, groups eval, the global multi-company rule pattern). The content differs: KX uses the 19.0 privilege shape, an Officer/Administrator pair implying Equipment Manager, and rules on the stored approver, employee user and creator; the vendor has a department-manager group and three unrestricted (1,'=',1) rules. review/g8_core_control.txt scores the KX file against every Odoo 19 Community security file containing an ir.rule with the scanner's own tokeniser: 82 of 102 reach the high band and five unrelated core files score higher than the vendor (sms 0.587, website_event_booth 0.571, l10n_my_edi 0.553, hr_fleet 0.534, l10n_id_efaktur_coretax 0.531). The scanner itself notes the G8 control for this gate is unusable (17 unrelated-addon pairs flagged)."
+  },
+  {
+   "item": "G8 'investigate' band (0.10-0.20): KX XML views and data against the vendor's single view file",
+   "why_unavoidable": "Below the high band. Every pair matches the XML prolog, <odoo>/<record model=\"ir.ui.view\">/<field name=\"arch\" type=\"xml\"> skeleton and action boilerplate; the vendor has one 238-line view file and KX has ten view/data files, so the same skeleton pairs ten times. No view id, field name, button or label is shared (G3, G5)."
+  },
+  {
+   "item": "Shared inherited models: mail.thread, mail.activity.mixin, stock.picking, hr.expense",
+   "why_unavoidable": "Declared in spec section 9: every approvable HR document in core uses the mail mixins; stock.picking and hr.expense get a back-link to the document that produced them, which is how core links documents. KX does not inherit portal.mixin (vendor does) and adds hr.mixin, hr.employee, maintenance.equipment, maintenance.request and stock.move."
+  }
+ ],
+ "security_deltas": [
+  {
+   "issue": "S1 - every internal user has full CRUD on requests, lines and damage lines; approved requests deletable",
+   "kx": "employees write only their own Draft requests; only Draft/Cancelled deletable, enforced in Python (models/equipment_request.py:282-287); tests/test_access.py test_delete_only_drafts_and_cancelled"
+  },
+  {
+   "issue": "S2 - no transition checks its caller; self-approval over RPC",
+   "kx": "every transition checks in Python; nobody decides their own request (tests/test_request_workflow.py test_nobody_approves_their_own_request)"
+  },
+  {
+   "issue": "S3/S4 - employee rule on a never-filled, user-editable field; unrestricted rules for managers, HR and stock users",
+   "kx": "rules on the stored employee user, creator and computed approver; officers see all by group within allowed companies (security/security.xml)"
+  },
+  {
+   "issue": "S6 - read access to all stock transfers and moves for every internal user",
+   "kx": "no rights on core stock models; transfer fields carry groups=stock.group_stock_user, the count is a read-only elevated count"
+  },
+  {
+   "issue": "S7-S9 - operation type from any company, wrong partner, draft moves, empty products",
+   "kx": "policy per company with check_company, work contact as partner, picking confirmed, storable product and quantity > 0 required"
+  },
+  {
+   "issue": "S10 - expenses generated by HR without receipt, unit price as total",
+   "kx": "the module never creates expenses; Log Repair Expense pre-fills a normal core expense"
+  },
+  {
+   "issue": "S11-S20 - email-type chatter posts, dead tracking/subtypes, redeclared magic fields, wrong UoM default, multi-company employee default, duplicate states, inverted report wrapper, backup files, unused portal mixin, sudo read of an action",
+   "kx": "internal notes + field tracking, no dead subtypes or magic-field redeclarations, UoM from the product, current-company employee, one Refused state, correct report wrapper, no backup files, no portal mixin, actions via _for_xml_id"
+  }
+ ],
+ "screenshots": [
+  {
+   "key": "overview",
+   "caption": "Overview GIF: one request from Oscar Lind's Submit to his Received ribbon: Greta Holm approves, IT hands over phone PH-3002, issues the stock items on one transfer, marks the CRM licence provided and validates the transfer in Inventory, Oscar confirms receipt",
+   "before": null,
+   "before_missing_reason": "the vendor is 8.0-era code patched to 17.0 (decimal_precision, @api.one/@api.multi, attrs=) and cannot be installed on the 19.0 review server; no 17.0 instance exists on this machine",
+   "after": "../static/description/images/overview.gif",
+   "note": "eq_other / eq_other_manager / eq_it, recaptured 2026-10-16 the listing skill's way (viewport 1440x1002 at device scale 2, whole browser content area cover-cropped to 1030x717; GIF 900x626 by the skill's make_gif.py) from kx_equipment_request_test_capture (DB + filestore copy of kx_equipment_request_test, prepared by dev_docs/kx_equipment_request/scripts/prepare_capture_db.py) on port 8140, then the copy was dropped; static/description/shots.json drives the capture and images/screens/manifest.json records URL, login and SHA-256 of each file"
+  },
+  {
+   "key": "it-02-to-fulfil-form",
+   "caption": "An approved request as IT sees it: Issue Stock Items, Hand Over / Not Provided per line, availability, handover to-dos",
+   "before": null,
+   "before_missing_reason": "as above",
+   "after": "../static/description/images/screens/it-02-to-fulfil-form.png",
+   "note": "eq_it, capture copy on port 8140"
+  },
+  {
+   "key": "it-06-delivered-with-replacement",
+   "caption": "Delivered request: new laptop handed over, damaged one taken back",
+   "before": null,
+   "before_missing_reason": "as above (the vendor has no register units or replacement)",
+   "after": "../static/description/images/screens/it-06-delivered-with-replacement.png",
+   "note": "eq_it"
+  },
+  {
+   "key": "manager-01-to-approve",
+   "caption": "The reporting manager deciding a request: Approve / Refuse, no fulfilment buttons",
+   "before": null,
+   "before_missing_reason": "as above",
+   "after": "../static/description/images/screens/manager-01-to-approve.png",
+   "note": "eq_manager"
+  },
+  {
+   "key": "employee-06-handover-form",
+   "caption": "Handover form (HTML render of the PDF), with the fictional Northbeam Analytics logo set in the capture copy; no post-edit",
+   "before": null,
+   "before_missing_reason": "as above",
+   "after": "../static/description/images/screens/employee-06-handover-form.png",
+   "note": "eq_dev"
+  },
+  {
+   "key": "admin-01-policy",
+   "caption": "Equipment Request Policy edited by the module administrator without Settings rights",
+   "before": null,
+   "before_missing_reason": "as above (the vendor has no configuration)",
+   "after": "../static/description/images/screens/admin-01-policy.png",
+   "note": "eq_admin"
+  }
+ ]
+}

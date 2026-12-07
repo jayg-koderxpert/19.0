@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  kx_expense_import - original app icon.
+  A spreadsheet whose rows drop into the expense tray: one sheet becomes
+  many expenses in a single, checked import.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>Expense Import from Spreadsheets</title>
+  <rect x="4" y="4" width="120" height="120" rx="27" ry="27" fill="#16606b"/>
+  <!-- the spreadsheet -->
+  <rect x="22" y="20" width="62" height="70" rx="7" ry="7" fill="#ffffff"/>
+  <rect x="22" y="20" width="62" height="15" rx="7" ry="7" fill="#d7ebee"/>
+  <rect x="22" y="28" width="62" height="7" fill="#d7ebee"/>
+  <path d="M22 50 H84 M22 65 H84 M42 35 V90" stroke="#16606b" stroke-width="4" fill="none"/>
+  <rect x="50" y="41" width="26" height="5" rx="2.5" fill="#16606b"/>
+  <rect x="50" y="56" width="20" height="5" rx="2.5" fill="#16606b"/>
+  <rect x="50" y="71" width="24" height="5" rx="2.5" fill="#16606b"/>
+  <!-- the import badge: arrow into a tray -->
+  <circle cx="88" cy="88" r="25" fill="#f2672a" stroke="#16606b" stroke-width="5"/>
+  <path d="M88 73 V92 M79 84 L88 93 L97 84" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M76 95 V101 H100 V95" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

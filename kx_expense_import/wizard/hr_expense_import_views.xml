@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hr_expense_import_view_form" model="ir.ui.view">
+        <field name="name">hr.expense.import.form</field>
+        <field name="model">hr.expense.import</field>
+        <field name="arch" type="xml">
+            <form string="Import Expenses">
+                <field name="state" invisible="1"/>
+                <field name="blocking_reason" invisible="1"/>
+                <div class="alert alert-warning mb-3" role="alert" invisible="not blocking_reason">
+                    <field name="blocking_reason" readonly="1" class="d-inline"/>
+                </div>
+                <p class="text-muted" invisible="blocking_reason">
+                    One row per expense. Download the template for the headings and the
+                    categories you may use. The whole file is checked first: if anything is
+                    wrong, every problem is listed and nothing is created.
+                </p>
+                <group invisible="blocking_reason">
+                    <group>
+                        <field name="data_file" filename="file_name" string="Spreadsheet"
+                               required="1" options="{'accepted_file_extensions': '.xlsx,.xls,.csv'}"/>
+                        <field name="file_name" invisible="1"/>
+                        <field name="batch_title" placeholder="e.g. Trade fair Lyon, October"/>
+                        <field name="date_order"/>
+                    </group>
+                    <group>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="submit_after_import"/>
+                        <field name="allow_duplicates"/>
+                    </group>
+                </group>
+                <div name="problems" invisible="state != 'problems'">
+                    <div class="alert alert-danger" role="alert">
+                        <strong>Nothing was imported.</strong>
+                        Fix the <field name="issue_count" class="d-inline fw-bold"/> problem(s) below
+                        in the file, then upload it again.
+                    </div>
+                    <field name="issue_ids" readonly="1" nolabel="1">
+                        <list create="0" delete="0" edit="0">
+                            <field name="row_number"/>
+                            <field name="column"/>
+                            <field name="value"/>
+                            <field name="message"/>
+                        </list>
+                    </field>
+                </div>
+                <div name="summary" class="alert alert-success" role="status" invisible="state != 'ready'">
+                    <field name="summary" nolabel="1" readonly="1"/>
+                </div>
+                <footer>
+                    <button name="action_import" type="object" string="Import" class="btn-primary"
+                            invisible="blocking_reason" data-hotkey="q"/>
+                    <button name="action_check" type="object" string="Check File" class="btn-secondary"
+                            invisible="blocking_reason" data-hotkey="w"/>
+                    <button name="action_download_template" type="object" string="Download Template"
+                            class="btn-secondary" icon="fa-download" invisible="blocking_reason"/>
+                    <button string="Close" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_expense_import_action" model="ir.actions.act_window">
+        <field name="name">Import Expenses</field>
+        <field name="res_model">hr.expense.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="path">expense-import</field>
+    </record>
+
+</odoo>

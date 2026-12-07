@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="account_move_view_form_advance" model="ir.ui.view">
+        <field name="name">account.move.form.expense.advance</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='tax_cash_basis_origin_move_id']" position="after">
+                <field name="expense_advance_id" readonly="1"
+                       invisible="not expense_advance_id"
+                       groups="account.group_account_user"/>
+                <field name="advance_entry_type" readonly="1"
+                       invisible="not advance_entry_type"/>
+                <field name="advance_cleared_expense_id" readonly="1"
+                       invisible="not advance_cleared_expense_id"
+                       groups="account.group_account_user"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

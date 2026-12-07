@@ -1,0 +1,18 @@
+wrote /home/nikunj/Documents/workspace/kx_custom_v19/v19_hr_migrated/kx_expense_advance_sign/review/independence.json
+vendor : hr_expense_advance_omax  (OPL-1, 26 files, 1689 lines)  Odoo ? [unknown]
+kx     : kx_expense_advance_sign  (OPL-1, 35 files, 3989 lines)  Odoo 19.0 [declared]
+
+  G1     PASS Module technical name is kx_<feature> - directory is 'kx_expense_advance_sign'
+  G2     PASS No kx/ks fragment inside identifiers or file names - 0 leaked identifier(s)
+  G3     FAIL No non-standard identifier shared with the vendor - classes=3; methods=3; xml_fields=2
+  G4     FAIL No non-skeleton file path shared with the vendor - 3 shared path(s): data/ir_sequence_data.xml, models/hr_employee.py, models/hr_expense.py
+  G5     FAIL No user-facing string survives verbatim - 2 shared string(s)
+  G6     PASS No comment survives verbatim - 0 shared comment(s)
+  G7     PASS No asset shares a content hash with the vendor - 0 identical asset(s)
+  G8     FAIL No file pair above the verbatim near-duplicate band - 20 pair(s) >= 0.25, 60 flagged for review (unrelated-addon control: 26 - see references/plagiarism.md 12.1, this gate still has no usable control and a G8-only BLOCKED is unproven)
+  G9     PASS Structural similarity is no higher than to unrelated addons - vendor 0.247 vs control max 0.375 (lift 0.66, limit 1.60)
+  G10    PASS No vendor-era Odoo syntax survives in the kx module - 0 error-severity hit(s); 0 to verify against 19.0 source
+  G11    PASS kx manifest targets 19.0 with license and author set - version='19.0.1.0.0' license='OPL-1' author='Koderxpert Technologies Private Limited'
+
+VERDICT: BLOCKED
+Explain or fix every FAIL/REVIEW in changes.md before publishing.

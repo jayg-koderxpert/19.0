@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="advance_policy_view_list" model="ir.ui.view">
+        <field name="name">hr.expense.advance.policy.list</field>
+        <field name="model">hr.expense.advance.policy</field>
+        <field name="arch" type="xml">
+            <list string="Advance Policies">
+                <field name="company_id"/>
+                <field name="settle_days"/>
+                <field name="single_open_advance"/>
+                <field name="require_signature_before_payment"/>
+                <field name="clear_expenses"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="advance_policy_view_form" model="ir.ui.view">
+        <field name="name">hr.expense.advance.policy.form</field>
+        <field name="model">hr.expense.advance.policy</field>
+        <field name="arch" type="xml">
+            <form string="Advance Policy">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="company_id"/>
+                        <h1><field name="company_id" options="{'no_create': True, 'no_open': True}"/></h1>
+                    </div>
+                    <group>
+                        <group string="Settle-by Date and Reminders" name="deadline">
+                            <field name="settle_days"/>
+                            <field name="reminder_interval"/>
+                            <field name="remind_approver"/>
+                        </group>
+                        <group string="Open Advances" name="open">
+                            <field name="single_open_advance"/>
+                            <field name="exempt_employee_ids" widget="many2many_tags"
+                                   invisible="not single_open_advance"
+                                   options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Signed Acknowledgement" name="sign">
+                            <field name="require_signature_before_payment"/>
+                            <field name="acknowledgement_template_id"
+                                   groups="sign.group_sign_manager"
+                                   options="{'no_create': True}"/>
+                            <field name="acknowledgement_template_name"
+                                   groups="!sign.group_sign_manager"/>
+                            <field name="print_saved_signatures"/>
+                        </group>
+                        <group string="Accounting" name="accounting">
+                            <field name="clear_expenses"/>
+                            <field name="clearing_journal_id"
+                                   invisible="not clear_expenses"
+                                   required="clear_expenses"
+                                   options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="People Who Get a To-Do" name="people">
+                            <field name="accountant_user_id" widget="many2one_avatar_user"
+                                   options="{'no_create': True}"/>
+                            <field name="payroll_user_id" widget="many2one_avatar_user"
+                                   options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="advance_policy_action" model="ir.actions.act_window">
+        <field name="name">Advance Policy</field>
+        <field name="res_model">hr.expense.advance.policy</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Set how advances are controlled</p>
+            <p>One policy per company: settle-by days, reminders, the one-open-advance
+               rule, the signed acknowledgement and how expenses are cleared.</p>
+        </field>
+    </record>
+
+</odoo>

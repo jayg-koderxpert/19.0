@@ -1,0 +1,3819 @@
+{
+  "schema": "kx-independence/1",
+  "target_series": "19.0",
+  "verdict": "BLOCKED",
+  "vendor": {
+    "root": "/home/nikunj/Documents/workspace/All Modules/Mdarj-b5492e9a4f6cc4a0e31d7b09ce76f1e9bd1bb99f/17 new just code/hr_expense_advance_omax",
+    "module_dir": "hr_expense_advance_omax",
+    "manifest_file": "__manifest__.py",
+    "name": "HR Expense Advance | HR Advance Expense | Mass Advance Expense",
+    "author": "OMAX Informatics",
+    "license": "OPL-1",
+    "version": "1.0",
+    "depends": [
+      "account",
+      "hr_expense",
+      "hr",
+      "sign"
+    ],
+    "odoo_series": null,
+    "odoo_series_evidence": "not declared ('1.0'); syntax puts it below 15.0",
+    "odoo_series_confidence": "unknown",
+    "source_files": 26,
+    "source_lines": 1689,
+    "models": [
+      "adv.exp.request.reject",
+      "adv.expense.report.wizard",
+      "advance.expense",
+      "download.adv.exp.report",
+      "mass.advance.expense",
+      "mass.advance.expense.lines"
+    ],
+    "inherits": [
+      "account.move",
+      "account.move.line",
+      "hr.employee",
+      "hr.expense",
+      "hr.expense.sheet",
+      "mail.activity.mixin",
+      "mail.thread",
+      "res.config.settings"
+    ],
+    "field_count": 47,
+    "method_count": 27,
+    "version_hits": [
+      {
+        "rule": "py_create_single",
+        "file": "models/advance_expense.py",
+        "lines": [
+          80
+        ],
+        "count": 1,
+        "removed_in": null,
+        "severity": "warn",
+        "note": "override create with @api.model_create_multi and a vals_list signature"
+      },
+      {
+        "rule": "py_create_single",
+        "file": "models/hr_expense.py",
+        "lines": [
+          25
+        ],
+        "count": 1,
+        "removed_in": null,
+        "severity": "warn",
+        "note": "override create with @api.model_create_multi and a vals_list signature"
+      },
+      {
+        "rule": "qweb_t_esc",
+        "file": "report/advance_expense_voucher_report.xml",
+        "lines": [
+          133,
+          149
+        ],
+        "count": 2,
+        "removed_in": "15.0",
+        "severity": "warn",
+        "note": "t-esc is deprecated in favour of t-out"
+      },
+      {
+        "rule": "xml_tree_tag",
+        "file": "views/advance_expense.xml",
+        "lines": [
+          8
+        ],
+        "count": 1,
+        "removed_in": "18.0",
+        "severity": "error",
+        "note": "the list view root tag is <list> from 18.0; <tree> is the vendor era"
+      },
+      {
+        "rule": "xml_view_mode_tree",
+        "file": "views/advance_expense.xml",
+        "lines": [
+          163
+        ],
+        "count": 1,
+        "removed_in": "18.0",
+        "severity": "error",
+        "note": "view_mode should read list,form on 18.0+"
+      },
+      {
+        "rule": "xml_chatter_div",
+        "file": "views/advance_expense.xml",
+        "lines": [
+          124
+        ],
+        "count": 1,
+        "removed_in": "18.0",
+        "severity": "error",
+        "note": "the chatter is the <chatter/> tag from 18.0, not a div.oe_chatter"
+      },
+      {
+        "rule": "xml_tree_tag",
+        "file": "wizard/mass_advance_expense.xml",
+        "lines": [
+          10
+        ],
+        "count": 1,
+        "removed_in": "18.0",
+        "severity": "error",
+        "note": "the list view root tag is <list> from 18.0; <tree> is the vendor era"
+      }
+    ],
+    "security_counts": {
+      "sudo": 6,
+      "t_raw": 0,
+      "raw_sql_format": 0,
+      "hardcoded_secret": 0,
+      "bare_except": 0
+    }
+  },
+  "kx": {
+    "root": "/home/nikunj/Documents/workspace/kx_custom_v19/v19_hr_migrated/kx_expense_advance_sign",
+    "module_dir": "kx_expense_advance_sign",
+    "manifest_file": "__manifest__.py",
+    "name": "Expense Advance Control & E-Signature",
+    "author": "Koderxpert Technologies Private Limited",
+    "license": "OPL-1",
+    "version": "19.0.1.0.0",
+    "depends": [
+      "kx_expense_advance",
+      "sign",
+      "mail"
+    ],
+    "odoo_series": "19.0",
+    "odoo_series_evidence": "manifest version key '19.0.1.0.0'",
+    "odoo_series_confidence": "declared",
+    "source_files": 35,
+    "source_lines": 3989,
+    "models": [
+      "hr.expense.advance.allocation",
+      "hr.expense.advance.allocation.line",
+      "hr.expense.advance.close",
+      "hr.expense.advance.policy"
+    ],
+    "inherits": [
+      "account.move",
+      "hr.employee",
+      "hr.expense",
+      "hr.expense.advance",
+      "hr.mixin",
+      "mail.thread"
+    ],
+    "field_count": 60,
+    "method_count": 161,
+    "version_hits": [],
+    "security_counts": {
+      "sudo": 51,
+      "t_raw": 0,
+      "raw_sql_format": 0,
+      "hardcoded_secret": 0,
+      "bare_except": 0
+    }
+  },
+  "version_skew": {
+    "vendor_series": null,
+    "kx_series": "19.0",
+    "skew": true,
+    "vendor_evidence": "not declared ('1.0'); syntax puts it below 15.0",
+    "vendor_era_hits": [
+      {
+        "rule": "py_create_single",
+        "file": "models/advance_expense.py",
+        "lines": [
+          80
+        ],
+        "count": 1,
+        "removed_in": null,
+        "severity": "warn",
+        "note": "override create with @api.model_create_multi and a vals_list signature"
+      },
+      {
+        "rule": "py_create_single",
+        "file": "models/hr_expense.py",
+        "lines": [
+          25
+        ],
+        "count": 1,
+        "removed_in": null,
+        "severity": "warn",
+        "note": "override create with @api.model_create_multi and a vals_list signature"
+      },
+      {
+        "rule": "qweb_t_esc",
+        "file": "report/advance_expense_voucher_report.xml",
+        "lines": [
+          133,
+          149
+        ],
+        "count": 2,
+        "removed_in": "15.0",
+        "severity": "warn",
+        "note": "t-esc is deprecated in favour of t-out"
+      },
+      {
+        "rule": "xml_tree_tag",
+        "file": "views/advance_expense.xml",
+        "lines": [
+          8
+        ],
+        "count": 1,
+        "removed_in": "18.0",
+        "severity": "error",
+        "note": "the list view root tag is <list> from 18.0; <tree> is the vendor era"
+      },
+      {
+        "rule": "xml_view_mode_tree",
+        "file": "views/advance_expense.xml",
+        "lines": [
+          163
+        ],
+        "count": 1,
+        "removed_in": "18.0",
+        "severity": "error",
+        "note": "view_mode should read list,form on 18.0+"
+      },
+      {
+        "rule": "xml_chatter_div",
+        "file": "views/advance_expense.xml",
+        "lines": [
+          124
+        ],
+        "count": 1,
+        "removed_in": "18.0",
+        "severity": "error",
+        "note": "the chatter is the <chatter/> tag from 18.0, not a div.oe_chatter"
+      },
+      {
+        "rule": "xml_tree_tag",
+        "file": "wizard/mass_advance_expense.xml",
+        "lines": [
+          10
+        ],
+        "count": 1,
+        "removed_in": "18.0",
+        "severity": "error",
+        "note": "the list view root tag is <list> from 18.0; <tree> is the vendor era"
+      }
+    ],
+    "kx_era_errors": [],
+    "kx_era_verify": []
+  },
+  "identifier_overlap": {
+    "models": [],
+    "fields": [],
+    "methods": [
+      "action_approve",
+      "action_pay",
+      "action_submit"
+    ],
+    "classes": [
+      "AccountMove",
+      "HrEmployee",
+      "HrExpense"
+    ],
+    "xml_ids": [],
+    "templates": [],
+    "xml_fields": [
+      "padding",
+      "prefix"
+    ],
+    "csv_ids": [],
+    "selectors": [],
+    "field_defs": []
+  },
+  "inherited_models_shared": [
+    "account.move",
+    "hr.employee",
+    "hr.expense",
+    "mail.thread"
+  ],
+  "file_path_overlap": [
+    "data/ir_sequence_data.xml",
+    "models/hr_employee.py",
+    "models/hr_expense.py"
+  ],
+  "string_overlap": [
+    "[('can_be_expensed', '=', true)]",
+    "submitted by"
+  ],
+  "string_overlap_count": 2,
+  "comment_overlap": [],
+  "comment_overlap_count": 0,
+  "csv_label_overlap": [],
+  "asset_hash_overlap": [],
+  "near_duplicates": {
+    "verbatim": [
+      {
+        "kind": "verbatim",
+        "kx_file": "views/hr_employee_views.xml",
+        "vendor_file": "views/hr_employee.xml",
+        "containment": 0.491,
+        "jaccard": 0.281,
+        "band": "high",
+        "kx_lines": [
+          [
+            1,
+            11
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            8
+          ],
+          [
+            12,
+            13
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "data/ir_sequence_data.xml",
+        "vendor_file": "data/ir_sequence_data.xml",
+        "containment": 0.489,
+        "jaccard": 0.289,
+        "band": "high",
+        "kx_lines": [
+          [
+            1,
+            10
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            11
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "data/ir_cron_data.xml",
+        "vendor_file": "data/advance_expense_cron.xml",
+        "containment": 0.456,
+        "jaccard": 0.279,
+        "band": "high",
+        "kx_lines": [
+          [
+            1,
+            12
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            12
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/account_move_views.xml",
+        "vendor_file": "views/account_move.xml",
+        "containment": 0.42,
+        "jaccard": 0.25,
+        "band": "high",
+        "kx_lines": [
+          [
+            1,
+            9
+          ],
+          [
+            17,
+            18
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            11
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/hr_employee_views.xml",
+        "vendor_file": "views/res_config_settings.xml",
+        "containment": 0.418,
+        "jaccard": 0.184,
+        "band": "high",
+        "kx_lines": [
+          [
+            1,
+            12
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            15,
+            17
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/hr_expense_views.xml",
+        "vendor_file": "views/hr_expense.xml",
+        "containment": 0.415,
+        "jaccard": 0.175,
+        "band": "high",
+        "kx_lines": [
+          [
+            1,
+            9
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            8
+          ],
+          [
+            13,
+            13
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/hr_employee_views.xml",
+        "vendor_file": "views/account_move.xml",
+        "containment": 0.345,
+        "jaccard": 0.181,
+        "band": "high",
+        "kx_lines": [
+          [
+            1,
+            11
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            11
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/hr_employee_views.xml",
+        "vendor_file": "views/hr_expense.xml",
+        "containment": 0.345,
+        "jaccard": 0.145,
+        "band": "high",
+        "kx_lines": [
+          [
+            1,
+            11
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            8
+          ],
+          [
+            17,
+            18
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/hr_expense_views.xml",
+        "vendor_file": "views/res_config_settings.xml",
+        "containment": 0.34,
+        "jaccard": 0.141,
+        "band": "high",
+        "kx_lines": [
+          [
+            1,
+            8
+          ],
+          [
+            14,
+            14
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            17,
+            17
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/hr_expense_views.xml",
+        "vendor_file": "views/account_move.xml",
+        "containment": 0.321,
+        "jaccard": 0.162,
+        "band": "high",
+        "kx_lines": [
+          [
+            1,
+            9
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            9
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/expense_advance_views.xml",
+        "vendor_file": "views/account_move.xml",
+        "containment": 0.319,
+        "jaccard": 0.036,
+        "band": "high",
+        "kx_lines": [
+          [
+            1,
+            8
+          ],
+          [
+            47,
+            47
+          ],
+          [
+            86,
+            87
+          ],
+          [
+            91,
+            95
+          ],
+          [
+            99,
+            99
+          ],
+          [
+            105,
+            106
+          ],
+          [
+            110,
+            114
+          ],
+          [
+            132,
+            133
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            11
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/expense_advance_views.xml",
+        "vendor_file": "views/hr_employee.xml",
+        "containment": 0.309,
+        "jaccard": 0.035,
+        "band": "high",
+        "kx_lines": [
+          [
+            1,
+            8
+          ],
+          [
+            63,
+            63
+          ],
+          [
+            86,
+            87
+          ],
+          [
+            91,
+            95
+          ],
+          [
+            105,
+            106
+          ],
+          [
+            110,
+            115
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            132,
+            133
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            13
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/account_move_views.xml",
+        "vendor_file": "views/res_config_settings.xml",
+        "containment": 0.303,
+        "jaccard": 0.158,
+        "band": "high",
+        "kx_lines": [
+          [
+            1,
+            8
+          ],
+          [
+            17,
+            19
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            15,
+            17
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/hr_expense_views.xml",
+        "vendor_file": "views/hr_employee.xml",
+        "containment": 0.302,
+        "jaccard": 0.152,
+        "band": "high",
+        "kx_lines": [
+          [
+            1,
+            8
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            8
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/account_move_views.xml",
+        "vendor_file": "views/hr_employee.xml",
+        "containment": 0.279,
+        "jaccard": 0.152,
+        "band": "high",
+        "kx_lines": [
+          [
+            1,
+            8
+          ],
+          [
+            17,
+            18
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            8
+          ],
+          [
+            12,
+            13
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/account_move_views.xml",
+        "vendor_file": "views/hr_expense.xml",
+        "containment": 0.276,
+        "jaccard": 0.14,
+        "band": "high",
+        "kx_lines": [
+          [
+            1,
+            9
+          ],
+          [
+            17,
+            18
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            8
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            17,
+            18
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/expense_advance_views.xml",
+        "vendor_file": "views/hr_expense.xml",
+        "containment": 0.274,
+        "jaccard": 0.041,
+        "band": "high",
+        "kx_lines": [
+          [
+            1,
+            15
+          ],
+          [
+            21,
+            22
+          ],
+          [
+            41,
+            47
+          ],
+          [
+            61,
+            62
+          ],
+          [
+            86,
+            87
+          ],
+          [
+            91,
+            99
+          ],
+          [
+            105,
+            106
+          ],
+          [
+            110,
+            114
+          ],
+          [
+            126,
+            127
+          ],
+          [
+            132,
+            133
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            18
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/expense_advance_views.xml",
+        "vendor_file": "views/res_config_settings.xml",
+        "containment": 0.269,
+        "jaccard": 0.04,
+        "band": "high",
+        "kx_lines": [
+          [
+            1,
+            8
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            63,
+            63
+          ],
+          [
+            86,
+            87
+          ],
+          [
+            91,
+            95
+          ],
+          [
+            105,
+            106
+          ],
+          [
+            110,
+            115
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            132,
+            133
+          ],
+          [
+            146,
+            146
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            8
+          ],
+          [
+            12,
+            17
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/hr_expense_views.xml",
+        "vendor_file": "wizard/adv_exp_reject_view.xml",
+        "containment": 0.264,
+        "jaccard": 0.091,
+        "band": "high",
+        "kx_lines": [
+          [
+            1,
+            8
+          ],
+          [
+            14,
+            14
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            25,
+            25
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/hr_expense_views.xml",
+        "vendor_file": "wizard/adv_exp_report_view.xml",
+        "containment": 0.264,
+        "jaccard": 0.067,
+        "band": "high",
+        "kx_lines": [
+          [
+            1,
+            8
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            21,
+            24
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/hr_employee_views.xml",
+        "vendor_file": "wizard/adv_exp_reject_view.xml",
+        "containment": 0.236,
+        "jaccard": 0.083,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            8
+          ],
+          [
+            12,
+            12
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            25,
+            25
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/hr_employee_views.xml",
+        "vendor_file": "wizard/adv_exp_report_view.xml",
+        "containment": 0.236,
+        "jaccard": 0.061,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            8
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            21,
+            24
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/advance_allocation_views.xml",
+        "vendor_file": "wizard/adv_exp_reject_view.xml",
+        "containment": 0.235,
+        "jaccard": 0.042,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            23,
+            29
+          ],
+          [
+            115,
+            122
+          ],
+          [
+            136,
+            141
+          ],
+          [
+            151,
+            151
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            16,
+            25
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "data/advance_policy_data.xml",
+        "vendor_file": "data/ir_sequence_data.xml",
+        "containment": 0.231,
+        "jaccard": 0.108,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            10,
+            11
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "data/advance_policy_data.xml",
+        "vendor_file": "report/report_menu.xml",
+        "containment": 0.231,
+        "jaccard": 0.122,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            10,
+            11
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/advance_policy_views.xml",
+        "vendor_file": "wizard/adv_exp_reject_view.xml",
+        "containment": 0.226,
+        "jaccard": 0.078,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            15,
+            21
+          ],
+          [
+            68,
+            74
+          ],
+          [
+            80,
+            80
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            16,
+            25
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/hr_expense_views.xml",
+        "vendor_file": "views/advance_expense.xml",
+        "containment": 0.226,
+        "jaccard": 0.017,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            8
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            133,
+            136
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/hr_expense_views.xml",
+        "vendor_file": "wizard/mass_advance_expense.xml",
+        "containment": 0.226,
+        "jaccard": 0.062,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            8
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            7
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/hr_employee_views.xml",
+        "vendor_file": "views/advance_expense.xml",
+        "containment": 0.218,
+        "jaccard": 0.017,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            8
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            133,
+            136
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/hr_employee_views.xml",
+        "vendor_file": "wizard/mass_advance_expense.xml",
+        "containment": 0.218,
+        "jaccard": 0.062,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            8
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            7
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "wizard/advance_close_wizard_views.xml",
+        "vendor_file": "views/advance_expense.xml",
+        "containment": 0.213,
+        "jaccard": 0.04,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            13,
+            19
+          ],
+          [
+            23,
+            25
+          ],
+          [
+            29,
+            29
+          ],
+          [
+            33,
+            33
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            24,
+            33
+          ],
+          [
+            40,
+            43
+          ],
+          [
+            67,
+            71
+          ],
+          [
+            76,
+            83
+          ],
+          [
+            97,
+            100
+          ],
+          [
+            107,
+            114
+          ],
+          [
+            118,
+            118
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            133,
+            136
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "data/ir_cron_data.xml",
+        "vendor_file": "data/ir_sequence_data.xml",
+        "containment": 0.208,
+        "jaccard": 0.095,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            10,
+            11
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "data/mail_activity_type_data.xml",
+        "vendor_file": "data/ir_sequence_data.xml",
+        "containment": 0.208,
+        "jaccard": 0.077,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            4
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            18,
+            18
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            29,
+            31
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            9,
+            11
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "data/advance_policy_data.xml",
+        "vendor_file": "views/account_move.xml",
+        "containment": 0.205,
+        "jaccard": 0.08,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            12,
+            13
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "data/advance_policy_data.xml",
+        "vendor_file": "views/hr_employee.xml",
+        "containment": 0.205,
+        "jaccard": 0.081,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            14,
+            15
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "data/advance_policy_data.xml",
+        "vendor_file": "views/hr_expense.xml",
+        "containment": 0.205,
+        "jaccard": 0.063,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            19,
+            20
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "data/ir_cron_data.xml",
+        "vendor_file": "report/report_menu.xml",
+        "containment": 0.205,
+        "jaccard": 0.083,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            10,
+            11
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/advance_allocation_views.xml",
+        "vendor_file": "wizard/mass_advance_expense.xml",
+        "containment": 0.205,
+        "jaccard": 0.046,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            23,
+            29
+          ],
+          [
+            55,
+            55
+          ],
+          [
+            62,
+            62
+          ],
+          [
+            85,
+            88
+          ],
+          [
+            96,
+            96
+          ],
+          [
+            102,
+            103
+          ],
+          [
+            115,
+            122
+          ],
+          [
+            133,
+            141
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            12
+          ],
+          [
+            17,
+            22
+          ],
+          [
+            30,
+            36
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/advance_allocation_views.xml",
+        "vendor_file": "views/hr_employee.xml",
+        "containment": 0.191,
+        "jaccard": 0.021,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            26,
+            29
+          ],
+          [
+            119,
+            122
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            8
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/expense_advance_views.xml",
+        "vendor_file": "wizard/adv_exp_reject_view.xml",
+        "containment": 0.191,
+        "jaccard": 0.034,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            8
+          ],
+          [
+            88,
+            95
+          ],
+          [
+            107,
+            114
+          ],
+          [
+            134,
+            139
+          ],
+          [
+            146,
+            146
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            17,
+            25
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "wizard/advance_close_wizard_views.xml",
+        "vendor_file": "wizard/adv_exp_reject_view.xml",
+        "containment": 0.191,
+        "jaccard": 0.094,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            26,
+            27
+          ],
+          [
+            32,
+            34
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            11
+          ],
+          [
+            15,
+            16
+          ],
+          [
+            25,
+            25
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "wizard/advance_close_wizard_views.xml",
+        "vendor_file": "wizard/adv_exp_report_view.xml",
+        "containment": 0.191,
+        "jaccard": 0.095,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            25,
+            27
+          ],
+          [
+            32,
+            33
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            16
+          ],
+          [
+            21,
+            26
+          ],
+          [
+            32,
+            32
+          ],
+          [
+            37,
+            39
+          ],
+          [
+            43,
+            44
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "data/advance_sign_template_data.xml",
+        "vendor_file": "data/ir_sequence_data.xml",
+        "containment": 0.189,
+        "jaccard": 0.021,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            44,
+            44
+          ],
+          [
+            53,
+            53
+          ],
+          [
+            62,
+            62
+          ],
+          [
+            75,
+            75
+          ],
+          [
+            80,
+            80
+          ],
+          [
+            93,
+            93
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            10,
+            11
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "security/security.xml",
+        "vendor_file": "data/ir_sequence_data.xml",
+        "containment": 0.189,
+        "jaccard": 0.052,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            27,
+            27
+          ],
+          [
+            34,
+            34
+          ],
+          [
+            41,
+            41
+          ],
+          [
+            45,
+            46
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            10,
+            11
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/advance_policy_views.xml",
+        "vendor_file": "views/advance_expense.xml",
+        "containment": 0.188,
+        "jaccard": 0.055,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            9
+          ],
+          [
+            18,
+            21
+          ],
+          [
+            26,
+            27
+          ],
+          [
+            38,
+            38
+          ],
+          [
+            46,
+            46
+          ],
+          [
+            56,
+            56
+          ],
+          [
+            62,
+            64
+          ],
+          [
+            68,
+            68
+          ],
+          [
+            72,
+            79
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            16,
+            17
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            63,
+            63
+          ],
+          [
+            67,
+            71
+          ],
+          [
+            76,
+            78
+          ],
+          [
+            83,
+            83
+          ],
+          [
+            97,
+            100
+          ],
+          [
+            109,
+            114
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            133,
+            136
+          ],
+          [
+            145,
+            146
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/advance_allocation_views.xml",
+        "vendor_file": "views/res_config_settings.xml",
+        "containment": 0.183,
+        "jaccard": 0.027,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            26,
+            32
+          ],
+          [
+            77,
+            77
+          ],
+          [
+            119,
+            122
+          ],
+          [
+            151,
+            151
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            17,
+            17
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "wizard/advance_close_wizard_views.xml",
+        "vendor_file": "views/res_config_settings.xml",
+        "containment": 0.183,
+        "jaccard": 0.078,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            29,
+            29
+          ],
+          [
+            34,
+            34
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            17,
+            17
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "data/advance_sign_template_data.xml",
+        "vendor_file": "report/report_menu.xml",
+        "containment": 0.182,
+        "jaccard": 0.017,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            188,
+            189
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            10,
+            11
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "data/ir_sequence_data.xml",
+        "vendor_file": "report/report_menu.xml",
+        "containment": 0.182,
+        "jaccard": 0.099,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            10,
+            11
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "data/mail_activity_type_data.xml",
+        "vendor_file": "report/report_menu.xml",
+        "containment": 0.182,
+        "jaccard": 0.059,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            30,
+            31
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            10,
+            11
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "security/security.xml",
+        "vendor_file": "report/report_menu.xml",
+        "containment": 0.182,
+        "jaccard": 0.043,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            45,
+            46
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            10,
+            11
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/advance_allocation_views.xml",
+        "vendor_file": "wizard/adv_exp_report_view.xml",
+        "containment": 0.182,
+        "jaccard": 0.045,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            23,
+            29
+          ],
+          [
+            55,
+            55
+          ],
+          [
+            62,
+            62
+          ],
+          [
+            68,
+            68
+          ],
+          [
+            72,
+            73
+          ],
+          [
+            79,
+            79
+          ],
+          [
+            115,
+            122
+          ],
+          [
+            136,
+            141
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            8
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            21,
+            26
+          ],
+          [
+            32,
+            37
+          ],
+          [
+            44,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "data/ir_sequence_data.xml",
+        "vendor_file": "views/account_move.xml",
+        "containment": 0.178,
+        "jaccard": 0.075,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            12,
+            13
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "data/ir_sequence_data.xml",
+        "vendor_file": "views/hr_employee.xml",
+        "containment": 0.178,
+        "jaccard": 0.076,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            14,
+            15
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "data/ir_sequence_data.xml",
+        "vendor_file": "views/hr_expense.xml",
+        "containment": 0.178,
+        "jaccard": 0.061,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            19,
+            20
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/advance_policy_views.xml",
+        "vendor_file": "views/hr_employee.xml",
+        "containment": 0.176,
+        "jaccard": 0.04,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            18,
+            21
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            8
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "wizard/advance_close_wizard_views.xml",
+        "vendor_file": "views/hr_employee.xml",
+        "containment": 0.176,
+        "jaccard": 0.061,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            8
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/advance_allocation_views.xml",
+        "vendor_file": "views/account_move.xml",
+        "containment": 0.174,
+        "jaccard": 0.02,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            26,
+            29
+          ],
+          [
+            119,
+            122
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            8
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "views/advance_policy_views.xml",
+        "vendor_file": "views/account_move.xml",
+        "containment": 0.174,
+        "jaccard": 0.04,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            18,
+            21
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            8
+          ]
+        ]
+      },
+      {
+        "kind": "verbatim",
+        "kx_file": "wizard/advance_close_wizard_views.xml",
+        "vendor_file": "views/account_move.xml",
+        "containment": 0.174,
+        "jaccard": 0.061,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            8
+          ]
+        ]
+      }
+    ],
+    "structural": [
+      {
+        "kind": "structural",
+        "kx_file": "wizard/advance_close_wizard_views.xml",
+        "vendor_file": "views/advance_expense.xml",
+        "containment": 0.598,
+        "jaccard": 0.164,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            25
+          ],
+          [
+            29,
+            33
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            18
+          ],
+          [
+            23,
+            47
+          ],
+          [
+            51,
+            56
+          ],
+          [
+            66,
+            83
+          ],
+          [
+            89,
+            103
+          ],
+          [
+            107,
+            114
+          ],
+          [
+            118,
+            119
+          ],
+          [
+            124,
+            128
+          ],
+          [
+            133,
+            148
+          ],
+          [
+            159,
+            162
+          ],
+          [
+            166,
+            171
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "wizard/advance_close_wizard_views.xml",
+        "vendor_file": "wizard/adv_exp_report_view.xml",
+        "containment": 0.579,
+        "jaccard": 0.4,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            13,
+            33
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            16
+          ],
+          [
+            20,
+            52
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "views/expense_advance_views.xml",
+        "vendor_file": "views/hr_expense.xml",
+        "containment": 0.566,
+        "jaccard": 0.126,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            16
+          ],
+          [
+            21,
+            23
+          ],
+          [
+            33,
+            34
+          ],
+          [
+            41,
+            52
+          ],
+          [
+            56,
+            57
+          ],
+          [
+            61,
+            63
+          ],
+          [
+            67,
+            70
+          ],
+          [
+            74,
+            80
+          ],
+          [
+            86,
+            101
+          ],
+          [
+            105,
+            115
+          ],
+          [
+            126,
+            128
+          ],
+          [
+            132,
+            141
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            18
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "views/advance_allocation_views.xml",
+        "vendor_file": "wizard/adv_exp_reject_view.xml",
+        "containment": 0.545,
+        "jaccard": 0.117,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            11,
+            18
+          ],
+          [
+            23,
+            34
+          ],
+          [
+            43,
+            44
+          ],
+          [
+            64,
+            68
+          ],
+          [
+            73,
+            74
+          ],
+          [
+            78,
+            78
+          ],
+          [
+            83,
+            96
+          ],
+          [
+            103,
+            107
+          ],
+          [
+            115,
+            125
+          ],
+          [
+            136,
+            143
+          ],
+          [
+            151,
+            151
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            25
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "wizard/advance_close_wizard_views.xml",
+        "vendor_file": "wizard/adv_exp_reject_view.xml",
+        "containment": 0.523,
+        "jaccard": 0.289,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            21,
+            34
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            25
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "views/advance_allocation_views.xml",
+        "vendor_file": "wizard/adv_exp_report_view.xml",
+        "containment": 0.509,
+        "jaccard": 0.136,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            11,
+            19
+          ],
+          [
+            23,
+            34
+          ],
+          [
+            38,
+            39
+          ],
+          [
+            43,
+            46
+          ],
+          [
+            55,
+            68
+          ],
+          [
+            72,
+            74
+          ],
+          [
+            78,
+            79
+          ],
+          [
+            83,
+            108
+          ],
+          [
+            115,
+            125
+          ],
+          [
+            136,
+            143
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            10
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            20,
+            37
+          ],
+          [
+            41,
+            53
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "data/mail_activity_type_data.xml",
+        "vendor_file": "wizard/adv_exp_reject_view.xml",
+        "containment": 0.5,
+        "jaccard": 0.185,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            28
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            6
+          ],
+          [
+            17,
+            25
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "views/expense_advance_views.xml",
+        "vendor_file": "views/res_config_settings.xml",
+        "containment": 0.478,
+        "jaccard": 0.114,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            17
+          ],
+          [
+            23,
+            23
+          ],
+          [
+            33,
+            33
+          ],
+          [
+            43,
+            47
+          ],
+          [
+            56,
+            56
+          ],
+          [
+            63,
+            63
+          ],
+          [
+            67,
+            68
+          ],
+          [
+            74,
+            74
+          ],
+          [
+            80,
+            80
+          ],
+          [
+            86,
+            95
+          ],
+          [
+            99,
+            115
+          ],
+          [
+            128,
+            128
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            17
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "views/expense_advance_views.xml",
+        "vendor_file": "wizard/adv_exp_reject_view.xml",
+        "containment": 0.477,
+        "jaccard": 0.11,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            8
+          ],
+          [
+            20,
+            20
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            30,
+            37
+          ],
+          [
+            47,
+            47
+          ],
+          [
+            55,
+            56
+          ],
+          [
+            67,
+            68
+          ],
+          [
+            72,
+            74
+          ],
+          [
+            80,
+            83
+          ],
+          [
+            88,
+            95
+          ],
+          [
+            99,
+            101
+          ],
+          [
+            107,
+            114
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            25
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "data/mail_activity_type_data.xml",
+        "vendor_file": "wizard/adv_exp_report_view.xml",
+        "containment": 0.475,
+        "jaccard": 0.141,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            28
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            6
+          ],
+          [
+            20,
+            23
+          ],
+          [
+            45,
+            53
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "data/mail_activity_type_data.xml",
+        "vendor_file": "wizard/mass_advance_expense.xml",
+        "containment": 0.475,
+        "jaccard": 0.14,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            28
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            6
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            31,
+            39
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "views/advance_policy_views.xml",
+        "vendor_file": "wizard/adv_exp_reject_view.xml",
+        "containment": 0.455,
+        "jaccard": 0.189,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            21
+          ],
+          [
+            29,
+            35
+          ],
+          [
+            42,
+            43
+          ],
+          [
+            49,
+            52
+          ],
+          [
+            60,
+            60
+          ],
+          [
+            68,
+            74
+          ],
+          [
+            80,
+            80
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            25
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "data/mail_activity_type_data.xml",
+        "vendor_file": "views/advance_expense.xml",
+        "containment": 0.45,
+        "jaccard": 0.045,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            28
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            6
+          ],
+          [
+            23,
+            26
+          ],
+          [
+            66,
+            66
+          ],
+          [
+            73,
+            73
+          ],
+          [
+            89,
+            89
+          ],
+          [
+            96,
+            96
+          ],
+          [
+            118,
+            118
+          ],
+          [
+            124,
+            124
+          ],
+          [
+            133,
+            135
+          ],
+          [
+            159,
+            162
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "wizard/advance_close_wizard_views.xml",
+        "vendor_file": "wizard/mass_advance_expense.xml",
+        "containment": 0.435,
+        "jaccard": 0.275,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            15,
+            25
+          ],
+          [
+            30,
+            33
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            22
+          ],
+          [
+            27,
+            38
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "views/advance_policy_views.xml",
+        "vendor_file": "views/advance_expense.xml",
+        "containment": 0.427,
+        "jaccard": 0.147,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            38
+          ],
+          [
+            42,
+            56
+          ],
+          [
+            60,
+            64
+          ],
+          [
+            68,
+            79
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            18
+          ],
+          [
+            23,
+            27
+          ],
+          [
+            46,
+            50
+          ],
+          [
+            60,
+            62
+          ],
+          [
+            66,
+            83
+          ],
+          [
+            87,
+            100
+          ],
+          [
+            106,
+            114
+          ],
+          [
+            118,
+            118
+          ],
+          [
+            123,
+            128
+          ],
+          [
+            133,
+            152
+          ],
+          [
+            159,
+            162
+          ],
+          [
+            166,
+            172
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "views/advance_allocation_views.xml",
+        "vendor_file": "views/advance_expense.xml",
+        "containment": 0.426,
+        "jaccard": 0.266,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            11,
+            19
+          ],
+          [
+            24,
+            91
+          ],
+          [
+            95,
+            111
+          ],
+          [
+            115,
+            145
+          ],
+          [
+            149,
+            150
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            18
+          ],
+          [
+            23,
+            56
+          ],
+          [
+            61,
+            62
+          ],
+          [
+            66,
+            103
+          ],
+          [
+            107,
+            120
+          ],
+          [
+            124,
+            128
+          ],
+          [
+            133,
+            172
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "views/expense_advance_views.xml",
+        "vendor_file": "wizard/adv_exp_report_view.xml",
+        "containment": 0.421,
+        "jaccard": 0.119,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            8
+          ],
+          [
+            20,
+            20
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            30,
+            37
+          ],
+          [
+            47,
+            57
+          ],
+          [
+            67,
+            83
+          ],
+          [
+            88,
+            95
+          ],
+          [
+            99,
+            101
+          ],
+          [
+            107,
+            114
+          ],
+          [
+            126,
+            126
+          ],
+          [
+            134,
+            141
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            14
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            28,
+            37
+          ],
+          [
+            41,
+            53
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "views/advance_allocation_views.xml",
+        "vendor_file": "views/res_config_settings.xml",
+        "containment": 0.402,
+        "jaccard": 0.087,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            11,
+            18
+          ],
+          [
+            24,
+            38
+          ],
+          [
+            42,
+            42
+          ],
+          [
+            64,
+            66
+          ],
+          [
+            72,
+            77
+          ],
+          [
+            83,
+            96
+          ],
+          [
+            102,
+            107
+          ],
+          [
+            117,
+            125
+          ],
+          [
+            137,
+            143
+          ],
+          [
+            151,
+            151
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            13
+          ],
+          [
+            17,
+            17
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "data/mail_activity_type_data.xml",
+        "vendor_file": "views/hr_expense.xml",
+        "containment": 0.4,
+        "jaccard": 0.15,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            31
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            6
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            19,
+            20
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "views/advance_allocation_views.xml",
+        "vendor_file": "wizard/mass_advance_expense.xml",
+        "containment": 0.4,
+        "jaccard": 0.105,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            11,
+            18
+          ],
+          [
+            23,
+            34
+          ],
+          [
+            43,
+            44
+          ],
+          [
+            64,
+            68
+          ],
+          [
+            72,
+            74
+          ],
+          [
+            78,
+            78
+          ],
+          [
+            83,
+            96
+          ],
+          [
+            102,
+            107
+          ],
+          [
+            115,
+            125
+          ],
+          [
+            136,
+            143
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            22
+          ],
+          [
+            27,
+            39
+          ],
+          [
+            47,
+            47
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "views/advance_policy_views.xml",
+        "vendor_file": "wizard/adv_exp_report_view.xml",
+        "containment": 0.395,
+        "jaccard": 0.193,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            21
+          ],
+          [
+            29,
+            38
+          ],
+          [
+            42,
+            56
+          ],
+          [
+            60,
+            64
+          ],
+          [
+            68,
+            74
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            11
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            20,
+            37
+          ],
+          [
+            41,
+            53
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "views/expense_advance_views.xml",
+        "vendor_file": "wizard/mass_advance_expense.xml",
+        "containment": 0.383,
+        "jaccard": 0.108,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            8
+          ],
+          [
+            20,
+            20
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            30,
+            37
+          ],
+          [
+            47,
+            56
+          ],
+          [
+            67,
+            83
+          ],
+          [
+            88,
+            95
+          ],
+          [
+            99,
+            101
+          ],
+          [
+            107,
+            114
+          ],
+          [
+            126,
+            126
+          ],
+          [
+            134,
+            141
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            14
+          ],
+          [
+            19,
+            22
+          ],
+          [
+            27,
+            39
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "data/mail_activity_type_data.xml",
+        "vendor_file": "data/mail_template_data.xml",
+        "containment": 0.375,
+        "jaccard": 0.052,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            2,
+            31
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            10
+          ],
+          [
+            50,
+            51
+          ],
+          [
+            55,
+            61
+          ],
+          [
+            99,
+            100
+          ],
+          [
+            105,
+            111
+          ],
+          [
+            150,
+            151
+          ],
+          [
+            155,
+            161
+          ],
+          [
+            173,
+            174
+          ],
+          [
+            178,
+            184
+          ],
+          [
+            196,
+            199
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "data/advance_sign_template_data.xml",
+        "vendor_file": "wizard/adv_exp_reject_view.xml",
+        "containment": 0.364,
+        "jaccard": 0.17,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            16,
+            69
+          ],
+          [
+            74,
+            187
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            17,
+            25
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "views/advance_allocation_views.xml",
+        "vendor_file": "views/hr_expense.xml",
+        "containment": 0.361,
+        "jaccard": 0.071,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            11,
+            19
+          ],
+          [
+            24,
+            29
+          ],
+          [
+            38,
+            39
+          ],
+          [
+            46,
+            46
+          ],
+          [
+            58,
+            60
+          ],
+          [
+            64,
+            66
+          ],
+          [
+            73,
+            73
+          ],
+          [
+            83,
+            91
+          ],
+          [
+            103,
+            108
+          ],
+          [
+            117,
+            125
+          ],
+          [
+            137,
+            143
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            13
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "wizard/advance_close_wizard_views.xml",
+        "vendor_file": "views/res_config_settings.xml",
+        "containment": 0.359,
+        "jaccard": 0.188,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            7
+          ],
+          [
+            15,
+            16
+          ],
+          [
+            21,
+            24
+          ],
+          [
+            29,
+            34
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            13
+          ],
+          [
+            17,
+            17
+          ]
+        ]
+      },
+      {
+        "kind": "structural",
+        "kx_file": "data/mail_activity_type_data.xml",
+        "vendor_file": "views/res_config_settings.xml",
+        "containment": 0.35,
+        "jaccard": 0.119,
+        "band": "investigate",
+        "kx_lines": [
+          [
+            1,
+            28
+          ]
+        ],
+        "vendor_lines": [
+          [
+            1,
+            5
+          ]
+        ]
+      }
+    ]
+  },
+  "convergence_control": {
+    "structural_similarity_to_vendor": 0.247,
+    "baselines": [
+      {
+        "addon": "maintenance",
+        "similarity": 0.264
+      },
+      {
+        "addon": "fleet",
+        "similarity": 0.24
+      },
+      {
+        "addon": "lunch",
+        "similarity": 0.219
+      },
+      {
+        "addon": "sale_margin",
+        "similarity": 0.375
+      }
+    ],
+    "baseline_max": 0.375,
+    "lift": 0.66,
+    "missing_baselines": [],
+    "common_vocabulary_size": 4490
+  },
+  "kx_identifier_leaks": [],
+  "gates": [
+    {
+      "id": "G1",
+      "title": "Module technical name is kx_<feature>",
+      "status": "PASS",
+      "detail": "directory is 'kx_expense_advance_sign'"
+    },
+    {
+      "id": "G2",
+      "title": "No kx/ks fragment inside identifiers or file names",
+      "status": "PASS",
+      "detail": "0 leaked identifier(s)"
+    },
+    {
+      "id": "G3",
+      "title": "No non-standard identifier shared with the vendor",
+      "status": "FAIL",
+      "detail": "classes=3; methods=3; xml_fields=2"
+    },
+    {
+      "id": "G4",
+      "title": "No non-skeleton file path shared with the vendor",
+      "status": "FAIL",
+      "detail": "3 shared path(s): data/ir_sequence_data.xml, models/hr_employee.py, models/hr_expense.py"
+    },
+    {
+      "id": "G5",
+      "title": "No user-facing string survives verbatim",
+      "status": "FAIL",
+      "detail": "2 shared string(s)"
+    },
+    {
+      "id": "G6",
+      "title": "No comment survives verbatim",
+      "status": "PASS",
+      "detail": "0 shared comment(s)"
+    },
+    {
+      "id": "G7",
+      "title": "No asset shares a content hash with the vendor",
+      "status": "PASS",
+      "detail": "0 identical asset(s)"
+    },
+    {
+      "id": "G8",
+      "title": "No file pair above the verbatim near-duplicate band",
+      "status": "FAIL",
+      "detail": "20 pair(s) >= 0.25, 60 flagged for review (unrelated-addon control: 26 - see references/plagiarism.md 12.1, this gate still has no usable control and a G8-only BLOCKED is unproven)"
+    },
+    {
+      "id": "G9",
+      "title": "Structural similarity is no higher than to unrelated addons",
+      "status": "PASS",
+      "detail": "vendor 0.247 vs control max 0.375 (lift 0.66, limit 1.60)"
+    },
+    {
+      "id": "G10",
+      "title": "No vendor-era Odoo syntax survives in the kx module",
+      "status": "PASS",
+      "detail": "0 error-severity hit(s); 0 to verify against 19.0 source"
+    },
+    {
+      "id": "G11",
+      "title": "kx manifest targets 19.0 with license and author set",
+      "status": "PASS",
+      "detail": "version='19.0.1.0.0' license='OPL-1' author='Koderxpert Technologies Private Limited'"
+    }
+  ],
+  "thresholds": {
+    "k_gram": 9,
+    "window": 4,
+    "verbatim_investigate": 0.1,
+    "verbatim_high": 0.25,
+    "structural_investigate": 0.35,
+    "structural_high": 0.6,
+    "lift_high": 1.6
+  }
+}

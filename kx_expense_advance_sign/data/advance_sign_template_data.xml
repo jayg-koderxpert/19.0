@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Roles. "Employee" signs every acknowledgement; "Finance" is there
+             for templates that also want the requester's signature. -->
+        <record id="sign_role_advance_employee" model="sign.item.role">
+            <field name="name">Employee</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="sign_role_advance_finance" model="sign.item.role">
+            <field name="name">Finance</field>
+            <field name="sequence">41</field>
+        </record>
+
+        <!-- Field types Sign fills from the advance the request is linked to -->
+        <record id="sign_item_type_advance_company" model="sign.item.type">
+            <field name="name">Advance Company</field>
+            <field name="item_type">text</field>
+            <field name="placeholder">Company</field>
+            <field name="field_size">regular_text</field>
+            <field name="model_id" ref="kx_expense_advance.model_hr_expense_advance"/>
+            <field name="auto_field">company_id.name</field>
+            <field name="icon">fa-money</field>
+        </record>
+        <record id="sign_item_type_advance_employee" model="sign.item.type">
+            <field name="name">Advance Employee</field>
+            <field name="item_type">text</field>
+            <field name="placeholder">Employee</field>
+            <field name="field_size">regular_text</field>
+            <field name="model_id" ref="kx_expense_advance.model_hr_expense_advance"/>
+            <field name="auto_field">employee_id.name</field>
+            <field name="icon">fa-money</field>
+        </record>
+        <record id="sign_item_type_advance_reference" model="sign.item.type">
+            <field name="name">Advance Reference</field>
+            <field name="item_type">text</field>
+            <field name="placeholder">Advance reference</field>
+            <field name="field_size">regular_text</field>
+            <field name="model_id" ref="kx_expense_advance.model_hr_expense_advance"/>
+            <field name="auto_field">name</field>
+            <field name="icon">fa-money</field>
+        </record>
+        <record id="sign_item_type_advance_amount" model="sign.item.type">
+            <field name="name">Advance Amount</field>
+            <field name="item_type">text</field>
+            <field name="placeholder">Amount</field>
+            <field name="field_size">regular_text</field>
+            <field name="model_id" ref="kx_expense_advance.model_hr_expense_advance"/>
+            <field name="auto_field">acknowledgement_amount_text</field>
+            <field name="icon">fa-money</field>
+        </record>
+        <record id="sign_item_type_advance_settle_by" model="sign.item.type">
+            <field name="name">Advance Settle-By Date</field>
+            <field name="item_type">text</field>
+            <field name="placeholder">Settle by</field>
+            <field name="field_size">regular_text</field>
+            <field name="model_id" ref="kx_expense_advance.model_hr_expense_advance"/>
+            <field name="auto_field">acknowledgement_settle_by_text</field>
+            <field name="icon">fa-money</field>
+        </record>
+        <record id="sign_item_type_advance_purpose" model="sign.item.type">
+            <field name="name">Advance Purpose</field>
+            <field name="item_type">text</field>
+            <field name="placeholder">Purpose</field>
+            <field name="field_size">long_text</field>
+            <field name="model_id" ref="kx_expense_advance.model_hr_expense_advance"/>
+            <field name="auto_field">acknowledgement_purpose_text</field>
+            <field name="icon">fa-money</field>
+        </record>
+
+        <!-- The acknowledgement document: a one-page PDF authored by
+             KoderXpert (dev_docs/kx_expense_advance_sign/scripts/build_ack_pdf.py
+             draws it; the positions below match the boxes drawn there). -->
+        <record id="advance_acknowledgement_attachment" model="ir.attachment">
+            <field name="name">Expense Advance Acknowledgement.pdf</field>
+            <field name="datas" type="base64" file="kx_expense_advance_sign/data/advance_acknowledgement.pdf"/>
+            <field name="mimetype">application/pdf</field>
+        </record>
+        <record id="advance_acknowledgement_template" model="sign.template">
+            <field name="name">Expense Advance Acknowledgement</field>
+            <field name="model_id" ref="kx_expense_advance.model_hr_expense_advance"/>
+            <field name="group_ids" eval="[Command.link(ref('sign.group_sign_user'))]"/>
+        </record>
+        <record id="advance_acknowledgement_document" model="sign.document">
+            <field name="attachment_id" ref="advance_acknowledgement_attachment"/>
+            <field name="template_id" ref="advance_acknowledgement_template"/>
+        </record>
+
+        <record id="advance_acknowledgement_item_company" model="sign.item">
+            <field name="document_id" ref="advance_acknowledgement_document"/>
+            <field name="type_id" ref="sign_item_type_advance_company"/>
+            <field name="responsible_id" ref="sign_role_advance_employee"/>
+            <field name="name">Company</field>
+            <field name="required" eval="False"/>
+            <field name="constant" eval="True"/>
+            <field name="page">1</field>
+            <field name="posX">0.320</field>
+            <field name="posY">0.200</field>
+            <field name="width">0.500</field>
+            <field name="height">0.018</field>
+        </record>
+        <record id="advance_acknowledgement_item_employee" model="sign.item">
+            <field name="document_id" ref="advance_acknowledgement_document"/>
+            <field name="type_id" ref="sign_item_type_advance_employee"/>
+            <field name="responsible_id" ref="sign_role_advance_employee"/>
+            <field name="name">Employee</field>
+            <field name="required" eval="False"/>
+            <field name="constant" eval="True"/>
+            <field name="page">1</field>
+            <field name="posX">0.320</field>
+            <field name="posY">0.235</field>
+            <field name="width">0.500</field>
+            <field name="height">0.018</field>
+        </record>
+        <record id="advance_acknowledgement_item_reference" model="sign.item">
+            <field name="document_id" ref="advance_acknowledgement_document"/>
+            <field name="type_id" ref="sign_item_type_advance_reference"/>
+            <field name="responsible_id" ref="sign_role_advance_employee"/>
+            <field name="name">Advance reference</field>
+            <field name="required" eval="False"/>
+            <field name="constant" eval="True"/>
+            <field name="page">1</field>
+            <field name="posX">0.320</field>
+            <field name="posY">0.270</field>
+            <field name="width">0.500</field>
+            <field name="height">0.018</field>
+        </record>
+        <record id="advance_acknowledgement_item_amount" model="sign.item">
+            <field name="document_id" ref="advance_acknowledgement_document"/>
+            <field name="type_id" ref="sign_item_type_advance_amount"/>
+            <field name="responsible_id" ref="sign_role_advance_employee"/>
+            <field name="name">Amount</field>
+            <field name="required" eval="False"/>
+            <field name="constant" eval="True"/>
+            <field name="page">1</field>
+            <field name="posX">0.320</field>
+            <field name="posY">0.305</field>
+            <field name="width">0.500</field>
+            <field name="height">0.018</field>
+        </record>
+        <record id="advance_acknowledgement_item_settle_by" model="sign.item">
+            <field name="document_id" ref="advance_acknowledgement_document"/>
+            <field name="type_id" ref="sign_item_type_advance_settle_by"/>
+            <field name="responsible_id" ref="sign_role_advance_employee"/>
+            <field name="name">Settle by</field>
+            <field name="required" eval="False"/>
+            <field name="constant" eval="True"/>
+            <field name="page">1</field>
+            <field name="posX">0.320</field>
+            <field name="posY">0.340</field>
+            <field name="width">0.500</field>
+            <field name="height">0.018</field>
+        </record>
+        <record id="advance_acknowledgement_item_purpose" model="sign.item">
+            <field name="document_id" ref="advance_acknowledgement_document"/>
+            <field name="type_id" ref="sign_item_type_advance_purpose"/>
+            <field name="responsible_id" ref="sign_role_advance_employee"/>
+            <field name="name">Purpose</field>
+            <field name="required" eval="False"/>
+            <field name="constant" eval="True"/>
+            <field name="page">1</field>
+            <field name="posX">0.320</field>
+            <field name="posY">0.375</field>
+            <field name="width">0.580</field>
+            <field name="height">0.018</field>
+        </record>
+        <record id="advance_acknowledgement_item_signature" model="sign.item">
+            <field name="document_id" ref="advance_acknowledgement_document"/>
+            <field name="type_id" ref="sign.sign_item_type_signature"/>
+            <field name="responsible_id" ref="sign_role_advance_employee"/>
+            <field name="required" eval="True"/>
+            <field name="page">1</field>
+            <field name="posX">0.100</field>
+            <field name="posY">0.700</field>
+            <field name="width">0.300</field>
+            <field name="height">0.070</field>
+        </record>
+        <record id="advance_acknowledgement_item_date" model="sign.item">
+            <field name="document_id" ref="advance_acknowledgement_document"/>
+            <field name="type_id" ref="sign.sign_item_type_date"/>
+            <field name="responsible_id" ref="sign_role_advance_employee"/>
+            <field name="required" eval="True"/>
+            <field name="page">1</field>
+            <field name="posX">0.550</field>
+            <field name="posY">0.725</field>
+            <field name="width">0.200</field>
+            <field name="height">0.018</field>
+        </record>
+
+    </data>
+</odoo>

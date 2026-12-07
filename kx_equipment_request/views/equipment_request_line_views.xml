@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="equipment_request_line_view_form" model="ir.ui.view">
+        <field name="name">equipment.request.line.form</field>
+        <field name="model">equipment.request.line</field>
+        <field name="arch" type="xml">
+            <form string="Requested Item" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="request_id"/>
+                            <field name="employee_id"/>
+                            <field name="department_id"/>
+                            <field name="kind"/>
+                            <field name="category_id" invisible="kind != 'equipment'"/>
+                            <field name="product_id" invisible="kind != 'stock'"/>
+                            <field name="description"/>
+                            <label for="quantity" invisible="kind != 'stock'"/>
+                            <div class="o_row" invisible="kind != 'stock'">
+                                <field name="quantity"/> <field name="uom_id"/>
+                            </div>
+                        </group>
+                        <group>
+                            <field name="state"/>
+                            <field name="assigned_equipment_id" invisible="not assigned_equipment_id"/>
+                            <field name="handed_model" invisible="not handed_model"/>
+                            <field name="handed_serial" invisible="not handed_serial"/>
+                            <field name="issued_qty" invisible="kind != 'stock'"/>
+                            <field name="replaced_equipment_id" invisible="not replaced_equipment_id"/>
+                            <field name="replacement_reason" invisible="not replaced_equipment_id"/>
+                            <field name="maintenance_request_id" invisible="not maintenance_request_id"/>
+                            <field name="outcome_note" invisible="not outcome_note"/>
+                            <field name="settled_by_id" invisible="not settled_by_id"/>
+                            <field name="settled_on" invisible="not settled_on"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="equipment_request_line_view_list" model="ir.ui.view">
+        <field name="name">equipment.request.line.list</field>
+        <field name="model">equipment.request.line</field>
+        <field name="arch" type="xml">
+            <list string="Requested Items" create="false" edit="false">
+                <field name="request_id"/>
+                <field name="employee_id" widget="many2one_avatar_employee"/>
+                <field name="department_id" optional="show"/>
+                <field name="kind"/>
+                <field name="category_id" optional="show"/>
+                <field name="product_id" optional="show"/>
+                <field name="description" optional="show"/>
+                <field name="quantity" optional="hide"/>
+                <field name="submitted_on" optional="show"/>
+                <field name="delivery_days" optional="show"/>
+                <field name="request_state" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'pending'"
+                       decoration-success="state == 'fulfilled'"
+                       decoration-warning="state == 'not_provided'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="equipment_request_line_view_pivot" model="ir.ui.view">
+        <field name="name">equipment.request.line.pivot</field>
+        <field name="model">equipment.request.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Equipment Request Analysis" sample="1">
+                <field name="department_id" type="row"/>
+                <field name="kind" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="equipment_request_line_view_graph" model="ir.ui.view">
+        <field name="name">equipment.request.line.graph</field>
+        <field name="model">equipment.request.line</field>
+        <field name="arch" type="xml">
+            <graph string="Equipment Request Analysis" type="bar" stacked="1" sample="1">
+                <field name="submitted_on" interval="month"/>
+                <field name="kind"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="equipment_request_line_view_search" model="ir.ui.view">
+        <field name="name">equipment.request.line.search</field>
+        <field name="model">equipment.request.line</field>
+        <field name="arch" type="xml">
+            <search string="Requested Items">
+                <field name="request_id"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="category_id"/>
+                <field name="product_id"/>
+                <filter name="submitted" string="Submitted" domain="[('request_state', 'not in', ('draft',))]"/>
+                <filter name="delivered" string="Delivered" domain="[('request_state', '=', 'delivered')]"/>
+                <filter name="pending" string="Pending Items" domain="[('state', '=', 'pending'), ('request_state', '=', 'approved')]"/>
+                <filter name="not_provided" string="Not Provided" domain="[('state', '=', 'not_provided')]"/>
+                <separator/>
+                <filter name="filter_submitted_on" string="Submitted On" date="submitted_on"/>
+                <group>
+                    <filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_category" string="Equipment Category" context="{'group_by': 'category_id'}"/>
+                    <filter name="group_kind" string="Type" context="{'group_by': 'kind'}"/>
+                    <filter name="group_request_state" string="Request Status" context="{'group_by': 'request_state'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'submitted_on:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="equipment_request_line_action_analysis" model="ir.actions.act_window">
+        <field name="name">Equipment Request Analysis</field>
+        <field name="res_model">equipment.request.line</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+        <field name="search_view_id" ref="equipment_request_line_view_search"/>
+        <field name="context">{'search_default_submitted': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No requested items yet</p>
+            <p>Every item of every submitted request, by department, category, type, month and status,
+               with the average number of days from submission to delivery.</p>
+        </field>
+    </record>
+</odoo>

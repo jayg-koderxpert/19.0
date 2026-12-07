@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Team approvers decide for their people, so they get the queue too.
+         Approvers already see it; this only adds the team-approver group. -->
+    <record id="kx_expense_advance.expense_advance_menu_to_approve" model="ir.ui.menu">
+        <field name="group_ids" eval="[(4, ref('hr_expense.group_hr_expense_team_approver'))]"/>
+    </record>
+
+    <menuitem id="advance_menu_overdue"
+              name="Overdue"
+              parent="kx_expense_advance.expense_advance_menu_root"
+              action="advance_action_overdue"
+              groups="hr_expense.group_hr_expense_team_approver,account.group_account_user"
+              sequence="35"/>
+
+    <menuitem id="advance_menu_allocations"
+              name="Advance Allocations"
+              parent="kx_expense_advance.expense_advance_menu_root"
+              action="advance_allocation_action"
+              groups="hr_expense.group_hr_expense_user"
+              sequence="50"/>
+
+    <menuitem id="advance_menu_policy"
+              name="Advance Policy"
+              parent="hr_expense.menu_hr_expense_configuration"
+              action="advance_policy_action"
+              groups="hr_expense.group_hr_expense_manager"
+              sequence="30"/>
+
+</odoo>
